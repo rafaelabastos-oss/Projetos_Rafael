@@ -1,0 +1,1710 @@
+{
+ "gerado_em": "2026-12-08T23:18:08+00:00",
+ "fonte": "validação por cotação recente (Yahoo Finance)",
+ "ativos": [
+  {
+   "ticker": "ABEV3.SA",
+   "nome": "Ambev ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "ALOS3.SA",
+   "nome": "Allos (Aliansce Sonae+BR Malls) ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "ALPA4.SA",
+   "nome": "Alpargatas PN",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "ANIM3.SA",
+   "nome": "Ânima ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "ASAI3.SA",
+   "nome": "Assaí ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "AURA33.SA",
+   "nome": "Aura Minerals ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "AXIA3.SA",
+   "nome": "Axia Energia (ex-Eletrobras) ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "AZZA3.SA",
+   "nome": "Azzas 2154 (Arezzo+Soma) ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "B3SA3.SA",
+   "nome": "B3 ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "BBAS3.SA",
+   "nome": "Banco do Brasil ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "BBDC4.SA",
+   "nome": "Bradesco PN",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "BBSE3.SA",
+   "nome": "BB Seguridade ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "BEEF3.SA",
+   "nome": "Minerva ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "BPAC11.SA",
+   "nome": "BTG Pactual",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "BRAP4.SA",
+   "nome": "Bradespar PN",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "BRAV3.SA",
+   "nome": "Brava Energia (3R+Enauta) ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "CASH3.SA",
+   "nome": "Méliuz ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "CMIG4.SA",
+   "nome": "Cemig PN",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "CMIN3.SA",
+   "nome": "CSN Mineração ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "COGN3.SA",
+   "nome": "Cogna ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "CPFE3.SA",
+   "nome": "CPFL Energia ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "CPLE3.SA",
+   "nome": "Copel ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "CSAN3.SA",
+   "nome": "Cosan ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "CSNA3.SA",
+   "nome": "CSN ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "CURY3.SA",
+   "nome": "Cury ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "CVCB3.SA",
+   "nome": "CVC Brasil ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "CYRE3.SA",
+   "nome": "Cyrela ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "DIRR3.SA",
+   "nome": "Direcional Engenharia ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "DXCO3.SA",
+   "nome": "Dexco ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "ECOR3.SA",
+   "nome": "Ecorodovias ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "EMBJ3.SA",
+   "nome": "Embraer ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "ENEV3.SA",
+   "nome": "Eneva ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "EQTL3.SA",
+   "nome": "Equatorial ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "EZTC3.SA",
+   "nome": "EZTec ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "FLRY3.SA",
+   "nome": "Fleury ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "GGBR4.SA",
+   "nome": "Gerdau PN",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "GOAU4.SA",
+   "nome": "Gerdau Met PN",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "GRND3.SA",
+   "nome": "Grendene ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "HAPV3.SA",
+   "nome": "Hapvida ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "HYPE3.SA",
+   "nome": "Hypera ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "IGTI11.SA",
+   "nome": "Iguatemi",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "INBR32.SA",
+   "nome": "Inter&Co (BDR)",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-07"
+  },
+  {
+   "ticker": "INTB3.SA",
+   "nome": "Intelbras ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "IRBR3.SA",
+   "nome": "IRB Brasil ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "ISAE4.SA",
+   "nome": "ISA Energia (ex-CTEEP) PN",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "ITSA4.SA",
+   "nome": "Itaúsa PN",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "ITUB4.SA",
+   "nome": "Itaú Unibanco PN",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "KLBN11.SA",
+   "nome": "Klabin",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "LOGN3.SA",
+   "nome": "Log-In ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "LREN3.SA",
+   "nome": "Lojas Renner ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "LWSA3.SA",
+   "nome": "Locaweb ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "MBRF3.SA",
+   "nome": "MBRF ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "MDIA3.SA",
+   "nome": "M.Dias Branco ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "MGLU3.SA",
+   "nome": "Magazine Luiza ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "MILS3.SA",
+   "nome": "Mills ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "MOTV3.SA",
+   "nome": "Motiva (ex-CCR) ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "MOVI3.SA",
+   "nome": "Movida ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "MRVE3.SA",
+   "nome": "MRV ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "MULT3.SA",
+   "nome": "Multiplan ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "MYPK3.SA",
+   "nome": "Iochpe-Maxion ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "NATU3.SA",
+   "nome": "Natura ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "ORVR3.SA",
+   "nome": "Orizon ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "PCAR3.SA",
+   "nome": "Pão de Açúcar ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "PETR3.SA",
+   "nome": "Petrobras ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "PETR4.SA",
+   "nome": "Petrobras PN",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "POMO4.SA",
+   "nome": "Marcopolo PN",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "POSI3.SA",
+   "nome": "Positivo ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "PRIO3.SA",
+   "nome": "Prio ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "PSSA3.SA",
+   "nome": "Porto Seguro ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "QUAL3.SA",
+   "nome": "Qualicorp ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "RADL3.SA",
+   "nome": "Raia Drogasil ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "RAIL3.SA",
+   "nome": "Rumo ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "RAIZ4.SA",
+   "nome": "Raízen PN",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-07"
+  },
+  {
+   "ticker": "RANI3.SA",
+   "nome": "Irani ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "RAPT4.SA",
+   "nome": "Randon PN",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "RDOR3.SA",
+   "nome": "Rede D'Or ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "RECV3.SA",
+   "nome": "PetroRecôncavo ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "RENT3.SA",
+   "nome": "Localiza ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "SANB11.SA",
+   "nome": "Santander BR",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "SBSP3.SA",
+   "nome": "Sabesp ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "SEER3.SA",
+   "nome": "Ser Educacional ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "SIMH3.SA",
+   "nome": "Simpar ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "SLCE3.SA",
+   "nome": "SLC Agrícola ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "SMFT3.SA",
+   "nome": "Smart Fit ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "SMTO3.SA",
+   "nome": "São Martinho ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "SUZB3.SA",
+   "nome": "Suzano ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "TAEE11.SA",
+   "nome": "Taesa",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "TIMS3.SA",
+   "nome": "Tim ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "TOTS3.SA",
+   "nome": "Totvs ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "UGPA3.SA",
+   "nome": "Ultrapar ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "USIM5.SA",
+   "nome": "Usiminas PNA",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "VALE3.SA",
+   "nome": "Vale ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "VBBR3.SA",
+   "nome": "Vibra Energia ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "VIVA3.SA",
+   "nome": "Vivara ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "VIVT3.SA",
+   "nome": "Vivo ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "VULC3.SA",
+   "nome": "Vulcabras ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "WEGE3.SA",
+   "nome": "WEG ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "YDUQ3.SA",
+   "nome": "Yduqs ON",
+   "categoria": "acao",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "AFHI11.SA",
+   "nome": "AF Invest CRI",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "AIEC11.SA",
+   "nome": "Autonomy Edifícios",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "ALZR11.SA",
+   "nome": "Alianza Trust Renda",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "ARRI11.SA",
+   "nome": "Átrio REIT Recebíveis",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "BLMG11.SA",
+   "nome": "Bluemacaw Logística",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "BRCO11.SA",
+   "nome": "Bresco Logística",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "BRCR11.SA",
+   "nome": "BTG Corporate Offices",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "BTLG11.SA",
+   "nome": "BTG Logístico",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "BTRA11.SA",
+   "nome": "BTG Terras Agrícolas",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "CACR11.SA",
+   "nome": "Cartesia Recebíveis",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "CBOP11.SA",
+   "nome": "Castello Branco Office",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "CEOC11.SA",
+   "nome": "CEO CyrTech Office",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "CLIN11.SA",
+   "nome": "Clave Índices",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "CPTS11.SA",
+   "nome": "Capitânia Securities",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "DAMT11.SA",
+   "nome": "Diamante",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-07"
+  },
+  {
+   "ticker": "DEVA11.SA",
+   "nome": "Devant Recebíveis",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "FATN11.SA",
+   "nome": "Fator Atena",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "FCFL11.SA",
+   "nome": "Campus Faria Lima",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "FIIB11.SA",
+   "nome": "Industrial do Brasil",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "FLCR11.SA",
+   "nome": "Flair CRI",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "GARE11.SA",
+   "nome": "Guardian Real Estate",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "GGRC11.SA",
+   "nome": "GGR Covepi",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "GTWR11.SA",
+   "nome": "Green Towers",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "HABT11.SA",
+   "nome": "Habitat II",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "HCTR11.SA",
+   "nome": "Hectare CE",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "HFOF11.SA",
+   "nome": "Hedge TOP FOFII",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "HGBS11.SA",
+   "nome": "Hedge Brasil Shopping",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "HGCR11.SA",
+   "nome": "CSHG Recebíveis",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "HGFF11.SA",
+   "nome": "CSHG FoF",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-07"
+  },
+  {
+   "ticker": "HGLG11.SA",
+   "nome": "CSHG Logística",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "HGPO11.SA",
+   "nome": "CSHG Prime Offices",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-07"
+  },
+  {
+   "ticker": "HGRE11.SA",
+   "nome": "CSHG Real Estate",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "HGRU11.SA",
+   "nome": "CSHG Renda Urbana",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "HSLG11.SA",
+   "nome": "HSI Logística",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "HSML11.SA",
+   "nome": "HSI Mall",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "HTMX11.SA",
+   "nome": "Hotel Maxinvest",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "HUSC11.SA",
+   "nome": "Husc",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "JSRE11.SA",
+   "nome": "JS Real Estate",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "KCRE11.SA",
+   "nome": "Kinea Crédito Agro",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "KFOF11.SA",
+   "nome": "Kinea FoF",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "KISU11.SA",
+   "nome": "Kilima Suno",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-11-27"
+  },
+  {
+   "ticker": "KNCR11.SA",
+   "nome": "Kinea Rendimentos",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "KNHY11.SA",
+   "nome": "Kinea High Yield",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "KNIP11.SA",
+   "nome": "Kinea Índice Preços",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "KNRI11.SA",
+   "nome": "Kinea Renda Imobiliária",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "KNSC11.SA",
+   "nome": "Kinea Securities",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "LIFE11.SA",
+   "nome": "Life Capital",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "LVBI11.SA",
+   "nome": "VBI Logístico",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "MAXR11.SA",
+   "nome": "Max Retail",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "MCCI11.SA",
+   "nome": "Mauá Capital",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "MFII11.SA",
+   "nome": "Mérito Desenvolvimento",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "MXRF11.SA",
+   "nome": "Maxi Renda",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "NEWL11.SA",
+   "nome": "Newport Logística",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "OUJP11.SA",
+   "nome": "Ourinvest JPP",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "PATC11.SA",
+   "nome": "Pátria Edifícios Corporativos",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "PATL11.SA",
+   "nome": "Pátria Logística",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-07"
+  },
+  {
+   "ticker": "PVBI11.SA",
+   "nome": "VBI Prime Properties",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "RBRF11.SA",
+   "nome": "RBR Alpha",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-07"
+  },
+  {
+   "ticker": "RBRP11.SA",
+   "nome": "RBR Properties",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "RBRR11.SA",
+   "nome": "RBR Rendimento High Grade",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-07"
+  },
+  {
+   "ticker": "RBRY11.SA",
+   "nome": "RBR Crédito High Yield",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "RBVA11.SA",
+   "nome": "Rio Bravo Renda Varejo",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "RECR11.SA",
+   "nome": "REC Recebíveis",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "RECT11.SA",
+   "nome": "REC Renda Imobiliária",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "RFOF11.SA",
+   "nome": "RB Capital FOF",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-07"
+  },
+  {
+   "ticker": "RZTR11.SA",
+   "nome": "Riza Terrax",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "SNCI11.SA",
+   "nome": "Suno CRI",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "SNFF11.SA",
+   "nome": "Suno Fundo de Fundos",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-11-27"
+  },
+  {
+   "ticker": "TGAR11.SA",
+   "nome": "TG Ativo Real",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "TRXF11.SA",
+   "nome": "TRX Real Estate",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "URPR11.SA",
+   "nome": "Urca Prime Renda",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "VCJR11.SA",
+   "nome": "Vectis Juros Real",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-07"
+  },
+  {
+   "ticker": "VGHF11.SA",
+   "nome": "Valora Hedge Fund",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "VGIR11.SA",
+   "nome": "Valora RE III",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "VILG11.SA",
+   "nome": "Vinci Logística",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "VINO11.SA",
+   "nome": "Vinci Offices",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "VISC11.SA",
+   "nome": "Vinci Shopping Centers",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "VRTA11.SA",
+   "nome": "Fator Verita",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "WHGR11.SA",
+   "nome": "WHG Real Estate",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "XPCI11.SA",
+   "nome": "XP Crédito Imobiliário",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "XPLG11.SA",
+   "nome": "XP Log",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "XPML11.SA",
+   "nome": "XP Malls",
+   "categoria": "fii",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "ACWI11.SA",
+   "nome": "Trend MSCI ACWI",
+   "categoria": "etf",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "AGRI11.SA",
+   "nome": "Trend Agronegócio",
+   "categoria": "etf",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "B5P211.SA",
+   "nome": "It Now IMA-B5+",
+   "categoria": "etf",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "BBSD11.SA",
+   "nome": "BB Dividendos",
+   "categoria": "etf",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "BDOM11.SA",
+   "nome": "Bradesco Dividendos",
+   "categoria": "etf",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "BITH11.SA",
+   "nome": "Hashdex Bitcoin",
+   "categoria": "etf",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "BOVA11.SA",
+   "nome": "iShares Ibovespa",
+   "categoria": "etf",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "BOVB11.SA",
+   "nome": "Bradesco Ibovespa",
+   "categoria": "etf",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "BOVV11.SA",
+   "nome": "It Now Ibovespa",
+   "categoria": "etf",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "BRAX11.SA",
+   "nome": "iShares IBrX 100",
+   "categoria": "etf",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "CHIP11.SA",
+   "nome": "Trend Semicond",
+   "categoria": "etf",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "CRPT11.SA",
+   "nome": "Investo CriptoTop",
+   "categoria": "etf",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "DEFI11.SA",
+   "nome": "Hashdex DeFi",
+   "categoria": "etf",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "DIVO11.SA",
+   "nome": "It Now IDIV",
+   "categoria": "etf",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "ECOO11.SA",
+   "nome": "iShares Carbono",
+   "categoria": "etf",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "ETHE11.SA",
+   "nome": "Hashdex Ethereum",
+   "categoria": "etf",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "FIND11.SA",
+   "nome": "It Now IFNC",
+   "categoria": "etf",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "FIXA11.SA",
+   "nome": "Mirae Renda Fixa",
+   "categoria": "etf",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "GOLD11.SA",
+   "nome": "Trend Ouro",
+   "categoria": "etf",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "GOVE11.SA",
+   "nome": "It Now IGCT",
+   "categoria": "etf",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "HASH11.SA",
+   "nome": "Hashdex Crypto",
+   "categoria": "etf",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "IMAB11.SA",
+   "nome": "It Now IMA-B",
+   "categoria": "etf",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "IRFM11.SA",
+   "nome": "It Now IRF-M P2",
+   "categoria": "etf",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "ISUS11.SA",
+   "nome": "It Now ISE",
+   "categoria": "etf",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "IVVB11.SA",
+   "nome": "iShares S&P 500",
+   "categoria": "etf",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "MATB11.SA",
+   "nome": "It Now IMAT",
+   "categoria": "etf",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "META11.SA",
+   "nome": "Hashdex Metaverso",
+   "categoria": "etf",
+   "ultimo_pregao": "2026-12-07"
+  },
+  {
+   "ticker": "NASD11.SA",
+   "nome": "Trend Nasdaq 100",
+   "categoria": "etf",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "NDIV11.SA",
+   "nome": "Nubank Dividendos",
+   "categoria": "etf",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "PIBB11.SA",
+   "nome": "It Now PIBBr",
+   "categoria": "etf",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "QBTC11.SA",
+   "nome": "QR Bitcoin",
+   "categoria": "etf",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "QDFI11.SA",
+   "nome": "QR DeFi",
+   "categoria": "etf",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "SMAB11.SA",
+   "nome": "It Now SmartBeta",
+   "categoria": "etf",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "SMAL11.SA",
+   "nome": "iShares Small Cap",
+   "categoria": "etf",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "SPXB11.SA",
+   "nome": "BTG S&P 500",
+   "categoria": "etf",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "SPXI11.SA",
+   "nome": "It Now S&P 500",
+   "categoria": "etf",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "TECK11.SA",
+   "nome": "It Now NYSE FANG",
+   "categoria": "etf",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "UTEC11.SA",
+   "nome": "Trend Tech USA",
+   "categoria": "etf",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "WEB311.SA",
+   "nome": "Hashdex Web3",
+   "categoria": "etf",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "XFIX11.SA",
+   "nome": "Trend IFIX",
+   "categoria": "etf",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "XINA11.SA",
+   "nome": "Trend China",
+   "categoria": "etf",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "AAPL34.SA",
+   "nome": "Apple",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "ABBV34.SA",
+   "nome": "AbbVie",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "ADBE34.SA",
+   "nome": "Adobe",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "AMGN34.SA",
+   "nome": "Amgen",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "AMZO34.SA",
+   "nome": "Amazon",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "ASML34.SA",
+   "nome": "ASML",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "ATTB34.SA",
+   "nome": "AT&T",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "AVGO34.SA",
+   "nome": "Broadcom",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "BABA34.SA",
+   "nome": "Alibaba",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "BERK34.SA",
+   "nome": "Berkshire Hathaway",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "BIDU34.SA",
+   "nome": "Baidu",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "BKNG34.SA",
+   "nome": "Booking Holdings",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "BLAK34.SA",
+   "nome": "BlackRock",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "BOAC34.SA",
+   "nome": "Bank of America",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "CATP34.SA",
+   "nome": "Capital One",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "CHVX34.SA",
+   "nome": "Chevron",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "CMCS34.SA",
+   "nome": "Comcast",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "COCA34.SA",
+   "nome": "Coca-Cola",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "CSCO34.SA",
+   "nome": "Cisco",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "DEEC34.SA",
+   "nome": "Deere & Company",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "DHER34.SA",
+   "nome": "Delivery Hero",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "DISB34.SA",
+   "nome": "Disney",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "EBAY34.SA",
+   "nome": "eBay",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "EXXO34.SA",
+   "nome": "Exxon Mobil",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "FCXO34.SA",
+   "nome": "Freeport-McMoRan",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "FDMO34.SA",
+   "nome": "Ford Motor",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "GEOO34.SA",
+   "nome": "GE Aerospace",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "GMCO34.SA",
+   "nome": "General Motors",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "GOGL34.SA",
+   "nome": "Alphabet (Google)",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "GSGI34.SA",
+   "nome": "Goldman Sachs",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "HOME34.SA",
+   "nome": "Home Depot",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "HONB34.SA",
+   "nome": "Honeywell",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "JDCO34.SA",
+   "nome": "JD.com",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "JNJB34.SA",
+   "nome": "Johnson & Johnson",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "JPMC34.SA",
+   "nome": "JPMorgan Chase",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "LILY34.SA",
+   "nome": "Eli Lilly",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "LOWC34.SA",
+   "nome": "Lowe's",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-07"
+  },
+  {
+   "ticker": "M1TA34.SA",
+   "nome": "Meta Platforms",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "MCDC34.SA",
+   "nome": "McDonald's",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "MMMC34.SA",
+   "nome": "3M",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "MRCK34.SA",
+   "nome": "Merck",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "MSBR34.SA",
+   "nome": "Morgan Stanley",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "MSFT34.SA",
+   "nome": "Microsoft",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "NFLX34.SA",
+   "nome": "Netflix",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "NIKE34.SA",
+   "nome": "Nike",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "NVDC34.SA",
+   "nome": "NVIDIA",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "ORCL34.SA",
+   "nome": "Oracle",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "PFIZ34.SA",
+   "nome": "Pfizer",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "PYPL34.SA",
+   "nome": "PayPal",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "QCOM34.SA",
+   "nome": "Qualcomm",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "RIGG34.SA",
+   "nome": "Transocean",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "RIOT34.SA",
+   "nome": "Riot Platforms",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "SBUB34.SA",
+   "nome": "Starbucks",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "SCHW34.SA",
+   "nome": "Charles Schwab",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "SPGI34.SA",
+   "nome": "S&P Global",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "TGTB34.SA",
+   "nome": "Target",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "TMCO34.SA",
+   "nome": "Tencent Music",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "TMOS34.SA",
+   "nome": "T-Mobile",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "TSLA34.SA",
+   "nome": "Tesla",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "UPSS34.SA",
+   "nome": "UPS",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "VERZ34.SA",
+   "nome": "Verizon",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "VISA34.SA",
+   "nome": "Visa",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  },
+  {
+   "ticker": "WALM34.SA",
+   "nome": "Walmart",
+   "categoria": "bdr",
+   "ultimo_pregao": "2026-12-08"
+  }
+ ]
+}

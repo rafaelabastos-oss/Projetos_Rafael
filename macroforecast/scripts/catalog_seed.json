@@ -1,0 +1,1882 @@
+[
+ {
+  "ticker": "PETR4.SA",
+  "nome": "Petrobras PN",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "PETR3.SA",
+  "nome": "Petrobras ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "VALE3.SA",
+  "nome": "Vale ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "ITUB4.SA",
+  "nome": "Itaú Unibanco PN",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "BBDC4.SA",
+  "nome": "Bradesco PN",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "BBAS3.SA",
+  "nome": "Banco do Brasil ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "ABEV3.SA",
+  "nome": "Ambev ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "MGLU3.SA",
+  "nome": "Magazine Luiza ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "WEGE3.SA",
+  "nome": "WEG ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "RENT3.SA",
+  "nome": "Localiza ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "SUZB3.SA",
+  "nome": "Suzano ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "ELET3.SA",
+  "nome": "Eletrobras ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "BPAC11.SA",
+  "nome": "BTG Pactual",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "EQTL3.SA",
+  "nome": "Equatorial ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "RDOR3.SA",
+  "nome": "Rede D'Or ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "B3SA3.SA",
+  "nome": "B3 ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "RAIL3.SA",
+  "nome": "Rumo ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "VIVT3.SA",
+  "nome": "Vivo ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "JBSS3.SA",
+  "nome": "JBS ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "PRIO3.SA",
+  "nome": "Prio ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "EMBR3.SA",
+  "nome": "Embraer ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "RADL3.SA",
+  "nome": "Raia Drogasil ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "CSAN3.SA",
+  "nome": "Cosan ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "GGBR4.SA",
+  "nome": "Gerdau PN",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "USIM5.SA",
+  "nome": "Usiminas PNA",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "CSNA3.SA",
+  "nome": "CSN ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "HAPV3.SA",
+  "nome": "Hapvida ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "FLRY3.SA",
+  "nome": "Fleury ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "TOTS3.SA",
+  "nome": "Totvs ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "PETZ3.SA",
+  "nome": "Petz ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "LREN3.SA",
+  "nome": "Lojas Renner ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "VBBR3.SA",
+  "nome": "Vibra Energia ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "ENEV3.SA",
+  "nome": "Eneva ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "CPFE3.SA",
+  "nome": "CPFL Energia ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "CMIG4.SA",
+  "nome": "Cemig PN",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "TAEE11.SA",
+  "nome": "Taesa",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "ENBR3.SA",
+  "nome": "EDP Brasil ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "SBSP3.SA",
+  "nome": "Sabesp ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "CPLE6.SA",
+  "nome": "Copel PNB",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "CIEL3.SA",
+  "nome": "Cielo ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "PCAR3.SA",
+  "nome": "Pão de Açúcar ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "CRFB3.SA",
+  "nome": "Carrefour Brasil ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "ASAI3.SA",
+  "nome": "Assaí ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "SMTO3.SA",
+  "nome": "São Martinho ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "SLCE3.SA",
+  "nome": "SLC Agrícola ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "BRFS3.SA",
+  "nome": "BRF ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "MRFG3.SA",
+  "nome": "Marfrig ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "BEEF3.SA",
+  "nome": "Minerva ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "KLBN11.SA",
+  "nome": "Klabin",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "CYRE3.SA",
+  "nome": "Cyrela ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "MRVE3.SA",
+  "nome": "MRV ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "EZTC3.SA",
+  "nome": "EZTec ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "MULT3.SA",
+  "nome": "Multiplan ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "BRML3.SA",
+  "nome": "BR Malls ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "IGTI11.SA",
+  "nome": "Iguatemi",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "ARZZ3.SA",
+  "nome": "Arezzo ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "SOMA3.SA",
+  "nome": "Soma ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "GUAR3.SA",
+  "nome": "Guararapes ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "COGN3.SA",
+  "nome": "Cogna ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "YDUQ3.SA",
+  "nome": "Yduqs ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "ANIM3.SA",
+  "nome": "Ânima ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "SEER3.SA",
+  "nome": "Ser Educacional ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "LWSA3.SA",
+  "nome": "Locaweb ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "POSI3.SA",
+  "nome": "Positivo ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "MOVI3.SA",
+  "nome": "Movida ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "CVCB3.SA",
+  "nome": "CVC Brasil ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "AZUL4.SA",
+  "nome": "Azul PN",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "GOLL4.SA",
+  "nome": "Gol PN",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "CCRO3.SA",
+  "nome": "CCR ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "ECOR3.SA",
+  "nome": "Ecorodovias ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "TRPL4.SA",
+  "nome": "ISA CTEEP PN",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "TIMS3.SA",
+  "nome": "Tim ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "OIBR3.SA",
+  "nome": "Oi ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "ALSO3.SA",
+  "nome": "Aliansce Sonae ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "UGPA3.SA",
+  "nome": "Ultrapar ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "RECV3.SA",
+  "nome": "PetroRecôncavo ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "RRRP3.SA",
+  "nome": "3R Petroleum ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "DMMO3.SA",
+  "nome": "Dommo ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "RANI3.SA",
+  "nome": "Irani ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "QUAL3.SA",
+  "nome": "Qualicorp ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "ODPV3.SA",
+  "nome": "Odontoprev ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "GNDI3.SA",
+  "nome": "Notre Dame ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "MDIA3.SA",
+  "nome": "M.Dias Branco ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "NTCO3.SA",
+  "nome": "Natura ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "BRAP4.SA",
+  "nome": "Bradespar PN",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "GOAU4.SA",
+  "nome": "Gerdau Met PN",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "ALPA4.SA",
+  "nome": "Alpargatas PN",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "GRND3.SA",
+  "nome": "Grendene ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "HYPE3.SA",
+  "nome": "Hypera ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "RAIZ4.SA",
+  "nome": "Raízen PN",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "SANB11.SA",
+  "nome": "Santander BR",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "SULA11.SA",
+  "nome": "Sul América",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "BBSE3.SA",
+  "nome": "BB Seguridade ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "IRBR3.SA",
+  "nome": "IRB Brasil ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "PSSA3.SA",
+  "nome": "Porto Seguro ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "CASH3.SA",
+  "nome": "Méliuz ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "DXCO3.SA",
+  "nome": "Dexco ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "SIMH3.SA",
+  "nome": "Simpar ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "MYPK3.SA",
+  "nome": "Iochpe-Maxion ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "INTB3.SA",
+  "nome": "Intelbras ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "STBP3.SA",
+  "nome": "Santos Brasil ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "LOGN3.SA",
+  "nome": "Log-In ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "POMO4.SA",
+  "nome": "Marcopolo PN",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "AURA33.SA",
+  "nome": "Aura Minerals ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "ORVR3.SA",
+  "nome": "Orizon ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "MILS3.SA",
+  "nome": "Mills ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "INBR32.SA",
+  "nome": "Inter&Co (BDR)",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "VULC3.SA",
+  "nome": "Vulcabras ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "VIVA3.SA",
+  "nome": "Vivara ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "CURY3.SA",
+  "nome": "Cury ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "RAPT4.SA",
+  "nome": "Randon PN",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "DIRR3.SA",
+  "nome": "Direcional Engenharia ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "MXRF11.SA",
+  "nome": "Maxi Renda",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "HGLG11.SA",
+  "nome": "CSHG Logística",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "KNRI11.SA",
+  "nome": "Kinea Renda Imobiliária",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "XPLG11.SA",
+  "nome": "XP Log",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "VISC11.SA",
+  "nome": "Vinci Shopping Centers",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "XPML11.SA",
+  "nome": "XP Malls",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "BTLG11.SA",
+  "nome": "BTG Logístico",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "HGBS11.SA",
+  "nome": "Hedge Brasil Shopping",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "VILG11.SA",
+  "nome": "Vinci Logística",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "PVBI11.SA",
+  "nome": "VBI Prime Properties",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "HSML11.SA",
+  "nome": "HSI Mall",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "RBRP11.SA",
+  "nome": "RBR Properties",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "BRCO11.SA",
+  "nome": "Bresco Logística",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "LVBI11.SA",
+  "nome": "VBI Logístico",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "GGRC11.SA",
+  "nome": "GGR Covepi",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "RZTR11.SA",
+  "nome": "Riza Terrax",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "HGRE11.SA",
+  "nome": "CSHG Real Estate",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "VRTA11.SA",
+  "nome": "Fator Verita",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "BCFF11.SA",
+  "nome": "BTG Fundo de Fundos",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "KNCR11.SA",
+  "nome": "Kinea Rendimentos",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "CPTS11.SA",
+  "nome": "Capitânia Securities",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "RECR11.SA",
+  "nome": "REC Recebíveis",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "IRDM11.SA",
+  "nome": "Iridium Recebíveis",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "MCCI11.SA",
+  "nome": "Mauá Capital",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "VGIR11.SA",
+  "nome": "Valora RE III",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "HCTR11.SA",
+  "nome": "Hectare CE",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "PLCR11.SA",
+  "nome": "Plural Recebíveis",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "DEVA11.SA",
+  "nome": "Devant Recebíveis",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "TGAR11.SA",
+  "nome": "TG Ativo Real",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "GTWR11.SA",
+  "nome": "Green Towers",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "RBRR11.SA",
+  "nome": "RBR Rendimento High Grade",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "BRCR11.SA",
+  "nome": "BTG Corporate Offices",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "HFOF11.SA",
+  "nome": "Hedge TOP FOFII",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "JSRE11.SA",
+  "nome": "JS Real Estate",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "KNSC11.SA",
+  "nome": "Kinea Securities",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "VGHF11.SA",
+  "nome": "Valora Hedge Fund",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "AFHI11.SA",
+  "nome": "AF Invest CRI",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "CVBI11.SA",
+  "nome": "VBI CRI",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "HABT11.SA",
+  "nome": "Habitat II",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "HGCR11.SA",
+  "nome": "CSHG Recebíveis",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "NCHB11.SA",
+  "nome": "NCH Brasil Recebíveis",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "PATL11.SA",
+  "nome": "Pátria Logística",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "RECT11.SA",
+  "nome": "REC Renda Imobiliária",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "RVBI11.SA",
+  "nome": "VBI Reits FOF",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "SNFF11.SA",
+  "nome": "Suno Fundo de Fundos",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "SNCI11.SA",
+  "nome": "Suno CRI",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "TRXF11.SA",
+  "nome": "TRX Real Estate",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "URPR11.SA",
+  "nome": "Urca Prime Renda",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "VCJR11.SA",
+  "nome": "Vectis Juros Real",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "VINO11.SA",
+  "nome": "Vinci Offices",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "WHGR11.SA",
+  "nome": "WHG Real Estate",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "XPCI11.SA",
+  "nome": "XP Crédito Imobiliário",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "ALZR11.SA",
+  "nome": "Alianza Trust Renda",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "AIEC11.SA",
+  "nome": "Autonomy Edifícios",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "ARRI11.SA",
+  "nome": "Átrio REIT Recebíveis",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "BLMG11.SA",
+  "nome": "Bluemacaw Logística",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "BPFF11.SA",
+  "nome": "Brasil Plural FOF",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "BTRA11.SA",
+  "nome": "BTG Terras Agrícolas",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "CACR11.SA",
+  "nome": "Cartesia Recebíveis",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "CBOP11.SA",
+  "nome": "Castello Branco Office",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "CEOC11.SA",
+  "nome": "CEO CyrTech Office",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "CLIN11.SA",
+  "nome": "Clave Índices",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "DAMT11.SA",
+  "nome": "Diamante",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "EVBI11.SA",
+  "nome": "VBI Consumo Essencial",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "FATN11.SA",
+  "nome": "Fator Atena",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "FCFL11.SA",
+  "nome": "Campus Faria Lima",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "FEXC11.SA",
+  "nome": "BTG Excellence",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "FIIB11.SA",
+  "nome": "Industrial do Brasil",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "FLCR11.SA",
+  "nome": "Flair CRI",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "GALG11.SA",
+  "nome": "Guardian Logística",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "GARE11.SA",
+  "nome": "Guardian Real Estate",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "HGFF11.SA",
+  "nome": "CSHG FoF",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "HGPO11.SA",
+  "nome": "CSHG Prime Offices",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "HGRU11.SA",
+  "nome": "CSHG Renda Urbana",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "HSLG11.SA",
+  "nome": "HSI Logística",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "HTMX11.SA",
+  "nome": "Hotel Maxinvest",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "HUSC11.SA",
+  "nome": "Husc",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "KCRE11.SA",
+  "nome": "Kinea Crédito Agro",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "KFOF11.SA",
+  "nome": "Kinea FoF",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "KISU11.SA",
+  "nome": "Kilima Suno",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "KNHY11.SA",
+  "nome": "Kinea High Yield",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "KNIP11.SA",
+  "nome": "Kinea Índice Preços",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "LGCP11.SA",
+  "nome": "SDI Logística",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "LIFE11.SA",
+  "nome": "Life Capital",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "MALL11.SA",
+  "nome": "Malls Brasil Plural",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "MAXR11.SA",
+  "nome": "Max Retail",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "MGFF11.SA",
+  "nome": "Mogno FoF",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "MORC11.SA",
+  "nome": "More CRI",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "MFII11.SA",
+  "nome": "Mérito Desenvolvimento",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "NEWL11.SA",
+  "nome": "Newport Logística",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "OUJP11.SA",
+  "nome": "Ourinvest JPP",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "PATC11.SA",
+  "nome": "Pátria Edifícios Corporativos",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "QAGR11.SA",
+  "nome": "Quasar Agro",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "RBFF11.SA",
+  "nome": "Rio Bravo FOF",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "RBRF11.SA",
+  "nome": "RBR Alpha",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "RBRY11.SA",
+  "nome": "RBR Crédito High Yield",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "RBVA11.SA",
+  "nome": "Rio Bravo Renda Varejo",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "RELG11.SA",
+  "nome": "REC Logística",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "RFOF11.SA",
+  "nome": "RB Capital FOF",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "SADI11.SA",
+  "nome": "Santander Papéis",
+  "categoria": "fii"
+ },
+ {
+  "ticker": "BOVA11.SA",
+  "nome": "iShares Ibovespa",
+  "categoria": "etf"
+ },
+ {
+  "ticker": "IVVB11.SA",
+  "nome": "iShares S&P 500",
+  "categoria": "etf"
+ },
+ {
+  "ticker": "SMAL11.SA",
+  "nome": "iShares Small Cap",
+  "categoria": "etf"
+ },
+ {
+  "ticker": "DIVO11.SA",
+  "nome": "It Now IDIV",
+  "categoria": "etf"
+ },
+ {
+  "ticker": "HASH11.SA",
+  "nome": "Hashdex Crypto",
+  "categoria": "etf"
+ },
+ {
+  "ticker": "ECOO11.SA",
+  "nome": "iShares Carbono",
+  "categoria": "etf"
+ },
+ {
+  "ticker": "SPXI11.SA",
+  "nome": "It Now S&P 500",
+  "categoria": "etf"
+ },
+ {
+  "ticker": "GOLD11.SA",
+  "nome": "Trend Ouro",
+  "categoria": "etf"
+ },
+ {
+  "ticker": "XFIX11.SA",
+  "nome": "Trend IFIX",
+  "categoria": "etf"
+ },
+ {
+  "ticker": "FIND11.SA",
+  "nome": "It Now IFNC",
+  "categoria": "etf"
+ },
+ {
+  "ticker": "MATB11.SA",
+  "nome": "It Now IMAT",
+  "categoria": "etf"
+ },
+ {
+  "ticker": "ISUS11.SA",
+  "nome": "It Now ISE",
+  "categoria": "etf"
+ },
+ {
+  "ticker": "IMAB11.SA",
+  "nome": "It Now IMA-B",
+  "categoria": "etf"
+ },
+ {
+  "ticker": "B5P211.SA",
+  "nome": "It Now IMA-B5+",
+  "categoria": "etf"
+ },
+ {
+  "ticker": "IRFM11.SA",
+  "nome": "It Now IRF-M P2",
+  "categoria": "etf"
+ },
+ {
+  "ticker": "FIXA11.SA",
+  "nome": "Mirae Renda Fixa",
+  "categoria": "etf"
+ },
+ {
+  "ticker": "NASD11.SA",
+  "nome": "Trend Nasdaq 100",
+  "categoria": "etf"
+ },
+ {
+  "ticker": "EURP11.SA",
+  "nome": "Trend Europa",
+  "categoria": "etf"
+ },
+ {
+  "ticker": "ACWI11.SA",
+  "nome": "Trend MSCI ACWI",
+  "categoria": "etf"
+ },
+ {
+  "ticker": "BOVV11.SA",
+  "nome": "It Now Ibovespa",
+  "categoria": "etf"
+ },
+ {
+  "ticker": "BRAX11.SA",
+  "nome": "iShares IBrX 100",
+  "categoria": "etf"
+ },
+ {
+  "ticker": "TECK11.SA",
+  "nome": "It Now NYSE FANG",
+  "categoria": "etf"
+ },
+ {
+  "ticker": "QBTC11.SA",
+  "nome": "QR Bitcoin",
+  "categoria": "etf"
+ },
+ {
+  "ticker": "ETHE11.SA",
+  "nome": "Hashdex Ethereum",
+  "categoria": "etf"
+ },
+ {
+  "ticker": "DEFI11.SA",
+  "nome": "Hashdex DeFi",
+  "categoria": "etf"
+ },
+ {
+  "ticker": "WEB311.SA",
+  "nome": "Hashdex Web3",
+  "categoria": "etf"
+ },
+ {
+  "ticker": "CRPT11.SA",
+  "nome": "Investo CriptoTop",
+  "categoria": "etf"
+ },
+ {
+  "ticker": "QDFI11.SA",
+  "nome": "QR DeFi",
+  "categoria": "etf"
+ },
+ {
+  "ticker": "META11.SA",
+  "nome": "Hashdex Metaverso",
+  "categoria": "etf"
+ },
+ {
+  "ticker": "NFTS11.SA",
+  "nome": "Investo NFT",
+  "categoria": "etf"
+ },
+ {
+  "ticker": "AGRI11.SA",
+  "nome": "Trend Agronegócio",
+  "categoria": "etf"
+ },
+ {
+  "ticker": "FOOD11.SA",
+  "nome": "It Now Alimentos",
+  "categoria": "etf"
+ },
+ {
+  "ticker": "UTEC11.SA",
+  "nome": "Trend Tech USA",
+  "categoria": "etf"
+ },
+ {
+  "ticker": "ASIA11.SA",
+  "nome": "Trend Ásia",
+  "categoria": "etf"
+ },
+ {
+  "ticker": "XINA11.SA",
+  "nome": "Trend China",
+  "categoria": "etf"
+ },
+ {
+  "ticker": "JAPA11.SA",
+  "nome": "Trend Japão",
+  "categoria": "etf"
+ },
+ {
+  "ticker": "BITH11.SA",
+  "nome": "Hashdex Bitcoin",
+  "categoria": "etf"
+ },
+ {
+  "ticker": "BDOM11.SA",
+  "nome": "Bradesco Dividendos",
+  "categoria": "etf"
+ },
+ {
+  "ticker": "SMAB11.SA",
+  "nome": "It Now SmartBeta",
+  "categoria": "etf"
+ },
+ {
+  "ticker": "GOVE11.SA",
+  "nome": "It Now IGCT",
+  "categoria": "etf"
+ },
+ {
+  "ticker": "BOVB11.SA",
+  "nome": "Bradesco Ibovespa",
+  "categoria": "etf"
+ },
+ {
+  "ticker": "BBSD11.SA",
+  "nome": "BB Dividendos",
+  "categoria": "etf"
+ },
+ {
+  "ticker": "PIBB11.SA",
+  "nome": "It Now PIBBr",
+  "categoria": "etf"
+ },
+ {
+  "ticker": "SPXB11.SA",
+  "nome": "BTG S&P 500",
+  "categoria": "etf"
+ },
+ {
+  "ticker": "NDIV11.SA",
+  "nome": "Nubank Dividendos",
+  "categoria": "etf"
+ },
+ {
+  "ticker": "5GTK11.SA",
+  "nome": "Trend 5G Tech",
+  "categoria": "etf"
+ },
+ {
+  "ticker": "TECB11.SA",
+  "nome": "BTG Tecnologia",
+  "categoria": "etf"
+ },
+ {
+  "ticker": "CHIP11.SA",
+  "nome": "Trend Semicond",
+  "categoria": "etf"
+ },
+ {
+  "ticker": "ENER11.SA",
+  "nome": "Trend Energia Limpa",
+  "categoria": "etf"
+ },
+ {
+  "ticker": "AAPL34.SA",
+  "nome": "Apple",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "MSFT34.SA",
+  "nome": "Microsoft",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "GOOGL34.SA",
+  "nome": "Alphabet (Google)",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "AMZO34.SA",
+  "nome": "Amazon",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "META34.SA",
+  "nome": "Meta (Facebook)",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "TSLA34.SA",
+  "nome": "Tesla",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "NVDC34.SA",
+  "nome": "NVIDIA",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "NFLX34.SA",
+  "nome": "Netflix",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "DISB34.SA",
+  "nome": "Disney",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "COCA34.SA",
+  "nome": "Coca-Cola",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "MCDC34.SA",
+  "nome": "McDonald's",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "NIKE34.SA",
+  "nome": "Nike",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "JPMC34.SA",
+  "nome": "JPMorgan Chase",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "BOAC34.SA",
+  "nome": "Bank of America",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "GSGI34.SA",
+  "nome": "Goldman Sachs",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "MSBR34.SA",
+  "nome": "Morgan Stanley",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "VISA34.SA",
+  "nome": "Visa",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "MAST34.SA",
+  "nome": "Mastercard",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "PYPL34.SA",
+  "nome": "PayPal",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "AMGN34.SA",
+  "nome": "Amgen",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "PFIZ34.SA",
+  "nome": "Pfizer",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "JNJB34.SA",
+  "nome": "Johnson & Johnson",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "MRCK34.SA",
+  "nome": "Merck",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "ABBV34.SA",
+  "nome": "AbbVie",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "LILY34.SA",
+  "nome": "Eli Lilly",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "AVGO34.SA",
+  "nome": "Broadcom",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "ORCL34.SA",
+  "nome": "Oracle",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "ADBE34.SA",
+  "nome": "Adobe",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "CSCO34.SA",
+  "nome": "Cisco",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "INTC34.SA",
+  "nome": "Intel",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "QCOM34.SA",
+  "nome": "Qualcomm",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "TXRX34.SA",
+  "nome": "Texas Instruments",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "APTS34.SA",
+  "nome": "Applied Materials",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "LRCX34.SA",
+  "nome": "Lam Research",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "KLAC34.SA",
+  "nome": "KLA Corporation",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "ASML34.SA",
+  "nome": "ASML",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "XOMI34.SA",
+  "nome": "Xiaomi",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "BABA34.SA",
+  "nome": "Alibaba",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "BIDU34.SA",
+  "nome": "Baidu",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "JDCO34.SA",
+  "nome": "JD.com",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "NTES34.SA",
+  "nome": "NetEase",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "TMCO34.SA",
+  "nome": "Tencent Music",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "UBER34.SA",
+  "nome": "Uber",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "ABNB34.SA",
+  "nome": "Airbnb",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "BKNG34.SA",
+  "nome": "Booking Holdings",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "EXXO34.SA",
+  "nome": "Exxon Mobil",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "CHVX34.SA",
+  "nome": "Chevron",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "SHEL34.SA",
+  "nome": "Shell",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "BPQI34.SA",
+  "nome": "BP",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "RIGG34.SA",
+  "nome": "Transocean",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "FBOK34.SA",
+  "nome": "Meta Platforms",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "TWTR34.SA",
+  "nome": "Twitter/X",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "SPOT34.SA",
+  "nome": "Spotify",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "DHER34.SA",
+  "nome": "Delivery Hero",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "PINS34.SA",
+  "nome": "Pinterest",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "SNAP34.SA",
+  "nome": "Snap",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "ROKU34.SA",
+  "nome": "Roku",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "SHOP34.SA",
+  "nome": "Shopify",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "ETSY34.SA",
+  "nome": "Etsy",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "EBAY34.SA",
+  "nome": "eBay",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "WALM34.SA",
+  "nome": "Walmart",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "TGTB34.SA",
+  "nome": "Target",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "COST34.SA",
+  "nome": "Costco",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "HOME34.SA",
+  "nome": "Home Depot",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "LOWC34.SA",
+  "nome": "Lowe's",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "STBK34.SA",
+  "nome": "Starbucks",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "SBUB34.SA",
+  "nome": "Starbucks",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "PCAR34.SA",
+  "nome": "PACCAR",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "FDMO34.SA",
+  "nome": "Ford Motor",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "GMCO34.SA",
+  "nome": "General Motors",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "FCXO34.SA",
+  "nome": "Freeport-McMoRan",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "NEWM34.SA",
+  "nome": "Newmont Mining",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "RIOT34.SA",
+  "nome": "Riot Platforms",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "MARA34.SA",
+  "nome": "Marathon Digital",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "COIN34.SA",
+  "nome": "Coinbase",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "BERK34.SA",
+  "nome": "Berkshire Hathaway",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "ATTB34.SA",
+  "nome": "AT&T",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "VERZ34.SA",
+  "nome": "Verizon",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "TMOS34.SA",
+  "nome": "T-Mobile",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "CMCS34.SA",
+  "nome": "Comcast",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "CHTR34.SA",
+  "nome": "Charter Comm",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "FCEL34.SA",
+  "nome": "FuelCell Energy",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "PLUG34.SA",
+  "nome": "Plug Power",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "BLNK34.SA",
+  "nome": "Blink Charging",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "LCID34.SA",
+  "nome": "Lucid Motors",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "RIVN34.SA",
+  "nome": "Rivian",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "RACE34.SA",
+  "nome": "Ferrari",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "ARCO34.SA",
+  "nome": "Arcos Dorados",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "C1AT34.SA",
+  "nome": "Caterpillar",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "DEEC34.SA",
+  "nome": "Deere & Company",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "HONB34.SA",
+  "nome": "Honeywell",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "GEOO34.SA",
+  "nome": "GE Aerospace",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "MMMC34.SA",
+  "nome": "3M",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "UPSS34.SA",
+  "nome": "UPS",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "FEDX34.SA",
+  "nome": "FedEx",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "SCHW34.SA",
+  "nome": "Charles Schwab",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "SPGI34.SA",
+  "nome": "S&P Global",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "MDYC34.SA",
+  "nome": "Moody's",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "BLAK34.SA",
+  "nome": "BlackRock",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "CATP34.SA",
+  "nome": "Capital One",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "MOTV3.SA",
+  "nome": "Motiva (ex-CCR) ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "ISAE4.SA",
+  "nome": "ISA Energia (ex-CTEEP) PN",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "AZZA3.SA",
+  "nome": "Azzas 2154 (Arezzo+Soma) ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "ALOS3.SA",
+  "nome": "Allos (Aliansce Sonae+BR Malls) ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "BRAV3.SA",
+  "nome": "Brava Energia (3R+Enauta) ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "AXIA3.SA",
+  "nome": "Axia Energia (ex-Eletrobras) ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "M1TA34.SA",
+  "nome": "Meta Platforms",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "GOGL34.SA",
+  "nome": "Alphabet (Google)",
+  "categoria": "bdr"
+ },
+ {
+  "ticker": "ITSA4.SA",
+  "nome": "Itaúsa PN",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "CMIN3.SA",
+  "nome": "CSN Mineração ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "SMFT3.SA",
+  "nome": "Smart Fit ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "EMBJ3.SA",
+  "nome": "Embraer ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "MBRF3.SA",
+  "nome": "MBRF ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "NATU3.SA",
+  "nome": "Natura ON",
+  "categoria": "acao"
+ },
+ {
+  "ticker": "CPLE3.SA",
+  "nome": "Copel ON",
+  "categoria": "acao"
+ }
+]

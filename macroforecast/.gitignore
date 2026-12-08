@@ -1,0 +1,25 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.benchmarks/
+
+# Caches e saídas locais
+.news_cache/
+.cache/
+*.log
+out/
+
+# Segredos: nunca versionar
+.env
+*.env
+*.jks
+*.keystore
+key.properties
+service-account*.json

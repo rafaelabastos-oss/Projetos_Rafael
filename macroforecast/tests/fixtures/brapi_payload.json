@@ -1,0 +1,47 @@
+{
+ "results": [
+  {
+   "symbol": "PETR4",
+   "currency": "BRL",
+   "historicalDataPrice": [
+    {
+     "date": 1796130000,
+     "open": 38.1,
+     "high": 38.4,
+     "low": 37.800000000000004,
+     "close": 38.1,
+     "volume": 1000,
+     "adjustedClose": 37.2
+    },
+    {
+     "date": 1796216400,
+     "open": 38.55,
+     "high": 38.849999999999994,
+     "low": 38.25,
+     "close": 38.55,
+     "volume": 1001,
+     "adjustedClose": 37.64
+    },
+    {
+     "date": 1796302800,
+     "open": 38.02,
+     "high": 38.32,
+     "low": 37.720000000000006,
+     "close": 38.02,
+     "volume": 1002,
+     "adjustedClose": 37.12
+    },
+    {
+     "date": 1796389200,
+     "open": 39.0,
+     "high": 39.3,
+     "low": 38.7,
+     "close": 39.0,
+     "volume": 1003,
+     "adjustedClose": 38.08
+    }
+   ]
+  }
+ ],
+ "requestedAt": "2026-12-05T00:00:00.000Z"
+}
