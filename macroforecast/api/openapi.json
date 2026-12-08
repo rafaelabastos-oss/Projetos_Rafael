@@ -1,0 +1,1969 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "MacroForecast API",
+  "description": "Simulação estatística de preços de ativos da B3. Uso educacional; não constitui recomendação de investimento.",
+  "version": "1.0.0"
+ },
+ "paths": {
+  "/v1/health": {
+   "get": {
+    "tags": [
+     "sistema"
+    ],
+    "summary": "Health",
+    "operationId": "health_v1_health_get",
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HealthOut"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/meta": {
+   "get": {
+    "tags": [
+     "sistema"
+    ],
+    "summary": "Meta",
+    "operationId": "meta_v1_meta_get",
+    "parameters": [
+     {
+      "name": "x-installation-id",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Installation-Id"
+      }
+     },
+     {
+      "name": "x-play-integrity",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Play-Integrity"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MetaOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/assets": {
+   "get": {
+    "tags": [
+     "ativos"
+    ],
+    "summary": "Assets",
+    "operationId": "assets_v1_assets_get",
+    "parameters": [
+     {
+      "name": "q",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "string",
+       "maxLength": 40,
+       "default": "",
+       "title": "Q"
+      }
+     },
+     {
+      "name": "categoria",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string",
+         "pattern": "^(acao|fii|etf|bdr)$"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Categoria"
+      }
+     },
+     {
+      "name": "limite",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 500,
+       "minimum": 1,
+       "default": 50,
+       "title": "Limite"
+      }
+     },
+     {
+      "name": "x-installation-id",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Installation-Id"
+      }
+     },
+     {
+      "name": "x-play-integrity",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Play-Integrity"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AtivosOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Validation Error",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "/v1/assets/{codigo}": {
+   "get": {
+    "tags": [
+     "ativos"
+    ],
+    "summary": "Asset",
+    "operationId": "asset_v1_assets__codigo__get",
+    "parameters": [
+     {
+      "name": "codigo",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Codigo"
+      }
+     },
+     {
+      "name": "x-installation-id",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Installation-Id"
+      }
+     },
+     {
+      "name": "x-play-integrity",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Play-Integrity"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/AtivoOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErroOut"
+        }
+       }
+      },
+      "description": "Unprocessable Content"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErroOut"
+        }
+       }
+      },
+      "description": "Too Many Requests"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErroOut"
+        }
+       }
+      },
+      "description": "Forbidden"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErroOut"
+        }
+       }
+      },
+      "description": "Service Unavailable"
+     }
+    }
+   }
+  },
+  "/v1/assets/{codigo}/history": {
+   "get": {
+    "tags": [
+     "ativos"
+    ],
+    "summary": "History",
+    "operationId": "history_v1_assets__codigo__history_get",
+    "parameters": [
+     {
+      "name": "codigo",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Codigo"
+      }
+     },
+     {
+      "name": "pontos",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "maximum": 2600,
+       "minimum": 20,
+       "default": 520,
+       "title": "Pontos"
+      }
+     },
+     {
+      "name": "x-installation-id",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Installation-Id"
+      }
+     },
+     {
+      "name": "x-play-integrity",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Play-Integrity"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HistoricoOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErroOut"
+        }
+       }
+      },
+      "description": "Unprocessable Content"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErroOut"
+        }
+       }
+      },
+      "description": "Too Many Requests"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErroOut"
+        }
+       }
+      },
+      "description": "Forbidden"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErroOut"
+        }
+       }
+      },
+      "description": "Service Unavailable"
+     }
+    }
+   }
+  },
+  "/v1/forecast": {
+   "post": {
+    "tags": [
+     "previsão"
+    ],
+    "summary": "Forecast",
+    "operationId": "forecast_v1_forecast_post",
+    "parameters": [
+     {
+      "name": "x-installation-id",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Installation-Id"
+      }
+     },
+     {
+      "name": "x-play-integrity",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Play-Integrity"
+      }
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ForecastIn"
+       }
+      }
+     }
+    },
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ForecastOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErroOut"
+        }
+       }
+      },
+      "description": "Unprocessable Content"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErroOut"
+        }
+       }
+      },
+      "description": "Too Many Requests"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErroOut"
+        }
+       }
+      },
+      "description": "Forbidden"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErroOut"
+        }
+       }
+      },
+      "description": "Service Unavailable"
+     }
+    }
+   }
+  },
+  "/v1/macro": {
+   "get": {
+    "tags": [
+     "macro"
+    ],
+    "summary": "Macro",
+    "operationId": "macro_v1_macro_get",
+    "parameters": [
+     {
+      "name": "x-installation-id",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Installation-Id"
+      }
+     },
+     {
+      "name": "x-play-integrity",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Play-Integrity"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/MacroOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErroOut"
+        }
+       }
+      },
+      "description": "Unprocessable Content"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErroOut"
+        }
+       }
+      },
+      "description": "Too Many Requests"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErroOut"
+        }
+       }
+      },
+      "description": "Forbidden"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErroOut"
+        }
+       }
+      },
+      "description": "Service Unavailable"
+     }
+    }
+   }
+  },
+  "/v1/assets/{codigo}/backtest": {
+   "get": {
+    "tags": [
+     "previsão"
+    ],
+    "summary": "Backtest",
+    "operationId": "backtest_v1_assets__codigo__backtest_get",
+    "parameters": [
+     {
+      "name": "codigo",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string",
+       "title": "Codigo"
+      }
+     },
+     {
+      "name": "horizonte",
+      "in": "query",
+      "required": false,
+      "schema": {
+       "type": "integer",
+       "default": 21,
+       "title": "Horizonte"
+      }
+     },
+     {
+      "name": "x-installation-id",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Installation-Id"
+      }
+     },
+     {
+      "name": "x-play-integrity",
+      "in": "header",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "X-Play-Integrity"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "description": "Successful Response",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/BacktestOut"
+        }
+       }
+      }
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErroOut"
+        }
+       }
+      },
+      "description": "Unprocessable Content"
+     },
+     "429": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErroOut"
+        }
+       }
+      },
+      "description": "Too Many Requests"
+     },
+     "403": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErroOut"
+        }
+       }
+      },
+      "description": "Forbidden"
+     },
+     "503": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/ErroOut"
+        }
+       }
+      },
+      "description": "Service Unavailable"
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "schemas": {
+   "AtivoOut": {
+    "properties": {
+     "ticker": {
+      "type": "string",
+      "title": "Ticker"
+     },
+     "codigo": {
+      "type": "string",
+      "title": "Codigo"
+     },
+     "nome": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Nome"
+     },
+     "categoria": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Categoria"
+     },
+     "ultimo_pregao": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ultimo Pregao"
+     }
+    },
+    "type": "object",
+    "required": [
+     "ticker",
+     "codigo",
+     "nome",
+     "categoria"
+    ],
+    "title": "AtivoOut"
+   },
+   "AtivosOut": {
+    "properties": {
+     "total": {
+      "type": "integer",
+      "title": "Total"
+     },
+     "ativos": {
+      "items": {
+       "$ref": "#/components/schemas/AtivoOut"
+      },
+      "type": "array",
+      "title": "Ativos"
+     },
+     "catalogo_gerado_em": {
+      "type": "string",
+      "title": "Catalogo Gerado Em"
+     }
+    },
+    "type": "object",
+    "required": [
+     "total",
+     "ativos",
+     "catalogo_gerado_em"
+    ],
+    "title": "AtivosOut"
+   },
+   "BacktestOut": {
+    "properties": {
+     "ticker": {
+      "type": "string",
+      "title": "Ticker"
+     },
+     "metodo": {
+      "type": "string",
+      "title": "Metodo"
+     },
+     "horizonte": {
+      "type": "integer",
+      "title": "Horizonte"
+     },
+     "n_origens": {
+      "type": "integer",
+      "title": "N Origens"
+     },
+     "sobreposicao": {
+      "type": "boolean",
+      "title": "Sobreposicao"
+     },
+     "cobertura_90": {
+      "type": "number",
+      "title": "Cobertura 90"
+     },
+     "kupiec_p_90": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Kupiec P 90"
+     },
+     "excecoes_var95": {
+      "type": "number",
+      "title": "Excecoes Var95"
+     },
+     "kupiec_p_var95": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Kupiec P Var95"
+     },
+     "christoffersen_p_var95": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Christoffersen P Var95"
+     },
+     "crps_medio": {
+      "type": "number",
+      "title": "Crps Medio"
+     },
+     "pinball_medio": {
+      "type": "number",
+      "title": "Pinball Medio"
+     },
+     "acerto_direcao": {
+      "type": "number",
+      "title": "Acerto Direcao"
+     },
+     "acerto_direcao_ic95": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Acerto Direcao Ic95"
+     },
+     "pit_histograma": {
+      "items": {
+       "type": "integer"
+      },
+      "type": "array",
+      "title": "Pit Histograma"
+     },
+     "calibrado": {
+      "type": "boolean",
+      "title": "Calibrado"
+     },
+     "tempo_s": {
+      "type": "number",
+      "title": "Tempo S"
+     },
+     "modelo_escolhido": {
+      "type": "string",
+      "title": "Modelo Escolhido"
+     },
+     "aviso": {
+      "type": "string",
+      "title": "Aviso"
+     }
+    },
+    "type": "object",
+    "required": [
+     "ticker",
+     "metodo",
+     "horizonte",
+     "n_origens",
+     "sobreposicao",
+     "cobertura_90",
+     "kupiec_p_90",
+     "excecoes_var95",
+     "kupiec_p_var95",
+     "christoffersen_p_var95",
+     "crps_medio",
+     "pinball_medio",
+     "acerto_direcao",
+     "acerto_direcao_ic95",
+     "pit_histograma",
+     "calibrado",
+     "tempo_s",
+     "modelo_escolhido",
+     "aviso"
+    ],
+    "title": "BacktestOut"
+   },
+   "CenarioOut": {
+    "properties": {
+     "preco_final": {
+      "type": "number",
+      "title": "Preco Final"
+     },
+     "retorno_pct": {
+      "type": "number",
+      "title": "Retorno Pct"
+     },
+     "serie": {
+      "items": {
+       "type": "number"
+      },
+      "type": "array",
+      "title": "Serie"
+     }
+    },
+    "type": "object",
+    "required": [
+     "preco_final",
+     "retorno_pct",
+     "serie"
+    ],
+    "title": "CenarioOut"
+   },
+   "DadosOut": {
+    "properties": {
+     "fonte": {
+      "type": "string",
+      "title": "Fonte"
+     },
+     "obtido_em": {
+      "type": "string",
+      "title": "Obtido Em"
+     },
+     "inicio": {
+      "type": "string",
+      "title": "Inicio"
+     },
+     "ultimo_pregao": {
+      "type": "string",
+      "title": "Ultimo Pregao"
+     },
+     "preco_atual": {
+      "type": "number",
+      "title": "Preco Atual"
+     },
+     "n_pregoes": {
+      "type": "integer",
+      "title": "N Pregoes"
+     }
+    },
+    "type": "object",
+    "required": [
+     "fonte",
+     "obtido_em",
+     "inicio",
+     "ultimo_pregao",
+     "preco_atual",
+     "n_pregoes"
+    ],
+    "title": "DadosOut"
+   },
+   "DriftOut": {
+    "properties": {
+     "modo": {
+      "type": "string",
+      "title": "Modo"
+     },
+     "drift_log_anual": {
+      "type": "number",
+      "title": "Drift Log Anual"
+     },
+     "retorno_total_historico_anual": {
+      "type": "number",
+      "title": "Retorno Total Historico Anual"
+     },
+     "erro_padrao_anual": {
+      "type": "number",
+      "title": "Erro Padrao Anual"
+     },
+     "peso_historico": {
+      "type": "number",
+      "title": "Peso Historico"
+     },
+     "proventos_anual": {
+      "type": "number",
+      "title": "Proventos Anual"
+     },
+     "taxa_livre_risco_anual": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Taxa Livre Risco Anual"
+     },
+     "ajuste_experimental_anual": {
+      "type": "number",
+      "title": "Ajuste Experimental Anual"
+     },
+     "delta_cenarios_anual": {
+      "type": "number",
+      "title": "Delta Cenarios Anual"
+     }
+    },
+    "type": "object",
+    "required": [
+     "modo",
+     "drift_log_anual",
+     "retorno_total_historico_anual",
+     "erro_padrao_anual",
+     "peso_historico",
+     "proventos_anual",
+     "taxa_livre_risco_anual",
+     "ajuste_experimental_anual",
+     "delta_cenarios_anual"
+    ],
+    "title": "DriftOut"
+   },
+   "ErroDetalhe": {
+    "properties": {
+     "codigo": {
+      "type": "string",
+      "title": "Codigo"
+     },
+     "mensagem": {
+      "type": "string",
+      "title": "Mensagem"
+     }
+    },
+    "type": "object",
+    "required": [
+     "codigo",
+     "mensagem"
+    ],
+    "title": "ErroDetalhe"
+   },
+   "ErroOut": {
+    "properties": {
+     "erro": {
+      "$ref": "#/components/schemas/ErroDetalhe"
+     }
+    },
+    "type": "object",
+    "required": [
+     "erro"
+    ],
+    "title": "ErroOut"
+   },
+   "FocusValor": {
+    "properties": {
+     "mediana": {
+      "type": "number",
+      "title": "Mediana"
+     },
+     "data": {
+      "type": "string",
+      "title": "Data"
+     },
+     "ano": {
+      "type": "integer",
+      "title": "Ano"
+     }
+    },
+    "type": "object",
+    "required": [
+     "mediana",
+     "data",
+     "ano"
+    ],
+    "title": "FocusValor"
+   },
+   "ForecastIn": {
+    "properties": {
+     "ticker": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9]{4,7}(\\.SA)?$",
+      "title": "Ticker",
+      "examples": [
+       "PETR4"
+      ]
+     },
+     "horizonte": {
+      "type": "integer",
+      "maximum": 504.0,
+      "minimum": 1.0,
+      "title": "Horizonte",
+      "description": "Horizonte em pregões.",
+      "default": 21
+     },
+     "simulacoes": {
+      "type": "integer",
+      "maximum": 50000.0,
+      "minimum": 1000.0,
+      "title": "Simulacoes",
+      "default": 20000
+     },
+     "inovacoes": {
+      "type": "string",
+      "enum": [
+       "t",
+       "skewt",
+       "fhs",
+       "normal"
+      ],
+      "title": "Inovacoes",
+      "default": "t"
+     },
+     "modo_drift": {
+      "type": "string",
+      "enum": [
+       "historico",
+       "neutro_a_risco",
+       "zero"
+      ],
+      "title": "Modo Drift",
+      "default": "historico"
+     },
+     "semente": {
+      "anyOf": [
+       {
+        "type": "integer",
+        "maximum": 2147483647.0,
+        "minimum": 0.0
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Semente",
+      "description": "Sem semente, o servidor usa uma fixa por ativo, dia e parâmetros."
+     },
+     "ajuste_macro_experimental": {
+      "type": "boolean",
+      "title": "Ajuste Macro Experimental",
+      "default": false
+     }
+    },
+    "additionalProperties": false,
+    "type": "object",
+    "required": [
+     "ticker"
+    ],
+    "title": "ForecastIn"
+   },
+   "ForecastOut": {
+    "properties": {
+     "ativo": {
+      "$ref": "#/components/schemas/AtivoOut"
+     },
+     "gerado_em": {
+      "type": "string",
+      "title": "Gerado Em"
+     },
+     "dados": {
+      "$ref": "#/components/schemas/DadosOut"
+     },
+     "parametros": {
+      "$ref": "#/components/schemas/ParametrosOut"
+     },
+     "modelo": {
+      "$ref": "#/components/schemas/ModeloOut"
+     },
+     "inovacoes": {
+      "additionalProperties": {
+       "anyOf": [
+        {
+         "type": "number"
+        },
+        {
+         "type": "integer"
+        },
+        {
+         "type": "string"
+        }
+       ]
+      },
+      "type": "object",
+      "title": "Inovacoes"
+     },
+     "drift": {
+      "$ref": "#/components/schemas/DriftOut"
+     },
+     "historico": {
+      "$ref": "#/components/schemas/SerieOut"
+     },
+     "projecao": {
+      "$ref": "#/components/schemas/ProjecaoOut"
+     },
+     "cenarios": {
+      "additionalProperties": {
+       "$ref": "#/components/schemas/CenarioOut"
+      },
+      "type": "object",
+      "title": "Cenarios"
+     },
+     "trajetorias_amostra": {
+      "items": {
+       "items": {
+        "type": "number"
+       },
+       "type": "array"
+      },
+      "type": "array",
+      "title": "Trajetorias Amostra"
+     },
+     "metricas": {
+      "$ref": "#/components/schemas/MetricasOut"
+     },
+     "histograma": {
+      "$ref": "#/components/schemas/HistogramaOut"
+     },
+     "risco": {
+      "$ref": "#/components/schemas/RiscoOut"
+     },
+     "leitura": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Leitura"
+     },
+     "macro": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/MacroOut"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "avisos": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Avisos"
+     },
+     "aviso_legal": {
+      "type": "string",
+      "title": "Aviso Legal"
+     },
+     "tempo_s": {
+      "type": "number",
+      "title": "Tempo S"
+     }
+    },
+    "type": "object",
+    "required": [
+     "ativo",
+     "gerado_em",
+     "dados",
+     "parametros",
+     "modelo",
+     "inovacoes",
+     "drift",
+     "historico",
+     "projecao",
+     "cenarios",
+     "trajetorias_amostra",
+     "metricas",
+     "histograma",
+     "risco",
+     "leitura",
+     "macro",
+     "avisos",
+     "aviso_legal",
+     "tempo_s"
+    ],
+    "title": "ForecastOut"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "type": "array",
+      "title": "Detail"
+     }
+    },
+    "type": "object",
+    "title": "HTTPValidationError"
+   },
+   "HealthOut": {
+    "properties": {
+     "status": {
+      "type": "string",
+      "const": "ok",
+      "title": "Status"
+     },
+     "versao": {
+      "type": "string",
+      "title": "Versao"
+     },
+     "provedor_precos": {
+      "type": "string",
+      "title": "Provedor Precos"
+     },
+     "integridade": {
+      "type": "string",
+      "title": "Integridade"
+     },
+     "catalogo": {
+      "additionalProperties": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "type": "object",
+      "title": "Catalogo"
+     }
+    },
+    "type": "object",
+    "required": [
+     "status",
+     "versao",
+     "provedor_precos",
+     "integridade",
+     "catalogo"
+    ],
+    "title": "HealthOut"
+   },
+   "HistogramaOut": {
+    "properties": {
+     "limites": {
+      "items": {
+       "type": "number"
+      },
+      "type": "array",
+      "title": "Limites"
+     },
+     "frequencia": {
+      "items": {
+       "type": "number"
+      },
+      "type": "array",
+      "title": "Frequencia"
+     }
+    },
+    "type": "object",
+    "required": [
+     "limites",
+     "frequencia"
+    ],
+    "title": "HistogramaOut"
+   },
+   "HistoricoOut": {
+    "properties": {
+     "ticker": {
+      "type": "string",
+      "title": "Ticker"
+     },
+     "fonte": {
+      "type": "string",
+      "title": "Fonte"
+     },
+     "ultimo_pregao": {
+      "type": "string",
+      "title": "Ultimo Pregao"
+     },
+     "datas": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Datas"
+     },
+     "precos": {
+      "items": {
+       "type": "number"
+      },
+      "type": "array",
+      "title": "Precos"
+     }
+    },
+    "type": "object",
+    "required": [
+     "ticker",
+     "fonte",
+     "ultimo_pregao",
+     "datas",
+     "precos"
+    ],
+    "title": "HistoricoOut"
+   },
+   "MacroOut": {
+    "properties": {
+     "selic_meta_pct": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Selic Meta Pct"
+     },
+     "ipca_12m_pct": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ipca 12M Pct"
+     },
+     "ipca_ultimo_mes_pct": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Ipca Ultimo Mes Pct"
+     },
+     "cambio_usd": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Cambio Usd"
+     },
+     "data_cambio": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Data Cambio"
+     },
+     "focus": {
+      "additionalProperties": {
+       "additionalProperties": {
+        "$ref": "#/components/schemas/FocusValor"
+       },
+       "type": "object"
+      },
+      "type": "object",
+      "title": "Focus"
+     },
+     "contexto": {
+      "type": "string",
+      "title": "Contexto"
+     },
+     "contexto_pontos": {
+      "type": "integer",
+      "title": "Contexto Pontos"
+     },
+     "ajuste_experimental_anual": {
+      "type": "number",
+      "title": "Ajuste Experimental Anual"
+     },
+     "fonte": {
+      "type": "string",
+      "title": "Fonte"
+     },
+     "obtido_em": {
+      "type": "string",
+      "title": "Obtido Em"
+     }
+    },
+    "type": "object",
+    "required": [
+     "selic_meta_pct",
+     "ipca_12m_pct",
+     "ipca_ultimo_mes_pct",
+     "cambio_usd",
+     "data_cambio",
+     "focus",
+     "contexto",
+     "contexto_pontos",
+     "ajuste_experimental_anual",
+     "fonte",
+     "obtido_em"
+    ],
+    "title": "MacroOut"
+   },
+   "MetaOut": {
+    "properties": {
+     "versao": {
+      "type": "string",
+      "title": "Versao"
+     },
+     "aviso_legal": {
+      "type": "string",
+      "title": "Aviso Legal"
+     },
+     "horizontes": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "type": "object",
+      "title": "Horizontes"
+     },
+     "limites": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "type": "object",
+      "title": "Limites"
+     },
+     "inovacao_padrao": {
+      "type": "string",
+      "title": "Inovacao Padrao"
+     },
+     "descricao_modelo": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Descricao Modelo"
+     }
+    },
+    "type": "object",
+    "required": [
+     "versao",
+     "aviso_legal",
+     "horizontes",
+     "limites",
+     "inovacao_padrao",
+     "descricao_modelo"
+    ],
+    "title": "MetaOut"
+   },
+   "MetricasOut": {
+    "properties": {
+     "retorno_mediano_pct": {
+      "type": "number",
+      "title": "Retorno Mediano Pct"
+     },
+     "retorno_medio_pct": {
+      "type": "number",
+      "title": "Retorno Medio Pct"
+     },
+     "var_95_pct": {
+      "type": "number",
+      "title": "Var 95 Pct"
+     },
+     "es_95_pct": {
+      "type": "number",
+      "title": "Es 95 Pct"
+     },
+     "var_99_pct": {
+      "type": "number",
+      "title": "Var 99 Pct"
+     },
+     "es_99_pct": {
+      "type": "number",
+      "title": "Es 99 Pct"
+     },
+     "prob_alta_pct": {
+      "type": "number",
+      "title": "Prob Alta Pct"
+     },
+     "prob_alta_10_pct": {
+      "type": "number",
+      "title": "Prob Alta 10 Pct"
+     },
+     "prob_queda_10_pct": {
+      "type": "number",
+      "title": "Prob Queda 10 Pct"
+     },
+     "assimetria": {
+      "type": "number",
+      "title": "Assimetria"
+     }
+    },
+    "type": "object",
+    "required": [
+     "retorno_mediano_pct",
+     "retorno_medio_pct",
+     "var_95_pct",
+     "es_95_pct",
+     "var_99_pct",
+     "es_99_pct",
+     "prob_alta_pct",
+     "prob_alta_10_pct",
+     "prob_queda_10_pct",
+     "assimetria"
+    ],
+    "title": "MetricasOut"
+   },
+   "ModeloOut": {
+    "properties": {
+     "modelo": {
+      "type": "string",
+      "title": "Modelo"
+     },
+     "distribuicao": {
+      "type": "string",
+      "title": "Distribuicao"
+     },
+     "parametros": {
+      "$ref": "#/components/schemas/ParametrosModelo"
+     },
+     "persistencia": {
+      "type": "number",
+      "title": "Persistencia"
+     },
+     "vol_longo_prazo_anual": {
+      "type": "number",
+      "title": "Vol Longo Prazo Anual"
+     },
+     "vol_atual_anual": {
+      "type": "number",
+      "title": "Vol Atual Anual"
+     },
+     "n_observacoes": {
+      "type": "integer",
+      "title": "N Observacoes"
+     },
+     "bic": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Bic"
+     },
+     "bic_candidatos": {
+      "additionalProperties": {
+       "type": "number"
+      },
+      "type": "object",
+      "title": "Bic Candidatos"
+     },
+     "diagnosticos": {
+      "additionalProperties": {
+       "type": "number"
+      },
+      "type": "object",
+      "title": "Diagnosticos"
+     },
+     "avisos": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Avisos"
+     }
+    },
+    "type": "object",
+    "required": [
+     "modelo",
+     "distribuicao",
+     "parametros",
+     "persistencia",
+     "vol_longo_prazo_anual",
+     "vol_atual_anual",
+     "n_observacoes",
+     "bic",
+     "bic_candidatos",
+     "diagnosticos",
+     "avisos"
+    ],
+    "title": "ModeloOut"
+   },
+   "ParametrosModelo": {
+    "properties": {
+     "mu_diario_pct": {
+      "type": "number",
+      "title": "Mu Diario Pct"
+     },
+     "omega": {
+      "type": "number",
+      "title": "Omega"
+     },
+     "alpha": {
+      "type": "number",
+      "title": "Alpha"
+     },
+     "gamma": {
+      "type": "number",
+      "title": "Gamma"
+     },
+     "beta": {
+      "type": "number",
+      "title": "Beta"
+     },
+     "nu": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Nu"
+     },
+     "lambda_assimetria": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Lambda Assimetria"
+     }
+    },
+    "type": "object",
+    "required": [
+     "mu_diario_pct",
+     "omega",
+     "alpha",
+     "gamma",
+     "beta",
+     "nu",
+     "lambda_assimetria"
+    ],
+    "title": "ParametrosModelo"
+   },
+   "ParametrosOut": {
+    "properties": {
+     "horizonte_pregoes": {
+      "type": "integer",
+      "title": "Horizonte Pregoes"
+     },
+     "horizonte_rotulo": {
+      "type": "string",
+      "title": "Horizonte Rotulo"
+     },
+     "simulacoes": {
+      "type": "integer",
+      "title": "Simulacoes"
+     },
+     "inovacoes": {
+      "type": "string",
+      "title": "Inovacoes"
+     },
+     "modo_drift": {
+      "type": "string",
+      "title": "Modo Drift"
+     },
+     "semente": {
+      "type": "integer",
+      "title": "Semente"
+     },
+     "ajuste_macro_experimental": {
+      "type": "boolean",
+      "title": "Ajuste Macro Experimental"
+     }
+    },
+    "type": "object",
+    "required": [
+     "horizonte_pregoes",
+     "horizonte_rotulo",
+     "simulacoes",
+     "inovacoes",
+     "modo_drift",
+     "semente",
+     "ajuste_macro_experimental"
+    ],
+    "title": "ParametrosOut"
+   },
+   "ProjecaoOut": {
+    "properties": {
+     "datas": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Datas"
+     },
+     "dias": {
+      "items": {
+       "type": "integer"
+      },
+      "type": "array",
+      "title": "Dias"
+     },
+     "bandas": {
+      "additionalProperties": {
+       "items": {
+        "type": "number"
+       },
+       "type": "array"
+      },
+      "type": "object",
+      "title": "Bandas"
+     },
+     "media": {
+      "items": {
+       "type": "number"
+      },
+      "type": "array",
+      "title": "Media"
+     }
+    },
+    "type": "object",
+    "required": [
+     "datas",
+     "dias",
+     "bandas",
+     "media"
+    ],
+    "title": "ProjecaoOut"
+   },
+   "RiscoOut": {
+    "properties": {
+     "nivel": {
+      "type": "string",
+      "title": "Nivel"
+     },
+     "descricao": {
+      "type": "string",
+      "title": "Descricao"
+     },
+     "vol_anual": {
+      "type": "number",
+      "title": "Vol Anual"
+     }
+    },
+    "type": "object",
+    "required": [
+     "nivel",
+     "descricao",
+     "vol_anual"
+    ],
+    "title": "RiscoOut"
+   },
+   "SerieOut": {
+    "properties": {
+     "datas": {
+      "items": {
+       "type": "string"
+      },
+      "type": "array",
+      "title": "Datas"
+     },
+     "precos": {
+      "items": {
+       "type": "number"
+      },
+      "type": "array",
+      "title": "Precos"
+     }
+    },
+    "type": "object",
+    "required": [
+     "datas",
+     "precos"
+    ],
+    "title": "SerieOut"
+   },
+   "ValidationError": {
+    "properties": {
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "type": "array",
+      "title": "Location"
+     },
+     "msg": {
+      "type": "string",
+      "title": "Message"
+     },
+     "type": {
+      "type": "string",
+      "title": "Error Type"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "ctx": {
+      "type": "object",
+      "title": "Context"
+     }
+    },
+    "type": "object",
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError"
+   }
+  }
+ }
+}

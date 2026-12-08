@@ -70,7 +70,7 @@ class FakeBCB:
 def test_sgs_splits_in_blocks_of_ten_years() -> None:
     s = FakeBCB()
     out = fetch_sgs(1, date(2000, 1, 1), date(2026, 12, 4), session=s)  # type: ignore[arg-type]
-    assert len(s.calls) == 3
+    assert len(s.calls) == 6  # blocos de 5 anos
     assert out.index.is_monotonic_increasing and not out.index.duplicated().any()
     assert out.index[0] == pd.Timestamp("2000-01-03")
 
@@ -87,7 +87,21 @@ def test_sgs_errors() -> None:
     with pytest.raises(DataSourceError):
         fetch_sgs(1, date(2026, 1, 1), date(2026, 2, 1), session=Empty())  # type: ignore[arg-type]
     with pytest.raises(DataSourceError):
-        fetch_sgs(1, date(2026, 1, 1), date(2026, 2, 1), session=Down())  # type: ignore[arg-type]
+        fetch_sgs(1, date(2026, 1, 1), date(2026, 2, 1), session=Down(), backoff=0)  # type: ignore[arg-type]
+
+
+def test_sgs_retries_transient_errors() -> None:
+    class Flaky(FakeBCB):
+        def __init__(self) -> None:
+            super().__init__()
+            self.n = 0
+
+        def get(self, url: str, params: dict[str, Any] | None = None, **kw: Any) -> _Resp:
+            self.n += 1
+            return _Resp([], 502) if self.n == 1 else super().get(url, params, **kw)
+
+    out = fetch_sgs(432, date(2026, 1, 1), date(2026, 2, 1), session=Flaky(), backoff=0)  # type: ignore[arg-type]
+    assert len(out) > 10
 
 
 def test_focus_url_uses_percent20() -> None:
@@ -98,7 +112,8 @@ def test_focus_url_uses_percent20() -> None:
 def test_focus_fetch_and_failure() -> None:
     out = fetch_focus_annual(2027, session=FakeBCB())  # type: ignore[arg-type]
     assert set(out) == {"IPCA", "PIB Total", "Selic", "Câmbio"} and out["IPCA"]["mediana"] == 5.0
-    assert fetch_focus_annual(2027, session=FakeBCB(fail_focus=True)) == {}  # type: ignore[arg-type]
+    failing = FakeBCB(fail_focus=True)
+    assert fetch_focus_annual(2027, session=failing, backoff=0) == {}  # type: ignore[arg-type]
 
 
 def _series(values: list[float], start: str, freq: str) -> pd.Series:

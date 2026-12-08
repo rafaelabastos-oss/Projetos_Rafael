@@ -1,4 +1,5 @@
 import math
+import re
 
 import numpy as np
 import pytest
@@ -61,6 +62,7 @@ def test_reading_has_no_recommendation() -> None:
     for word in ("compr", "vend", "recomend", "oportunidade", "invista"):
         assert word not in text
     assert "mediana" in text
+    assert not re.search(r"\d\.\d", text)  # vírgula decimal (pt-BR)
 
 
 def test_to_jsonable() -> None:

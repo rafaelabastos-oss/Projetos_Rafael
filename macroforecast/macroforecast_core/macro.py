@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import logging
 import math
+import time
 from dataclasses import dataclass, field
 from datetime import UTC, date, datetime, timedelta
 from typing import Any
@@ -44,28 +45,56 @@ MACRO_LABELS = {
 }
 
 
+#: Tamanho do bloco de datas por consulta ao SGS (o limite do BCB é 10 anos; blocos menores
+#: respondem mais rápido e falham menos).
+SGS_BLOCK_DAYS = 1826
+
+
+def _get_json(
+    sess: requests.Session,
+    url: str,
+    params: dict[str, str] | None,
+    timeout: float,
+    retries: int,
+    backoff: float,
+) -> Any:
+    """GET com novas tentativas para erros transitórios (o SGS às vezes devolve 502)."""
+    last: Exception | None = None
+    for attempt in range(retries):
+        try:
+            resp = sess.get(url, params=params, timeout=timeout)
+            resp.raise_for_status()
+            return resp.json()
+        except (requests.RequestException, ValueError) as exc:
+            last = exc
+            if attempt + 1 < retries:
+                time.sleep(backoff * 2**attempt)
+    assert last is not None
+    raise last
+
+
 def fetch_sgs(
     code: int,
     start: date,
     end: date,
     session: requests.Session | None = None,
-    timeout: float = 15.0,
+    timeout: float = 30.0,
+    retries: int = 3,
+    backoff: float = 1.0,
 ) -> pd.Series:
-    """Série do SGS entre `start` e `end`, em blocos de até 10 anos."""
+    """Série do SGS entre `start` e `end`, em blocos de até 5 anos, com novas tentativas."""
     sess = session or requests.Session()
     parts: list[pd.Series] = []
     block_start = start
     while block_start <= end:
-        block_end = min(end, block_start + timedelta(days=3650))
+        block_end = min(end, block_start + timedelta(days=SGS_BLOCK_DAYS))
         params = {
             "formato": "json",
             "dataInicial": f"{block_start:%d/%m/%Y}",
             "dataFinal": f"{block_end:%d/%m/%Y}",
         }
         try:
-            resp = sess.get(SGS_URL.format(code=code), params=params, timeout=timeout)
-            resp.raise_for_status()
-            rows = resp.json()
+            rows = _get_json(sess, SGS_URL.format(code=code), params, timeout, retries, backoff)
         except (requests.RequestException, ValueError) as exc:
             raise DataSourceError(
                 f"SGS {code}: falha ao consultar o Banco Central ({exc})."
@@ -101,15 +130,16 @@ def fetch_focus_annual(
     indicators: tuple[str, ...] = ("IPCA", "PIB Total", "Selic", "Câmbio"),
     session: requests.Session | None = None,
     timeout: float = 15.0,
+    retries: int = 2,
+    backoff: float = 1.0,
 ) -> dict[str, dict[str, Any]]:
     """Mediana mais recente do Focus para cada indicador no ano de referência."""
     sess = session or requests.Session()
     out: dict[str, dict[str, Any]] = {}
     for ind in indicators:
         try:
-            resp = sess.get(focus_query_url(ind, year), timeout=timeout)
-            resp.raise_for_status()
-            vals = resp.json().get("value") or []
+            vals = _get_json(sess, focus_query_url(ind, year), None, timeout, retries, backoff)
+            vals = vals.get("value") or []
         except (requests.RequestException, ValueError) as exc:
             log.warning("Focus %s: %s", ind, exc)
             continue

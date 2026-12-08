@@ -72,22 +72,31 @@ def histogram(
     }
 
 
+def br(x: float, fmt: str = ".1f") -> str:
+    """Número no formato brasileiro (vírgula decimal)."""
+    return format(x, fmt).replace(".", ",")
+
+
 def model_reading(metrics: dict[str, float], horizon_label: str) -> list[str]:
     """Frases descritivas sobre a distribuição simulada. Sem verbos de compra ou venda."""
     m = metrics
     out = [
-        f"Em {horizon_label}, metade das simulações termina acima de "
-        f"{m['retorno_mediano_pct']:+.1f}% e metade abaixo.",
-        f"Probabilidade simulada de alta acima de 10%: {m['prob_alta_10_pct']:.0f}%. "
-        f"De queda acima de 10%: {m['prob_queda_10_pct']:.0f}%.",
-        f"Em 5% das simulações a perda passou de {m['var_95_pct']:.1f}% "
-        f"(média dessas piores: {m['es_95_pct']:.1f}%).",
+        f"Em {horizon_label}, metade das simulações termina com variação acima de "
+        f"{br(m['retorno_mediano_pct'], '+.1f')}% e metade abaixo.",
+        f"Probabilidade simulada de alta acima de 10%: {br(m['prob_alta_10_pct'], '.0f')}%. "
+        f"De queda acima de 10%: {br(m['prob_queda_10_pct'], '.0f')}%.",
+        f"Em 5% das simulações a perda passou de {br(m['var_95_pct'])}% "
+        f"(média dessas piores: {br(m['es_95_pct'])}%).",
     ]
     if m["retorno_medio_pct"] > m["retorno_mediano_pct"] + 1:
         out.append(
             "A média fica acima da mediana: poucas trajetórias de alta forte puxam a "
             "média para cima. A mediana representa melhor o caso típico."
         )
+    out.append(
+        "Isto é uma simulação estatística: não indica se o preço vai subir ou cair. Em "
+        "backtest, o modelo não acerta a direção do preço melhor que o acaso."
+    )
     return out
 
 
