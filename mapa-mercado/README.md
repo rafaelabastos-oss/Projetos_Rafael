@@ -1,11 +1,11 @@
-# Mapa de Mercado do Pescado — PEA Pescarte
+# Radar do Pescado e Rota do Pescado — PEA Pescarte
 
 Duas páginas estáticas sobre o mercado do pescado nos 10 municípios dos PGTRs, feitas a partir da pesquisa de campo **BD_Mapeamento_Victor** (dados agregados por município).
 
 | Página | Endereço | O que mostra |
 | --- | --- | --- |
-| Mapa | [`index.html`](index.html) | Municípios coloridos pela resposta escolhida, ficha de mercado de cada município, ranking, linhas de venda até destinos nomeados e áreas dos PGTRs |
-| Fluxo | [`fluxo.html`](fluxo.html) | Diagrama origem → município → destino, mapa de fluxos de entrada e saída e cadeia do pescado em seis etapas |
+| Radar do Pescado (mapa de mercado) | [`index.html`](index.html) | Municípios coloridos pela resposta escolhida, ficha de mercado de cada município, ranking, linhas de venda até destinos nomeados e áreas dos PGTRs |
+| Rota do Pescado (fluxo) | [`fluxo.html`](fluxo.html) | Diagrama origem → município → destino, mapa de fluxos de entrada e saída e cadeia do pescado em seis etapas |
 
 ## Dados
 

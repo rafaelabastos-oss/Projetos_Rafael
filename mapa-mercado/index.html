@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mapa de Mercado do Pescado</title>
-<meta name="description" content="Mapa interativo do mercado do pescado nos 10 municípios dos PGTRs do PEA Pescarte, no litoral norte e nas baixadas litorâneas do Rio de Janeiro. Escolha uma pergunta da pesquisa de campo e os municípios mudam de cor pelo percentual de respostas; cada município abre uma ficha com tipo de comércio, origem do pescado, espécies, sazonalidade, atravessador, crédito e destino da venda. Parecido com um mapa temático (coroplético) no estilo Leaflet, com legenda que liga e desliga camadas, linhas de fluxo até CEASA e outros destinos e as áreas dos PGTRs.">
+<title>Radar do Pescado · PEA Pescarte</title>
+<meta name="description" content="Radar do Pescado: mapa interativo do mercado do pescado nos 10 municípios dos PGTRs do PEA Pescarte, no litoral norte e nas baixadas litorâneas do Rio de Janeiro. Escolha uma pergunta da pesquisa de campo e os municípios mudam de cor pelo percentual de respostas; cada município abre uma ficha com tipo de comércio, origem do pescado, espécies, sazonalidade, atravessador, crédito e destino da venda. Parecido com um mapa temático (coroplético) no estilo Leaflet, com legenda que liga e desliga camadas, linhas de fluxo até CEASA e outros destinos e as áreas dos PGTRs.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
 /* VOICE work: same language as the Painel PGTRs /mapa (Arial, white cards, slate text)
@@ -40,10 +40,10 @@ button,select{font:inherit;color:inherit}
 </style>
 <div id="map" role="application" aria-label="Mapa de mercado do pescado"></div>
 <div class="tl" id="tl">
-  <div class="navr"><a class="inicio" href="https://acompanhamento-empreendimentos.vercel.app/">← Início</a><nav class="seg" aria-label="Visão"><a aria-current="page" href="#">Mapa</a><a href="fluxo.html" id="lnkFluxo">Fluxo</a></nav></div>
+  <div class="navr"><a class="inicio" href="https://acompanhamento-empreendimentos.vercel.app/">← Início</a><nav class="seg" aria-label="Visão"><a aria-current="page" href="#">Radar</a><a href="fluxo.html" id="lnkFluxo">Rota</a></nav></div>
   <section class="card">
     <p class="eb">Mapeamento de mercado</p>
-    <h1>Mercado do Pescado</h1>
+    <h1>Radar do Pescado</h1>
     <p class="sub">Como o pescado é comprado, vendido e procurado nos 10 municípios dos PGTRs.</p>
     <p class="fonte" id="fonte">Carregando a pesquisa e o mapa-base…</p>
   </section>
@@ -366,7 +366,7 @@ function fichaRender(c){const m=MUN[c],x=vals[c],[p,n]=rank(c),k=m.contexto;
  ${SEC.map(s=>secHtml(s,c)).join('')}
  <section><h3>Contexto do município</h3><p class="meta">IBGE: Censo 2022 e PIB municipal 2023 (conferir)</p><div class="ctx"><div><small>População 2022</small><b>${fi(k.populacao_2022)}</b></div><div><small>PIB 2023 (R$ milhões)</small><b>${fi(k.pib_2023_mi_brl)}</b></div><div><small>Demanda proxy (t/ano)</small><b>${fi(k.demanda_proxy_t_ano)}</b><small>população × 8,2 kg/hab/ano, não é demanda medida</small></div><div><small>Índice de mercado</small><b>${f1(k.indice_mercado_0_100)}</b><small>0–100, relativo aos 10 municípios</small></div></div></section>
  <section><h3>Qualidade dos dados</h3><table class="qt"><tbody>${q}</tbody></table></section>
- <p><a class="lnk" href="fluxo.html#m${c}-ind-grp-saida">Ver fluxo do município →</a></p>
+ <p><a class="lnk" href="fluxo.html#m${c}-ind-grp-saida">Ver a Rota do Pescado do município →</a></p>
  <p class="rod">Fonte: pesquisa de campo BD_Mapeamento_Victor (dados agregados por município). Data da coleta: a confirmar. % válido = entre quem respondeu a cada pergunta.</p>`;
  $('#fx').onclick=closeFicha}
 function openFicha(c){selMun=c;fichaRender(c);$('#ficha').hidden=false;document.body.classList.add('ficha-on');G.tema.setStyle(styleFor);drawFlows();writeHash();$('#ficha').scrollTop=0;$('#fx').focus({preventScroll:true})}
