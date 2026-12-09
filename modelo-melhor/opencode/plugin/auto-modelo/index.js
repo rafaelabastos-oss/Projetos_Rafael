@@ -1,15 +1,17 @@
-// Modo Auto do OpenCode (como o "Best" do Perplexity)
-// Ao escolher o modelo "Auto" no seletor, este plugin:
+// Modo "Melhor" do OpenCode (como o "Melhor" do Perplexity)
+// Ao escolher "⚡ Melhor — automático" no topo do seletor de modelos, este plugin:
 //  1. le o pedido e identifica o tipo de tarefa (codigo, erro, revisao, resumo, plano, pesquisa, imagem...);
 //  2. troca a sessao para o melhor modelo gratuito DISPONIVEL para aquele tipo (ranking.json, editavel);
 //  3. se o modelo falhar (limite, fora do ar), passa sozinho para o proximo da lista e repete o pedido;
-//  4. ao terminar a resposta, volta o seletor para "Auto".
+//  4. ao terminar a resposta, volta o seletor para "Melhor".
 // Decisoes ficam em ~/.config/opencode/auto-modelo/decisoes.log
 import fs from "node:fs"
 import os from "node:os"
 import path from "node:path"
 
-const AUTO = { providerID: "auto", id: "auto" }
+// Entradas do seletor que ligam o modo automatico. A primeira e a padrao.
+const AUTOS = ["opencode/melhor", "auto/auto"]
+const AUTO = { providerID: "opencode", id: "melhor" }
 const DIR = path.join(os.homedir(), ".config", "opencode", "auto-modelo")
 const RANKING = path.join(DIR, "ranking.json")
 const LOG = path.join(DIR, "decisoes.log")
@@ -125,7 +127,7 @@ const ref = (k) => {
   const i = k.indexOf("/")
   return { providerID: k.slice(0, i), id: k.slice(i + 1) }
 }
-const ehAuto = (m) => m && m.providerID === AUTO.providerID && m.id === AUTO.id
+const ehAuto = (m) => !!m && AUTOS.includes(`${m.providerID}/${m.id}`)
 
 // Modelos em espera (falharam ha pouco). Chave "provedor/modelo" ou "opencode/*free" para a cota gratis do Zen.
 const espera = new Map()
@@ -188,11 +190,12 @@ export default {
         const cands = cats[cat] ?? cats.geral ?? PADRAO.categorias.geral
         const k = escolher(cands, await modelos(), imagem)
         if (!k) {
-          log(`${sid} | ${NOMES[cat] ?? cat} | nenhum modelo da lista disponivel; segue no Auto (Kilo)`)
+          log(`${sid} | ${NOMES[cat] ?? cat} | nenhum modelo da lista disponivel; segue no modelo reserva do "Melhor"`)
           return
         }
         await trocar(sid, k)
-        sessoes.set(sid, { cat, cands, idx: cands.indexOf(k), escolhido: k, ocupado: false, imagem })
+        const voltar = ehAuto(atual) ? chave(atual) : st?.voltar ?? chave(AUTO)
+        sessoes.set(sid, { cat, cands, idx: cands.indexOf(k), escolhido: k, ocupado: false, imagem, voltar })
         log(`${sid} | ${NOMES[cat] ?? cat} | ${k} | "${texto.replace(/\s+/g, " ").slice(0, 90)}"`)
       } catch (e) {
         log("erro ao rotear pedido: " + (e?.stack ?? e))
@@ -242,10 +245,11 @@ export default {
         else if (/\.(succeeded|failed|interrupted)$/.test(tipo)) {
           st.ocupado = false
           try {
-            await ctx.session.switchModel({ sessionID: d.sessionID, model: AUTO })
-            st.escolhido = chave(AUTO)
+            const volta = st.voltar ?? chave(AUTO)
+            await ctx.session.switchModel({ sessionID: d.sessionID, model: ref(volta) })
+            st.escolhido = volta
           } catch (e) {
-            log("nao consegui voltar o seletor para Auto: " + e)
+            log("nao consegui voltar o seletor para Melhor: " + e)
           }
         }
       }

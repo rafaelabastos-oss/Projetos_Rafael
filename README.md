@@ -73,4 +73,4 @@ O progresso do jogo e as anotações das oficinas ficam salvos apenas no navegad
 
 | Ferramenta | Caminho | Descrição |
 |---|---|---|
-| OpenCode — modo Auto | [`opencode-auto-modelo/`](opencode-auto-modelo/) | Plugin que acrescenta o modelo **⚡ Auto** ao OpenCode e escolhe o melhor modelo grátis para cada tarefa |
+| ⚡ Melhor (OpenCode e GitHub Copilot) | [`modelo-melhor/`](modelo-melhor/) | Opção "Melhor" no seletor de modelos, no estilo do Perplexity: escolhe o melhor modelo grátis para cada tarefa |
