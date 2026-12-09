@@ -68,3 +68,9 @@ Basta abrir `jogo/index.html` em um navegador moderno com WebGL (Chrome, Edge, F
 Para que os links entre o jogo, o portal e as oficinas funcionem, mantenha a estrutura de pastas do repositório.
 
 O progresso do jogo e as anotações das oficinas ficam salvos apenas no navegador (`localStorage`).
+
+## Outras ferramentas
+
+| Ferramenta | Caminho | Descrição |
+|---|---|---|
+| OpenCode — modo Auto | [`opencode-auto-modelo/`](opencode-auto-modelo/) | Plugin que acrescenta o modelo **⚡ Auto** ao OpenCode e escolhe o melhor modelo grátis para cada tarefa |
