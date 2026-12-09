@@ -1,0 +1,7 @@
+{
+  "name": "auto-modelo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Modo Auto do OpenCode: escolhe o melhor modelo gratuito para cada tarefa (como o Best do Perplexity)"
+}
