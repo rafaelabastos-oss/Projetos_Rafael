@@ -11,8 +11,10 @@ var Sprites = (function () {
   var g = null, B = null;               // contexto e metadados do sprite em construção
 
   function setScale(s) { if (s !== SS) { SS = s; cache = {}; badgeCache = {}; } }
-  function setBrand(c) { if (c !== brand) { brand = c; cache = {}; badgeCache = {}; thumbs = {}; } }
-  function clearCache() { cache = {}; badgeCache = {}; thumbs = {}; }
+  function setBrand(c) { if (c !== brand) { brand = c; cache = {}; cacheN = 0; badgeCache = {}; thumbs = {}; } }
+  function clearCache() { cache = {}; cacheN = 0; badgeCache = {}; thumbs = {}; }
+  // v1.4: o cache de sprites cresce com zoom, variações e balanço das árvores; acima de 900 imagens ele recomeça
+  var cacheN = 0, CACHE_MAX = 900;
 
   /* ---------------- Cores ---------------- */
   var colCache = {};
@@ -560,12 +562,22 @@ var Sprites = (function () {
       for (var a = -fu * 0.7; a <= fu * 0.1 + 0.001; a += 0.05) line(iso(a, fv + 0.12, bz), iso(a, fv + 0.12, bz + 3), '#4a4a4a', 0.4);
       line(iso(-fu * 0.7, fv + 0.12, bz + 3), iso(fu * 0.1, fv + 0.12, bz + 3), '#4a4a4a', 0.6);
     }
+    if (lv >= 4) {
+      var solarV = lv >= 5 ? [-0.22, 0, 0.22] : [-0.12, 0.12];
+      solarV.forEach(function (v) {
+        var panel = [iso(-fu * 0.55, v - 0.07, h + 1), iso(fu * 0.1, v - 0.07, h + 1),
+          iso(fu * 0.1, v + 0.07, h + 1), iso(-fu * 0.55, v + 0.07, h + 1)];
+        poly(panel, '#376c88', '#d9edf2', 0.45);
+        line(panel[0], panel[3], '#d9edf2', 0.35);
+        line(panel[1], panel[2], '#d9edf2', 0.35);
+      });
+    }
     B.lights.push(iso(0.1, 0.1, 6).concat([0.75]));
   }
 
   function sobradoP(lv, variant) {
     var wall = WALLS[(variant + 3) % WALLS.length], roof = ROOFS[variant % ROOFS.length];
-    var fu = 0.38, fv = 0.32, floors = 1 + lv, fh = 10.5, h = floors * fh + 1;
+    var fu = 0.38, fv = 0.32, floors = 2 + Math.min(lv - 1, 2), fh = 10.5, h = floors * fh + 1;
     pad(0.46, 0.46, '#d7cdbb');
     shrub(-0.38, 0.38, 0.55);
     shrub(0.4, -0.36, 0.5, '#4a9f3f');
@@ -584,6 +596,14 @@ var Sprites = (function () {
     }
     door(b.R, fv * 0.7, fv * 0.25, 7.5, '#6b4a2e');
     if (variant % 2) gable(b, 'v', 10, roof); else hip(b, 9, roof);
+    if (lv >= 4) {
+      var panels = lv >= 5 ? [-0.2, 0, 0.2] : [-0.1, 0.1];
+      panels.forEach(function (v) {
+        var panel = [iso(-0.2, v - 0.06, h + 1), iso(0.12, v - 0.06, h + 1),
+          iso(0.12, v + 0.06, h + 1), iso(-0.2, v + 0.06, h + 1)];
+        poly(panel, '#376c88', '#d9edf2', 0.45);
+      });
+    }
     B.lights.push(iso(0.1, 0.1, 8).concat([1]));
   }
 
@@ -625,7 +645,9 @@ var Sprites = (function () {
       creche: { fu: 0.36, fv: 0.34, fh: 10, floors: 1, wall: '#ffe7a3', roof: 'gable', rc: '#f07d52', tex: 'plaster', stripe: true },
       escola: { fu: 0.42, fv: 0.32, fh: 9, floors: 2, wall: '#f6ecd2', roof: 'flat', tex: 'plaster', band: '#5b7bd5' },
       saude: { fu: 0.38, fv: 0.34, fh: 9.5, floors: 2, wall: '#fbfbf8', roof: 'flat', tex: 'plaster', band: '#3daa6f' },
-      banco: { fu: 0.36, fv: 0.34, fh: 11, floors: 2, wall: '#eee5d0', roof: 'hip', rc: '#3d8f6e', tex: 'stone' }
+      banco: { fu: 0.36, fv: 0.34, fh: 11, floors: 2, wall: '#eee5d0', roof: 'hip', rc: '#3d8f6e', tex: 'stone' },
+      'posto-seguranca': { fu: 0.37, fv: 0.33, fh: 10, floors: 1, wall: '#e5e9ef', roof: 'flat', tex: 'plaster', band: '#466c9b' },
+      'terminal-rural': { fu: 0.44, fv: 0.36, fh: 10, floors: 1, wall: '#f0d7a4', roof: 'flat', tex: 'plaster', band: '#c47b3d' }
     }[id];
     var floors = spec.floors + (lv - 1), h = floors * spec.fh + 1, f, n, s;
     pad(0.47, 0.47, '#d4ccbb', al('#000000', 0.12));
@@ -698,8 +720,16 @@ var Sprites = (function () {
       artesanato: { wall: '#e3b98f', roof: 'gable', axis: 'v', tex: 'plaster', rustic: true, icon: '🏺', pots: true },
       costura: { wall: '#e9e0f6', roof: 'flat', tex: 'plaster', floors2: true, icon: '🧵', fabric: true },
       loja: { wall: '#fff4e0', roof: 'flat', tex: 'plaster', awn: true, icon: '🏪', disp: ['#3498db', '#e67e22', '#2ecc71', '#9b59b6'], big: true },
-      entrega: { wall: '#ffe9a8', roof: 'flat', tex: 'plaster', garage: true, icon: '🛵', bikes: true }
-    }[id];
+      entrega: { wall: '#ffe9a8', roof: 'flat', tex: 'plaster', garage: true, icon: '🛵', bikes: true },
+      capril: { wall: '#e5d5b6', roof: 'gable', tex: 'wood', icon: '🐐', rustic: true, disp: ['#d8c28e', '#f0d99c', '#9b7955'] },
+      queijaria: { wall: '#f3e7c9', roof: 'gable', tex: 'plaster', chim: true, icon: '🧀', disp: ['#f3c64e', '#f7e6a1', '#dca23d'] },
+      conservas: { wall: '#f4d8c6', roof: 'gable', tex: 'plaster', chim: true, icon: '🫙', disp: ['#ba6048', '#e2a04e', '#83a65d'] },
+      'mercado-agro': { wall: '#f2e5c7', roof: 'flat', tex: 'plaster', awn: true, icon: '🧺', disp: ['#6b9a52', '#dba947', '#d25e4b'] },
+      'cooperativa-regional': { wall: '#d9e8d1', roof: 'gable', tex: 'plaster', awn: true, icon: '🤝', disp: ['#477e5c', '#daa54e', '#7296bc'], big: true },
+      'mercado-alimentos': { wall: '#f4e3bd', roof: 'flat', tex: 'plaster', awn: true, icon: '🥗', disp: ['#5d9362', '#dba947', '#d25e4b'], big: true },
+      'banca-artesanal': { wall: '#e8c39e', roof: 'gable', tex: 'wood', awn: true, rustic: true, icon: '🏺', pots: true },
+      'armazem-frio': { wall: '#d7e9ed', roof: 'flat', tex: 'metal', icon: '❄️', big: true }
+    }[id] || Studio.spec2d(id);
     var fu = 0.36, fv = 0.33, floors = (S.floors2 ? 2 : 1) + (lv - 1), fh = 10, h = floors * fh + 1, f, n;
     pad(0.47, 0.47, '#d8cfbe', al('#000000', 0.12));
     var b = box({ fu: fu, fv: fv, h: h, wall: S.wall, tex: S.tex });
@@ -732,7 +762,7 @@ var Sprites = (function () {
     for (f = 1; f < floors; f++) win(b.R, fv * 0.6, -fv * 0.6, f * fh + 3.4, f * fh + 8.4, {});
     if (S.awn) awning(b.L, -fu * 0.9, S.big ? fu * 0.9 : fu * 0.5, 9.2, 0.14, brand, '#ffffff', function (a3, z, d) { return iso(a3, fv + d, z); });
     sign(b.L, -fu * 0.55, fu * 0.25, h - 3.6, h - 0.8, '#ffffff', S.icon);
-    if (S.roof === 'gable') gable(b, S.axis, 9, brand);
+    if (S.roof === 'gable') gable(b, S.axis, 9, S.rc || brand);
     else { var zt = flat(b, '#a6a39b'); if (id === 'loja') ac(b.R, -fv * 0.6, h - 4); if (id === 'costura') tank(-fu * 0.3, -fv * 0.3, zt, 0.85); }
     if (S.chim) {
       if (S.steel) {
@@ -798,6 +828,51 @@ var Sprites = (function () {
     B.lights.push(iso(0.2, 0, 5).concat([0.9]));
   }
 
+  function educationP(id, lv) {
+    var styles = {
+      'escola-tecnica': { floors: 1, wall: '#f2e7c9', roof: '#bd6848', glass: '#a5d8ed', icon: '📘', sign: '#3e76a5' },
+      'extensao-rural': { floors: 1, wall: '#e8e1c4', roof: '#54834d', glass: '#b5d99e', icon: '🌱', sign: '#3d7545' },
+      'instituto-agro': { floors: 2, wall: '#e4ead6', roof: '#398c62', glass: '#a9d8bd', icon: '🧪', sign: '#367a55' },
+      'oficina-maker': { floors: 2, wall: '#d9e3eb', roof: '#687c98', glass: '#a8d7e8', icon: '⚙️', sign: '#506982' },
+      'faculdade-comunitaria': { floors: 3, wall: '#edf0f2', roof: '#4b78b7', glass: '#add7ed', icon: '📚', sign: '#3c659a' },
+      'universidade-regional': { floors: 4, wall: '#f2eadc', roof: '#4976a8', glass: '#b6d9eb', icon: '🎓', sign: '#395e8b' }
+    };
+    var style = styles[id], floors = style.floors + Math.min(2, lv - 1), floorH = 7,
+      fu = 0.35, fv = 0.31, h = floors * floorH, b, f;
+    pad(0.47, 0.47, '#c9cdd0', al('#000000', 0.14));
+    b = box({ fu: fu, fv: fv, h: h, wall: style.wall, wallR: sh(style.wall, -0.16),
+      tex: id === 'oficina-maker' ? 'brick' : 'plaster', floorH: floorH });
+    for (f = 0; f < floors; f++) {
+      var z0 = f * floorH + 2.4, z1 = z0 + 3.2;
+      win(b.L, -fu * 0.7, -fu * 0.15, z0, z1, { frame: '#ffffff', glass: style.glass });
+      win(b.L, fu * 0.2, fu * 0.72, z0, z1, { frame: '#ffffff', glass: style.glass });
+      win(b.R, -fv * 0.72, -fv * 0.15, z0, z1, { frame: '#ffffff', glass: style.glass });
+      win(b.R, fv * 0.2, fv * 0.7, z0, z1, { frame: '#ffffff', glass: style.glass });
+    }
+    door(b.R, fv * 0.55, fv * 0.1, 6, '#79563c', { glass: true });
+    if (id === 'escola-tecnica' || id === 'extensao-rural') {
+      gable(b, 'u', 8, style.roof);
+    } else {
+      var roofZ = flat(b, style.roof, 1.8);
+      if (id === 'universidade-regional') {
+        var tower = box({ cu: 0, cv: 0, fu: 0.1, fv: 0.1, z0: roofZ, h: 5,
+          wall: '#e4d6bd', tex: 'stone', vol: false });
+        pyramid(tower, 4, '#bd6848', 0.02);
+      }
+    }
+    sign(b.R, -fv * 0.72, -fv * 0.28, Math.max(3, h - 5), h - 2, style.sign, style.icon);
+    if (id === 'extensao-rural' || id === 'instituto-agro') {
+      [-0.28, 0.28].forEach(function (u) {
+        quad(u - 0.09, 0.34, u + 0.09, 0.44, 0, '#79583b');
+        [-0.22, 0, 0.22].forEach(function (v) {
+          var p = iso(u, v + 0.38, 0);
+          circ(p[0], p[1] - 1.4, 1.4, v ? '#62b94d' : '#85cf58');
+        });
+      });
+    }
+    B.lights.push(iso(0.2, 0.1, 6).concat([1.05]));
+  }
+
   function techP(lv) {
     var fu = 0.34, fv = 0.32, floors = 3 + lv, fh = 7, h = floors * fh;
     pad(0.47, 0.47, '#c9cdd0', al('#000000', 0.15));
@@ -817,6 +892,19 @@ var Sprites = (function () {
     dish(fu * 0.3, -fv * 0.2, zt);
     for (var n = 0; n < 2; n++) poly([iso(-0.1 + n * 0.16, 0.1, zt + 1), iso(0.03 + n * 0.16, 0.1, zt + 1), iso(0.03 + n * 0.16, 0.22, zt + 2.8), iso(-0.1 + n * 0.16, 0.22, zt + 2.8)], '#203c6e', '#9cb6e3', 0.3);
     B.lights.push(iso(0.2, 0.1, 6).concat([1.4]));
+  }
+
+  function laboratorioP(lv) {
+    var fu = 0.36, fv = 0.3, h = 24 + (lv - 1) * 3;
+    pad(0.47, 0.47, '#c9cdd0', al('#000000', 0.14));
+    var b = box({ fu: fu, fv: fv, h: h, wall: '#dce8ee', wallR: '#b9cbd3', tex: 'plaster' });
+    win(b.L, -fu * 0.75, -fu * 0.18, 5, h - 3, { frame: '#f7fafb', glass: '#a9d9e8', cross: false });
+    win(b.L, fu * 0.12, fu * 0.68, 5, h - 3, { frame: '#f7fafb', glass: '#a9d9e8', cross: false });
+    win(b.R, -fv * 0.72, -fv * 0.16, 5, h - 3, { frame: '#f7fafb', glass: '#a9d9e8', cross: false });
+    door(b.R, fv * 0.44, -fv * 0.12, 7, '#38849a', { glass: true });
+    var zt = flat(b, '#38849a', 1.5);
+    box({ cu: 0.05, cv: -0.05, fu: 0.12, fv: 0.1, z0: zt + 1.5, h: 2.5, wall: '#aebdc2', tex: 'metal', vol: false });
+    B.lights.push(iso(0.2, 0.1, 6).concat([1.1]));
   }
 
   function pousadaP(lv) {
@@ -1268,6 +1356,7 @@ var Sprites = (function () {
       wins: meta.wins, emit: meta.emit, anim: meta.anim };
     crop(spr);
     if (full !== c) c.width = c.height = 0;
+    if (++cacheN > CACHE_MAX) { cache = {}; cacheN = 1; }
     cache[key] = spr;
     return spr;
   }
@@ -1404,10 +1493,14 @@ var Sprites = (function () {
         case 'solar': solarP(lv); break;
         case 'poco': pocoP(lv); break;
         case 'box':
-          if (id === 'creche' || id === 'escola' || id === 'saude' || id === 'banco') civicP(id, lv);
+          if (id === 'creche' || id === 'escola' || id === 'saude' || id === 'banco' ||
+            id === 'posto-seguranca' || id === 'terminal-rural') civicP(id, lv);
           else if (id === 'triagem' || id === 'armazem' || id === 'marcenaria') industrialP(id, lv);
           else if (id === 'tecnologia') techP(lv);
           else if (id === 'pousada') pousadaP(lv);
+          else if (id === 'laboratorio') laboratorioP(lv);
+          else if (id === 'escola-tecnica' || id === 'extensao-rural' || id === 'instituto-agro' ||
+            id === 'oficina-maker' || id === 'faculdade-comunitaria' || id === 'universidade-regional') educationP(id, lv);
           else shopP(id, lv);
           break;
         default: box({ fu: 0.3, fv: 0.3, h: 12, wall: '#dddddd' });
@@ -1493,9 +1586,9 @@ var Sprites = (function () {
   }
   var NOBADGE = { house: 1, decor: 1, natural: 1, road: 1, terrain: 1 };
   function drawBadges(ctx, v, zoom, time) {
-    if (!Game.settings || Game.settings.badges === false || zoom < 0.5) return;
+    if (!Game.settings || Game.settings.badges === false || zoom < 0.5) return 0;
     var a = U.clamp((zoom - 0.5) / 0.2, 0, 1), w = World.w, I = DATA.BY_ID;
-    var s = U.clamp(1 / zoom, 0.55, 1.6);
+    var s = U.clamp(1 / zoom, 0.55, 1.6), drawn = 0;
     ctx.globalAlpha = a;
     for (var j = v.jmin; j <= v.jmax; j++) for (var i = v.imin; i <= v.imax; i++) {
       var k = j * w.W + i, o = w.obj[k];
@@ -1510,8 +1603,10 @@ var Sprites = (function () {
       var bw = 28 * s * 0.8, bh = 34 * s * 0.8;
       var by = wy + spr.top - bh - 2 + Math.sin(time * 2 + k) * 0.8;
       ctx.drawImage(bc, wx - bw / 2, by, bw, bh);
+      drawn++;
     }
     ctx.globalAlpha = 1;
+    return drawn;
   }
 
   /* ---------------- Janelas acesas (noite) ---------------- */
@@ -1639,7 +1734,7 @@ var Sprites = (function () {
 
   return {
     TW: TW, TH: TH, setScale: setScale, setBrand: setBrand, clearCache: clearCache, object: object, road: road,
-    shadowShapes: shadowShapes, drawAnim: drawAnim, drawBadges: drawBadges, emissive: emissive, thumb: thumb,
+    cacheSize: function () { return cacheN; }, shadowShapes: shadowShapes, drawAnim: drawAnim, drawBadges: drawBadges, emissive: emissive, thumb: thumb,
     diamondPath: diamondPath, person: person, iso: iso, varFor: varFor,
     scale: function () { return SS; }, brand: function () { return brand; },
     hasBadge: function (id) { var it = DATA.BY_ID[id]; return !!it && !NOBADGE[it.kind]; }

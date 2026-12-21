@@ -12,6 +12,7 @@ var World = (function () {
     roadConn: new Uint8Array(N),
     beauty: new Float32Array(N),
     covSaude: new Uint8Array(N), covEscola: new Uint8Array(N), covCreche: new Uint8Array(N),
+    covSeguranca: new Uint8Array(N),
     waterB: new Uint8Array(N), solarB: new Uint8Array(N), houseN: new Uint8Array(N),
     hq: -1, dirty: true, mapVersion: 0,
     counts: {}, undo: [], action: null
@@ -121,13 +122,12 @@ var World = (function () {
         else if (rr < 0.025) id = 'n_arbusto';
         else if (rr < 0.035) id = 'n_pedra';
       } else {
-        // matas mais fechadas e mais árvores soltas no campo (visual do vídeo de referência)
-        if (forest > 0.58) {
-          if (rr < 0.62) { var hz = U.hash2(i, j, seed); id = hz < 0.035 ? 'n_ipe' : hz < 0.32 ? 'n_pinheiro' : 'n_arvore'; }
-          else if (rr < 0.7) id = 'n_arbusto';
-        } else if (forest > 0.5) {
-          if (rr < 0.2) id = 'n_arvore'; else if (rr < 0.27) id = 'n_arbusto';
-        } else if (rr < 0.02) id = rr < 0.003 ? 'n_ipe' : 'n_arvore';
+        if (forest > 0.6) {
+          if (rr < 0.55) { var hz = U.hash2(i, j, seed); id = hz < 0.035 ? 'n_ipe' : hz < 0.4 ? 'n_pinheiro' : 'n_arvore'; }
+          else if (rr < 0.62) id = 'n_arbusto';
+        } else if (forest > 0.52) {
+          if (rr < 0.15) id = 'n_arvore'; else if (rr < 0.2) id = 'n_arbusto';
+        } else if (rr < 0.012) id = rr < 0.0025 ? 'n_ipe' : 'n_arvore';
         else if (rr < 0.03) id = 'n_flores';
         else if (rr < 0.036) id = 'n_pedra';
       }
@@ -169,6 +169,7 @@ var World = (function () {
   function unlocked(it) {
     var s = Game.s;
     if (it.id === 'hq') return w.hq < 0;
+    if (it.draft) return true;
     if (!s || s.mode === 'criativo') return true;
     if (it.lvl <= s.level) return true;
     var br = branchOf(s);
@@ -180,10 +181,7 @@ var World = (function () {
   }
 
   function invested(it, lv) {
-    var c = it.cost;
-    if (lv >= 2) c += it.cost;
-    if (lv >= 3) c += it.cost * 2;
-    return c;
+    return (it.cost || 0) * (1 + Math.max(0, lv - 1) * lv / 2);
   }
 
   // Avalia o uso de uma ferramenta num ladrilho. Retorna {ok, cost, reason, apply()}.
@@ -301,6 +299,7 @@ var World = (function () {
   function apply(tool, k) {
     var s = Game.s;
     var it = I[tool];
+    if (it && it.draft) return { ok: false, reason: 'Prévia do Estúdio: confirme o prédio para construir' };
     if (tool !== 'demolir' && it && !unlocked(it)) return { ok: false, reason: 'Desbloqueia no nível ' + it.lvl };
     var ev = evaluate(tool, k);
     if (!ev.ok) return ev;
@@ -315,15 +314,21 @@ var World = (function () {
     return { ok: true, cost: cost };
   }
 
+  var MAX_BUILDING_LEVEL = 5;
+  function canUpgrade(it) {
+    return !!(it && ['hq', 'house', 'producer', 'processor', 'service', 'shop', 'storage', 'infra'].indexOf(it.kind) >= 0);
+  }
   function upgradeCost(it, lv) { return (it.cost || 1500) * lv; }
 
   function upgrade(k) {
     var s = Game.s, o = w.obj[k];
     if (!o) return { ok: false };
     var it = I[o.id];
-    if (o.lv >= 3) return { ok: false, reason: 'Nível máximo' };
+    if (!canUpgrade(it))
+      return { ok: false, reason: 'Esta construção não pode ser melhorada' };
+    if (o.lv >= MAX_BUILDING_LEVEL) return { ok: false, reason: 'Nível máximo' };
     var cost = s.mode === 'criativo' ? 0 : upgradeCost(it, o.lv);
-    if (s.money < cost) return { ok: false, reason: 'Dinheiro insuficiente', money: true };
+    if (cost > 0 && s.money < cost) return { ok: false, reason: 'Dinheiro insuficiente', money: true };
     begin('upgrade');
     setTile(k, w.ter[k], { id: o.id, lv: o.lv + 1 });
     s.money -= cost; w.action.money += cost;
@@ -418,7 +423,7 @@ var World = (function () {
       }
     }
     // mapas de efeito
-    w.beauty.fill(0); w.covSaude.fill(0); w.covEscola.fill(0); w.covCreche.fill(0);
+    w.beauty.fill(0); w.covSaude.fill(0); w.covEscola.fill(0); w.covCreche.fill(0); w.covSeguranca.fill(0);
     w.waterB.fill(0); w.solarB.fill(0); w.houseN.fill(0);
     var counts = {};
     for (k = 0; k < N; k++) {
@@ -433,12 +438,13 @@ var World = (function () {
       if (it.beauty) stamp(w.beauty, k, it.br || 0, it.beauty, true, false);
       if (it.kind === 'house' && connected(k)) stamp(w.houseN, k, 5, 1, false, false);
       if (it.eff) {
-        var e = it.eff, active = connected(k);
-        if (e.type === 'agua') stamp(w.waterB, k, e.r, 1, false, true);
-        else if (e.type === 'solar') stamp(w.solarB, k, e.r, 1, false, true);
-        else if (active && e.type === 'saude') stamp(w.covSaude, k, e.r, 1, false, true);
-        else if (active && e.type === 'escola') stamp(w.covEscola, k, e.r, 1, false, true);
-        else if (active && e.type === 'creche') stamp(w.covCreche, k, e.r, 1, false, true);
+        var e = it.eff, active = connected(k), reach = e.r + Math.floor(Math.max(0, o.lv - 1) / 2);
+        if (e.type === 'agua') stamp(w.waterB, k, reach, 1, false, true);
+        else if (e.type === 'solar') stamp(w.solarB, k, reach, 1, false, true);
+        else if (active && e.type === 'saude') stamp(w.covSaude, k, reach, 1, false, true);
+        else if (active && e.type === 'escola') stamp(w.covEscola, k, reach, 1, false, true);
+        else if (active && e.type === 'creche') stamp(w.covCreche, k, reach, 1, false, true);
+        else if (active && e.type === 'seguranca') stamp(w.covSeguranca, k, reach, 1, false, true);
       }
     }
     w.counts = counts;
@@ -451,15 +457,18 @@ var World = (function () {
     var objs = [];
     for (k = 0; k < N; k++) {
       var o = w.obj[k];
-      if (o) objs.push([k, I[o.id].num, o.lv]);
+      if (o) objs.push(I[o.id].custom ? [k, -1, o.lv, o.id] : [k, I[o.id].num, o.lv]);
     }
-    return { ter: ter, objs: objs };
+    var out = { ter: ter, objs: objs };
+    if (typeof Studio !== 'undefined') { var cu = Studio.exportAll(); if (cu.length) out.custom = cu; }
+    return out;
   }
   function deserialize(d) {
     clear();
+    if (typeof Studio !== 'undefined' && Array.isArray(d.custom)) Studio.importList(d.custom);
     for (var k = 0; k < N && k < d.ter.length; k++) w.ter[k] = d.ter.charCodeAt(k) - 48;
     for (var n = 0; n < d.objs.length; n++) {
-      var e = d.objs[n], it = DATA.ITEMS[e[1]];
+      var e = d.objs[n], it = e[1] < 0 ? I[e[3]] : DATA.ITEMS[e[1]];
       if (!it) continue;
       w.obj[e[0]] = { id: it.id, lv: e[2] || 1 };
       if (it.id === 'hq') w.hq = e[0];
@@ -497,7 +506,7 @@ var World = (function () {
 
   return {
     w: w, idx: idx, inside: inside, iOf: iOf, jOf: jOf, clear: clear, generate: generate, findLand: findLand,
-    evaluate: evaluate, apply: apply, upgrade: upgrade, upgradeCost: upgradeCost, move: move, begin: begin, commit: commit, undo: undo,
+    evaluate: evaluate, apply: apply, upgrade: upgrade, canUpgrade: canUpgrade, upgradeCost: upgradeCost, maxBuildingLevel: MAX_BUILDING_LEVEL, move: move, begin: begin, commit: commit, undo: undo,
     linePath: linePath, recompute: recompute, connected: connected, isRoad: isRoad, isBuilding: isBuilding,
     isNatural: isNatural, unlocked: unlocked, invested: invested, branchOf: branchOf, serialize: serialize,
     deserialize: deserialize, buildDemo: buildDemo, touch: touch, onChange: onChange

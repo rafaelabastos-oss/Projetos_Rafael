@@ -53,6 +53,32 @@ var Light = (function () {
 
   function darknessOf(amb) { return U.clamp(1 - (amb[0] * 0.3 + amb[1] * 0.55 + amb[2] * 0.15) / 255, 0, 1); }
 
+  // v1.1: clareamento noturno também no 2D (Menu › Luz da noite). O 3D mantém o seu (0,52).
+  var NIGHT_LIFT = { suave: 0.45, clara: 0.65, realista: 0 };
+  function liftAmount() {
+    if (typeof World3D !== 'undefined' && World3D.enabled()) return 0.52;
+    var m = typeof Game !== 'undefined' && Game.settings ? Game.settings.night : 'suave';
+    return Object.prototype.hasOwnProperty.call(NIGHT_LIFT, m) ? NIGHT_LIFT[m] : NIGHT_LIFT.suave;
+  }
+  // v1.4: no 2D (Suave/Clara), a cor da madrugada fica menos azul antes do clareamento: [62,74,122] → [92,100,138]
+  var NIGHT_SOFT = [30, 26, 16];
+  function visualAmbient(t) {
+    var amb = ambient(t), L = liftAmount();
+    if (!L) return amb;
+    if (L !== 0.52) {
+      var dn = U.clamp((darknessOf(amb) - 0.35) / 0.35, 0, 1);
+      amb = [amb[0] + NIGHT_SOFT[0] * dn, amb[1] + NIGHT_SOFT[1] * dn, amb[2] + NIGHT_SOFT[2] * dn];
+    }
+    var lift = U.clamp((darknessOf(amb) - 0.1) / 0.5, 0, 1) * L;
+    return [
+      amb[0] + (255 - amb[0]) * lift,
+      amb[1] + (255 - amb[1]) * lift,
+      amb[2] + (255 - amb[2]) * lift
+    ];
+  }
+
+  function visualDarkness(t) { return darknessOf(visualAmbient(t)); }
+
   // intensidade das janelas acesas pela hora do dia (0 de dia)
   function windowsAlpha(t) {
     var amb = ambient(t), night = U.clamp((darknessOf(amb) - 0.12) / 0.5, 0, 1);
@@ -62,9 +88,10 @@ var Light = (function () {
   // aplica a luz sobre a cena já desenhada (ctx em transformação de mundo);
   // emLayer: canvas do tamanho da tela com as janelas acesas já recortadas pela profundidade (ou null)
   function apply(ctx, t, lights, emLayer, cam, dpr, time, high) {
-    var amb = ambient(t);
+    var amb = visualAmbient(t);
     if (amb[0] > 254 && amb[1] > 254 && amb[2] > 254) return;
-    var dark = darknessOf(amb);
+    // as luzes e janelas seguem a escuridão real (no 2D o clareamento não apaga o charme da noite)
+    var dark = darknessOf(typeof World3D !== 'undefined' && World3D.enabled() ? amb : ambient(t));
     var q = lc._q, w = lc.width, h = lc.height;
     lg.setTransform(1, 0, 0, 1, 0, 0);
     lg.globalCompositeOperation = 'source-over';
@@ -112,5 +139,8 @@ var Light = (function () {
     }
   }
 
-  return { resize: resize, apply: apply, ambient: ambient, darknessOf: darknessOf, windowsAlpha: windowsAlpha };
+  return {
+    resize: resize, apply: apply, ambient: ambient, visualAmbient: visualAmbient,
+    visualDarkness: visualDarkness, darknessOf: darknessOf, windowsAlpha: windowsAlpha
+  };
 })();

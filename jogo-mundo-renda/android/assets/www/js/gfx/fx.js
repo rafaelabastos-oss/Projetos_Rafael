@@ -214,7 +214,7 @@ var Fx = (function () {
       ctx.beginPath(); ctx.moveTo(x - 4, y - f); ctx.quadraticCurveTo(x - 2, y - 2 - f * 0.4, x, y); ctx.quadraticCurveTo(x + 2, y - 2 - f * 0.4, x + 4, y - f); ctx.stroke();
     });
     // nuvens aparecem quando a câmera está longe
-    var a = U.clamp((0.95 - zoom) / 0.45, 0, 0.75);
+    var a = U.clamp((0.95 - zoom) / 0.45, 0, 0.30);
     if (a > 0.01 && Render.high() && Game.settings.weather !== false) {
       ctx.globalAlpha = a;
       clouds.forEach(function (c) {
@@ -232,7 +232,13 @@ var Fx = (function () {
     if (s && s.events) {
       var rain = s.events.some(function (e) { return e.id === 'chuva'; });
       var dry = s.events.some(function (e) { return e.id === 'seca'; });
-      if (rain) { ctx.fillStyle = 'rgba(30,45,70,0.18)'; ctx.fillRect(0, 0, W, H); }
+      if (rain) {
+        var view3d = typeof World3D !== 'undefined' && World3D.enabled(),
+          colorStyle = Game.settings && Game.settings.colorStyle || 'alegre';
+        ctx.fillStyle = view3d && colorStyle === 'alegre' ? 'rgba(105,165,190,0.10)' :
+          view3d && colorStyle === 'natural' ? 'rgba(55,75,95,0.13)' : 'rgba(30,45,70,0.18)';
+        ctx.fillRect(0, 0, W, H);
+      }
       if (dry) { ctx.fillStyle = 'rgba(255,170,60,0.08)'; ctx.fillRect(0, 0, W, H); }
     }
     for (var n = 0; n < screen.length; n++) {

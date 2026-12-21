@@ -210,10 +210,13 @@ var People = (function () {
     } else { a.i += di / dist * stp; a.j += dj / dist * stp; }
   }
 
-  function pos(a) {
-    // desloca para a calçada (pessoas) ou para a mão direita (veículos)
+  function worldPosition(a) {
     var off = a.veh ? 0.15 : a.off * a.side;
     var pi = a.i - a.dj * off, pj = a.j + a.di * off;
+    return { i: pi, j: pj };
+  }
+  function pos(a) {
+    var tile = worldPosition(a), pi = tile.i, pj = tile.j;
     return { x: (pi - pj) * 32, y: (pi + pj) * 16 };
   }
   function viewOf(a) {
@@ -225,22 +228,31 @@ var People = (function () {
   function draw(ctx, a, time) {
     var p = pos(a);
     if (a.veh) {
-      var dir = a.di > 0 ? 0 : a.di < 0 ? 1 : a.dj > 0 ? 2 : 3;
-      var f = vframe(a.type, dir, a.col);
+      var f = sprite(a, time);
       var bob = a.type === 'van' ? 0 : Math.sin(time * 14 + a.ph) * 0.2;
       ctx.drawImage(f.c, p.x - f.ox, p.y - f.oy + bob, f.w, f.h);
       return;
     }
-    var vw = viewOf(a), L = looks[a.look]; L.id = a.look;
-    var fr = personFrame(L, vw[0], Math.floor(a.ph) % 4, vw[1]);
+    var fr = sprite(a, time);
     ctx.drawImage(fr.c, p.x - fr.ox, p.y - fr.oy, fr.w, fr.h);
     if (a.say && a.sayT > 0) talk.push([p.x, p.y - 4, a.say, Math.min(1, a.sayT * 2)]);
   }
+  function sprite(a, time) {
+    initLooks();
+    if (a.veh) {
+      var dir = a.di > 0 ? 0 : a.di < 0 ? 1 : a.dj > 0 ? 2 : 3;
+      return vframe(a.type, dir, a.col);
+    }
+    var vw = viewOf(a), L = looks[a.look]; L.id = a.look;
+    return personFrame(L, vw[0], Math.floor(a.ph) % 4, vw[1]);
+  }
   var talk = [];
   function drawSpeech(ctx) {
-    for (var n = 0; n < talk.length; n++) { ctx.globalAlpha = talk[n][3]; Render.speech(talk[n][0], talk[n][1], talk[n][2]); }
+    for (var n = 0; n < talk.length; n++) { ctx.globalAlpha = talk[n][3]; Render.speech(talk[n][0], talk[n][1], talk[n][2], ctx); }
+    var drawn = talk.length;
     ctx.globalAlpha = 1;
     talk.length = 0;
+    return drawn;
   }
 
   var heroLook = null;
@@ -270,5 +282,7 @@ var People = (function () {
     }
   }
 
-  return { update: update, draw: draw, drawHero: drawHero, drawSpeech: drawSpeech, list: function () { return list; }, reset: function () { list = []; }, lights: lights };
+  return { update: update, draw: draw, drawHero: drawHero, drawSpeech: drawSpeech,
+    list: function () { return list; }, worldPosition: worldPosition, sprite: sprite,
+    reset: function () { list = []; }, lights: lights };
 })();

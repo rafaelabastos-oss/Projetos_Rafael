@@ -18,8 +18,8 @@
       <span class="proj-txt"><b id="proj-name">Projeto</b><small id="proj-level">Nível 1</small></span>
     </button>
     <div id="chips">
-      <div class="chip gold">💰<b id="v-money">R$ 0</b></div>
-      <div class="chip">👷<b id="v-jobs">0/0</b></div>
+      <div class="chip gold">💰<b id="v-money">R$ 0</b><small id="v-delta" class="delta"></small></div>
+      <div class="chip" id="chip-jobs" role="button" tabindex="0" title="Toque para entender as vagas">👷<b id="v-jobs">0/0</b></div>
       <div class="chip">👥<b id="v-pop">0</b></div>
       <div class="chip">😊<b id="v-well">50%</b></div>
     </div>
@@ -27,16 +27,21 @@
       <div id="v-date">Dia 1</div>
       <div id="speeds"><button data-speed="0" aria-label="Pausar"><svg viewBox="0 0 14 14" width="13" height="13" aria-hidden="true"><rect x="3" y="2.5" width="3" height="9" rx="0.8"/><rect x="8" y="2.5" width="3" height="9" rx="0.8"/></svg></button><button data-speed="1" aria-label="Normal"><svg viewBox="0 0 14 14" width="13" height="13" aria-hidden="true"><path d="M4 2.5v9l7.5-4.5z"/></svg></button><button data-speed="2" aria-label="Rápido"><svg viewBox="0 0 14 14" width="13" height="13" aria-hidden="true"><path d="M1.5 3v8l5.5-4z"/><path d="M7 3v8l5.5-4z"/></svg></button><button data-speed="4" aria-label="Muito rápido"><svg viewBox="0 0 14 14" width="13" height="13" aria-hidden="true"><path d="M0.8 3.5v7l4-3.5z"/><path d="M4.8 3.5v7l4-3.5z"/><path d="M8.8 3.5v7l4-3.5z"/></svg></button></div>
     </div>
+    <button id="speed-cycle" class="round" aria-label="Velocidade" title="Velocidade">⏸</button>
     <button id="btn-menu" class="round" aria-label="Menu">☰</button>
+    <button id="view-mode" class="view-mode" type="button" aria-label="Ativar visualização 3D">🌐 3D</button>
     <div id="lvbar"><i id="lvfill"></i></div>
   </header>
   <div id="mid">
-    <button id="mission"><span class="m-icon">🎯</span><span class="m-txt"><b id="m-title"></b><small id="m-prog"></small></span></button>
+    <button id="mission"><span class="m-icon">🎯</span><span class="m-txt"><b id="m-title"></b><small id="m-prog"></small><small id="m-hint" class="m-hint"></small><small id="m-next" class="m-next"></small></span></button>
     <div id="events"></div>
+    <div id="decision" class="hidden" role="dialog" aria-live="polite"></div>
+    <div id="dawn" class="hidden" aria-live="polite"></div>
     <div id="side">
       <canvas id="minimap"></canvas>
-      <div class="zoom"><button id="z-in" class="round" aria-label="Aproximar">＋</button><button id="z-out" class="round" aria-label="Afastar">－</button></div>
+      <div class="zoom"><button id="rotate-left" class="round rotate-3d" aria-label="Girar à esquerda">↶</button><button id="rotate-right" class="round rotate-3d" aria-label="Girar à direita">↷</button><button id="z-center" class="round" aria-label="Centralizar no projeto" title="Centralizar no projeto (C)">📍</button><button id="z-lens" class="round" aria-label="Lentes de dados" aria-pressed="false" title="Lentes de dados (L)">◈</button><button id="z-in" class="round" aria-label="Aproximar">＋</button><button id="z-out" class="round" aria-label="Afastar">－</button></div>
     </div>
+    <div id="lens-legend" class="hidden" aria-live="polite"></div>
     <div id="walk" class="hidden">
       <div id="walk-info" class="hidden"></div>
       <div id="joy"><div id="joy-knob"></div></div>
@@ -61,15 +66,40 @@
 
 <div id="title" class="screen hidden">
   <div class="title-box">
+    <div class="title-art">
+      <img src="assets/title-community.svg" alt="Ilustração de uma comunidade sustentável com moradias, áreas verdes, produção e energia limpa">
+      <span class="title-art-label"><i></i> UM MUNDO FEITO EM COMUNIDADE</span>
+    </div>
+    <div class="title-pillars" aria-label="O que você pode construir">
+      <div class="title-pillar">
+        <span class="pillar-icon">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 26v-5a5 5 0 0 1 10 0v5M16 16v-3m-9 13h18M8 12a4 4 0 1 0 8 0 4 4 0 0 0-8 0Zm8 0a4 4 0 1 0 8 0 4 4 0 0 0-8 0Z"/><path d="M16 7c1.7-2.8 5.8-2.6 7 .3-2.5 1.9-5.3 1.8-7-.3Z"/></svg>
+        </span>
+        <span>Comunidade</span>
+      </div>
+      <div class="title-pillar">
+        <span class="pillar-icon">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27V13m0 7c-6 0-9-3.3-9-8 5.6 0 9 2.8 9 8Zm0-5c0-5 3.1-8 8-8 0 4.8-3 8-8 8Z"/><path d="M6 27h20M9 24l-3 3m17-3 3 3"/></svg>
+        </span>
+        <span>Natureza</span>
+      </div>
+      <div class="title-pillar">
+        <span class="pillar-icon">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 12h22v15H5zM8 12l2-6h12l2 6M5 17h22M11 17v3m5-3v3m5-3v3M10 27v-4h12v4"/><path d="M14 9h4"/></svg>
+        </span>
+        <span>Renda local</span>
+      </div>
+    </div>
     <div class="logo"><span class="logo-icon">🌱</span><h1>Mundo <em>Renda</em></h1></div>
     <p class="tagline">Construa seu projeto de geração de trabalho e renda num mundo aberto, do seu jeito.</p>
     <div class="menu-btns">
-      <button id="t-continue" class="btn big hidden">▶ Continuar</button>
-      <button id="t-new" class="btn big">✨ Novo projeto</button>
-      <button id="t-load" class="btn ghost hidden">📂 Meus projetos</button>
-      <button id="t-help" class="btn ghost">❔ Como jogar</button>
+      <button id="t-continue" class="btn big hidden"><span class="bi"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="12"/><path d="m14 11 7 5-7 5z"/></svg></span><span class="bt">Continuar</span></button>
+      <button id="t-new" class="btn big"><span class="bi"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 26V14m0 6c-6 0-9-3-9-8 5.5 0 9 2.8 9 8Zm0-5c0-5 3-8 8-8 0 4.8-3 8-8 8Z"/><path d="M6 27h20"/></svg></span><span class="bt">Novo projeto</span></button>
+      <button id="t-load" class="btn ghost hidden"><span class="bi"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 10h10l3 3h11v12H4z"/><path d="M4 10V7h10l3 3m-5 10h12m-4-4 4 4-4 4"/></svg></span><span class="bt">Meus projetos</span></button>
+      <button id="t-help" class="btn ghost"><span class="bi"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 5h13a4 4 0 0 1 4 4v18H12a4 4 0 0 1-4-4z"/><path d="M8 22a4 4 0 0 1 4-4h13M13 11h7m-7 4h7"/></svg></span><span class="bt">Como jogar</span></button>
+      <button id="view-mode-title" class="btn ghost view-mode-title" type="button"><span class="bi"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="m16 3 12 7v12l-12 7-12-7V10z"/><path d="m4 10 12 7 12-7M16 17v12m-6-16 12-7m-12 0 12 7"/></svg></span><span class="bt">Ativar mapa 3D</span></button>
     </div>
-    <small class="ver">v1.0 · funciona sem internet</small>
+    <small class="ver">Mapa 2.5D · HD · funciona sem internet</small>
   </div>
 </div>
 
@@ -88,19 +118,18 @@
 <div id="loading"><div class="ld-logo">🌱</div><div class="ld-txt">Mundo Renda</div><div class="ld-bar"><i></i></div></div>
 
 <script src="js/util.js"></script>
+<script src="js/safearea.js"></script>
 <script src="js/data.js"></script>
 <script src="js/world.js"></script>
 <script src="js/sim.js"></script>
+<script src="js/studio.js"></script>
 <script src="js/gfx/tex.js"></script>
-<script src="js/gfx/tex-pintadas.js"></script>
 <script src="js/sprites.js"></script>
-<script src="js/sprites-v2-ancoras.js"></script>
-<script src="js/sprites-png.js"></script>
 <script src="js/gfx/terrain.js"></script>
 <script src="js/gfx/light.js"></script>
 <script src="js/gfx/fx.js"></script>
-<script src="js/gfx/cinema.js"></script>
 <script src="js/gfx/people.js"></script>
+<script src="js/gfx/world3d.js"></script>
 <script src="js/render.js"></script>
 <script src="js/audio.js"></script>
 <script src="js/music.js"></script>

@@ -15,6 +15,7 @@ var Input = (function () {
     }, { passive: false });
     canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
     window.addEventListener('keydown', onKey);
+    window.addEventListener('blur', function () { onCancel({ pointerId: -1 }); pointers = {}; });
   }
 
   function brushMode() {
@@ -41,7 +42,7 @@ var Input = (function () {
     if (n === 1) {
       var k = Render.screenToTile(e.clientX, e.clientY);
       var mode = brushMode();
-      gesture = { type: 'pending', sx: e.clientX, sy: e.clientY, lx: e.clientX, ly: e.clientY, t: performance.now(), k: k, id: e.pointerId };
+      gesture = { type: 'pending', touch: e.pointerType !== 'mouse', sx: e.clientX, sy: e.clientY, lx: e.clientX, ly: e.clientY, t: performance.now(), k: k, id: e.pointerId };
       if (mode === 'paint') {
         gesture.type = 'paint'; gesture.last = k; gesture.spent = false;
         World.begin('paint');
@@ -88,7 +89,8 @@ var Input = (function () {
     if (gesture.id !== e.pointerId) return;
     if (gesture.type === 'pending') {
       var dx = e.clientX - gesture.sx, dy = e.clientY - gesture.sy;
-      if (dx * dx + dy * dy > 100) { gesture.type = 'pan'; }
+      var slop = gesture.touch ? 14 : 6;
+      if (dx * dx + dy * dy > slop * slop) { gesture.type = 'pan'; }
       else return;
     }
     if (gesture.type === 'pan') {
@@ -245,7 +247,16 @@ var Input = (function () {
     else if (e.key === 'ArrowDown' || e.key === 's') Render.pan(0, -step);
     else if (e.key === '+' || e.key === '=') Render.zoomAt(1.15, window.innerWidth / 2, window.innerHeight / 2);
     else if (e.key === '-') Render.zoomAt(1 / 1.15, window.innerWidth / 2, window.innerHeight / 2);
-    else if (e.key === 'Escape') UI.back();
+    else if (e.key === 'q' || e.key === 'Q') Render.rotate3D(-1);
+    else if (e.key === 'e' || e.key === 'E') Render.rotate3D(1);
+    else if (e.key === 'c' || e.key === 'C' || e.key === 'Home') Render.frameSettlement();
+    else if (e.key === 'l' || e.key === 'L') Render.cycleLens();
+    else if (e.key === ' ') { e.preventDefault(); var cur = Game.s.speed || 0; Game.setSpeed(cur > 0 ? 0 : 1); }
+    else if (e.key === '1') Game.setSpeed(0);
+    else if (e.key === '2') Game.setSpeed(1);
+    else if (e.key === '3') Game.setSpeed(2);
+    else if (e.key === '4') Game.setSpeed(4);
+    else if (e.key === 'Escape') { if (Render.lens && Render.lens()) Render.setLens(null); else UI.back(); }
     else if ((e.ctrlKey || e.metaKey) && e.key === 'z') Game.undo();
   }
 

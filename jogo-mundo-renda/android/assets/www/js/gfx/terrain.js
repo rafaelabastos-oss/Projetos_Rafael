@@ -142,7 +142,7 @@ var Terrain = (function () {
     g.restore();
   }
 
-  var WATER_TINT = [[140, 232, 222, 160], [112, 218, 214, 118], [70, 186, 200, 44], [24, 104, 140, 36], [16, 74, 112, 70], [10, 54, 92, 96], [6, 40, 78, 116]];
+  var WATER_TINT = [[120, 225, 225, 150], [105, 212, 224, 112], [60, 168, 208, 40], [22, 82, 142, 40], [14, 58, 112, 78], [9, 42, 92, 104], [6, 32, 78, 124]];
   function waterTint(g, R, G, ra, rb, rA, rB) {
     if (gridImage(ra, rb, rA, rB, 1, function (i, j) { return WATER_TINT[depth[Math.round(j) * w.W + Math.round(i)]]; })) drawGrid(g, R, G, ra, rb, 1, 7);
   }
@@ -311,6 +311,8 @@ var Terrain = (function () {
     }
     if (lists.estrada.length) {
       var pe = segs(lists.estrada, 0);
+      // v1.4: borda clara fina separa a estrada da grama em qualquer bioma
+      g.strokeStyle = 'rgba(246,234,204,0.62)'; g.lineWidth = 0.8; g.stroke(pe);
       g.strokeStyle = '#9c8452'; g.lineWidth = 0.74; g.stroke(pe);
       g.strokeStyle = '#8f6c45'; g.lineWidth = 0.64; g.stroke(pe);
       g.strokeStyle = Tex.pattern('estrada', 1 / 36); g.lineWidth = 0.56; g.stroke(pe);

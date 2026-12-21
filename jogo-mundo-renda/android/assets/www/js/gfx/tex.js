@@ -4,7 +4,36 @@
 var Tex = (function () {
   var TR = 2;                 // texels por pixel do mundo
   var TW = 256, TH = 128;     // tamanho das texturas do chão em pixels do mundo (proporção isométrica 2:1)
-  var tex = {}, pats = {}, details = {};
+  var tex = {}, baseGround = {}, pats = {}, details = {};
+  var groundNames = ['grama', 'campo', 'seca', 'areia', 'terra', 'pedra'];
+  var packs = [
+    { id: 'amazonica', name: 'Amazônia — Floresta tropical' },
+    { id: 'atlantica', name: 'Mata Atlântica — Verde úmido' },
+    { id: 'caatinga', name: 'Caatinga — Sertão florido' },
+    { id: 'cerrado', name: 'Cerrado — Savana brasileira' },
+    { id: 'araucarias', name: 'Araucárias — Campos do Sul' },
+    { id: 'pantanal', name: 'Pantanal — Planície alagada' },
+    { id: 'manguezal', name: 'Manguezal — Costa tropical' },
+    { id: 'pampas', name: 'Pampas — Pradarias do Sul' },
+    { id: 'outono', name: 'Outono — Folhas douradas' },
+    { id: 'inverno', name: 'Inverno — Campos nevados' },
+    { id: 'montanha', name: 'Montanha — Rocha e altitude' },
+    { id: 'florido', name: 'Floresta florida — Primavera' },
+    { id: 'litoral', name: 'Litoral — Dunas tropicais' },
+    { id: 'vulcanico', name: 'Vulcânico — Pedra negra' },
+    { id: 'alpino', name: 'Alpino — Geleiras azuis' },
+    { id: 'savana', name: 'Savana — Capins do cerrado' },
+    { id: 'musgo', name: 'Mata de musgo — Bosque úmido' },
+    { id: 'aurora', name: 'Aurora boreal — Bosque noturno' },
+    { id: 'primavera', name: 'Primavera — Campos floridos' },
+    { id: 'nevoa', name: 'Floresta de névoa — Montanha' },
+    { id: 'coral', name: 'Recifes — Ilhas de coral' },
+    { id: 'altiplano', name: 'Altiplano — Cordilheira andina' },
+    { id: 'amendoeiras', name: 'Amendoeiras — Outono avermelhado' },
+    { id: 'serra', name: 'Serra — Mata de altitude' }
+  ];
+  var packRequest = 0;
+  var currentPack = 'original';
   var scratch = null;
 
   function cv(w, h) { var c = document.createElement('canvas'); c.width = Math.ceil(w); c.height = Math.ceil(h); return c; }
@@ -106,13 +135,12 @@ var Tex = (function () {
   }
 
   function buildGround() {
-    // grama com tons naturais (oliva a verde-folha), como no vídeo de referência: menos saturada e com mais florzinhas
-    ground('grama', '#6aa244', { seed: 11, mottle: 40, light: '#93c25e', dark: '#4d8030', blades: 3000, bladeLen: 2.4,
-      bladeColors: ['rgba(62,112,38,0.85)', 'rgba(88,140,52,0.8)', 'rgba(140,186,86,0.75)', 'rgba(176,206,112,0.6)', 'rgba(50,96,32,0.75)'],
-      dots: 300, dotColors: ['rgba(52,96,32,0.5)', 'rgba(196,222,140,0.5)'], clover: 60, cloverColors: ['rgba(255,255,255,0.85)', 'rgba(255,228,110,0.85)', 'rgba(255,255,255,0.7)'] });
-    ground('campo', '#62993f', { seed: 12, mottle: 40, light: '#86b656', dark: '#4a7a2d', blades: 3400, bladeLen: 2.9,
-      bladeColors: ['rgba(52,100,34,0.85)', 'rgba(74,126,44,0.8)', 'rgba(126,176,80,0.7)', 'rgba(44,86,30,0.8)'],
-      dots: 220, dotColors: ['rgba(40,82,28,0.5)'], clover: 64, cloverColors: ['rgba(255,255,255,0.8)', 'rgba(250,224,110,0.8)', 'rgba(205,170,250,0.75)'] });
+    ground('grama', '#76c255', { seed: 11, mottle: 34, light: '#9adb72', dark: '#5ea944', blades: 2600, bladeLen: 2.2,
+      bladeColors: ['rgba(70,140,50,0.8)', 'rgba(95,170,65,0.8)', 'rgba(150,220,110,0.75)', 'rgba(185,236,140,0.6)', 'rgba(60,125,45,0.7)'],
+      dots: 260, dotColors: ['rgba(60,120,40,0.5)', 'rgba(200,240,150,0.5)'], clover: 26, cloverColors: ['rgba(255,255,255,0.75)', 'rgba(255,230,90,0.8)'] });
+    ground('campo', '#5aa645', { seed: 12, mottle: 34, light: '#79c25b', dark: '#447f33', blades: 3200, bladeLen: 2.8,
+      bladeColors: ['rgba(50,110,40,0.85)', 'rgba(70,140,52,0.8)', 'rgba(120,190,90,0.7)', 'rgba(40,95,35,0.8)'],
+      dots: 200, dotColors: ['rgba(40,90,30,0.5)'], clover: 50, cloverColors: ['rgba(120,190,90,0.9)', 'rgba(255,255,255,0.6)', 'rgba(210,160,255,0.7)'] });
     ground('seca', '#b9bf62', { seed: 13, mottle: 30, light: '#d6d27a', dark: '#9aa04c', blades: 1500, bladeLen: 2.6,
       bladeColors: ['rgba(150,140,60,0.8)', 'rgba(205,190,100,0.8)', 'rgba(120,130,55,0.7)', 'rgba(228,214,140,0.6)'],
       dots: 500, dotColors: ['rgba(160,130,80,0.6)', 'rgba(120,100,60,0.5)'] });
@@ -278,7 +306,60 @@ var Tex = (function () {
   function init() {
     if (tex.grama) return;
     buildGround(); buildCobble(); buildWater(); buildStrata(); buildDetails();
+    for (var n = 0; n < groundNames.length; n++) baseGround[groundNames[n]] = tex[groundNames[n]];
     scratch = cv(4, 4);
+  }
+
+  function setPack(id, callback) {
+    init();
+    var request = ++packRequest, onDone = callback || function () {};
+    if (id === 'original') {
+      currentPack = 'original';
+      for (var n = 0; n < groundNames.length; n++) tex[groundNames[n]] = baseGround[groundNames[n]];
+      pats = {};
+      onDone(true);
+      return;
+    }
+
+    var known = false;
+    for (var p = 0; p < packs.length; p++) if (packs[p].id === id) { known = true; break; }
+    if (!known) { onDone(false, 'Pacote visual desconhecido: ' + id); return; }
+
+    var images = {}, remaining = groundNames.length, settled = false;
+    for (n = 0; n < groundNames.length; n++) (function (name) {
+      var image = new Image();
+      var ultra = Game.settings && Game.settings.quality === 'ultra';
+      var triedPng = false, triedHd = false;
+      image.onload = function () {
+        if (request !== packRequest || settled) return;
+        images[name] = image;
+        remaining--;
+        if (remaining) return;
+        for (var k = 0; k < groundNames.length; k++) tex[groundNames[k]] = images[groundNames[k]];
+        currentPack = id;
+        pats = {};
+        settled = true;
+        onDone(true);
+      };
+      image.onerror = function () {
+        if (request !== packRequest || settled) return;
+        if (ultra && !triedPng) {
+          triedPng = true;
+          image.src = 'images/terrain-ultra/' + id + '/' + name + '.png';
+          return;
+        }
+        if (ultra && !triedHd) {
+          triedHd = true;
+          image.src = 'images/terrain/' + id + '/' + name + '.webp';
+          return;
+        }
+        settled = true;
+        onDone(false, 'Não foi possível carregar o pacote visual "' + id + '". Confira os arquivos da instalação.');
+      };
+      image.src = ultra
+        ? 'images/terrain-ultra/' + id + '/' + name + '.webp'
+        : 'images/terrain/' + id + '/' + name + '.webp';
+    })(groundNames[n]);
   }
 
   // padrão com escala certa (as texturas têm TR texels por pixel do mundo)
@@ -287,7 +368,9 @@ var Tex = (function () {
     if (pats[key]) return pats[key];
     var g = scratch.getContext('2d');
     var p = g.createPattern(tex[name], 'repeat');
-    var s = 1 / (name === 'cobble' ? 192 : name === 'water' || name === 'waterBlobs' || name === 'strata' ? 1 : TR) * (scale || 1);
+    var s = groundNames.indexOf(name) >= 0 ? TW / tex[name].width :
+      1 / (name === 'cobble' ? 192 : name === 'water' || name === 'waterBlobs' || name === 'strata' ? 1 : TR);
+    s *= scale || 1;
     if (p.setTransform && window.DOMMatrix) p.setTransform(new DOMMatrix([s, 0, 0, s, 0, 0]));
     pats[key] = p;
     return p;
@@ -297,11 +380,6 @@ var Tex = (function () {
     return scratch.getContext('2d').createPattern(tex[name], 'repeat');
   }
 
-  // troca uma textura já montada (ex.: as texturas pintadas de js/gfx/tex-pintadas.js) e limpa os padrões em cache
-  function replace(name, canvas) {
-    tex[name] = canvas;
-    for (var k in pats) if (k.indexOf(name + '_') === 0) delete pats[k];
-  }
-
-  return { init: init, pattern: pattern, freshPattern: freshPattern, replace: replace, tex: tex, details: details, TR: TR };
+  return { init: init, pattern: pattern, freshPattern: freshPattern, tex: tex, details: details, TR: TR,
+    packs: packs, setPack: setPack, currentPack: function () { return currentPack; } };
 })();

@@ -14,11 +14,24 @@ var Render = (function () {
   var mini = null, miniCtx = null, miniOff = null, miniVersion = -1;
   var hero = null, scaleCap = 2;
   var water = null, islandShadow = null;
+  var lensMode = null;
+
+  function prewarmSprites() {
+    var kinds = { house: 1, shop: 1, commerce: 1, service: 1, industry: 1, processor: 1, producer: 1 };
+    var n = 0;
+    for (var id in I) {
+      var it = I[id];
+      if (!it || !kinds[it.kind]) continue;
+      try { Sprites.object(id, 1, 0, 0, 0); n++; } catch (e) {}
+      if (n >= 10) break;
+    }
+  }
 
   function init(cv) {
     canvas = cv; ctx = canvas.getContext('2d');
     Tex.init();
     water = { a: Tex.freshPattern('water'), b: Tex.freshPattern('water'), blobs: Tex.freshPattern('waterBlobs') };
+    prewarmSprites();
     World.onChange(function (k, prev, obj) {
       Terrain.invalidate(k);
       if (typeof Fx !== 'undefined') Fx.onTile(k, prev, obj);
@@ -28,6 +41,73 @@ var Render = (function () {
   }
 
   function quality() { return (Game.settings && Game.settings.quality) || 'alta'; }
+  function catColor(it) {
+    if (!it) return null;
+    if (it.kind === 'house') return 'rgba(245,200,90,0.55)';
+    if (it.kind === 'commerce' || it.kind === 'shop') return 'rgba(255,150,80,0.55)';
+    if (it.kind === 'industry' || it.kind === 'processor' || it.kind === 'producer') return 'rgba(170,130,255,0.55)';
+    if (it.kind === 'service' || it.kind === 'hq') return 'rgba(90,190,255,0.55)';
+    if (it.kind === 'decor') return 'rgba(120,210,120,0.45)';
+    return null;
+  }
+
+  /* ---------------- Lentes de dados (v1.6.0) ---------------- */
+  var LENS_ORDER = ['well', 'services', 'beauty', 'jobs', 'stock'];
+  var LENS_META = {
+    well: { html: '<b>Bem-estar</b><br><span class="lg"><i style="background:#3ccf7a"></i>70+</span><span class="lg"><i style="background:#ffbe3c"></i>45–69</span><span class="lg"><i style="background:#e64646"></i>&lt;45</span>' },
+    services: { html: '<b>Serviços na casa</b><br><span class="lg"><i style="background:#3ccf7a"></i>3–4</span><span class="lg"><i style="background:#ffbe3c"></i>1–2</span><span class="lg"><i style="background:#e64646"></i>0</span>' },
+    beauty: { html: '<b>Beleza ao redor</b><br><span class="lg"><i style="background:#3ccf7a"></i>15+</span><span class="lg"><i style="background:#ffbe3c"></i>5–14</span><span class="lg"><i style="background:#e64646"></i>&lt;5</span>' },
+    jobs: { html: '<b>Empregos</b><br><span class="lg"><i style="background:#5aa0ff"></i>moradia</span><span class="lg"><i style="background:#3ccf7a"></i>vagas</span><span class="lg"><i style="background:#ffbe3c"></i>comércio/serviço</span>' },
+    stock: { html: '<b>Estoque e produção</b><br><span class="lg"><i style="background:#3ccf7a"></i>produção</span><span class="lg"><i style="background:#ffbe3c"></i>comércio</span><span class="lg"><i style="background:#8fb7d9"></i>serviço</span>' }
+  };
+  function lensLegend() {
+    var el = document.getElementById('lens-legend');
+    if (!el) return;
+    if (!lensMode) { el.classList.add('hidden'); el.innerHTML = ''; return; }
+    el.classList.remove('hidden');
+    el.innerHTML = LENS_META[lensMode].html;
+  }
+  function setLens(mode) {
+    lensMode = mode && LENS_META[mode] ? mode : null;
+    lensLegend();
+    var b = document.getElementById('z-lens');
+    if (b) { b.classList.toggle('on', !!lensMode); b.setAttribute('aria-pressed', lensMode ? 'true' : 'false'); }
+  }
+  function cycleLens() {
+    var i = LENS_ORDER.indexOf(lensMode);
+    setLens(LENS_ORDER[(i + 1) % LENS_ORDER.length]);
+  }
+  function drawLens(v) {
+    for (var j = v.jmin; j <= v.jmax; j++) for (var i = v.imin; i <= v.imax; i++) {
+      if (!World.inside(i, j)) continue;
+      var k = j * w.W + i, o = w.obj[k];
+      if (!o || World.isNatural(o)) continue;
+      var it = I[o.id];
+      if (!it || it.kind === 'road' || it.kind === 'terrain' || it.kind === 'clear') continue;
+      var color = null;
+      if (lensMode === 'well') {
+        if (it.kind !== 'house') continue;
+        var st = Sim.status(k), wv = st && typeof st.well === 'number' ? st.well : 50;
+        color = wv >= 70 ? 'rgba(60,207,122,0.42)' : wv >= 45 ? 'rgba(255,190,60,0.42)' : 'rgba(230,70,70,0.42)';
+      } else if (lensMode === 'services') {
+        if (it.kind !== 'house') continue;
+        var n = (w.covCreche[k] ? 1 : 0) + (w.covEscola[k] ? 1 : 0) + (w.covSaude[k] ? 1 : 0) + (w.covSeguranca[k] ? 1 : 0);
+        color = n >= 3 ? 'rgba(60,207,122,0.42)' : n >= 1 ? 'rgba(255,190,60,0.42)' : 'rgba(230,70,70,0.42)';
+      } else if (lensMode === 'beauty') {
+        var bv = w.beauty[k] || 0;
+        color = bv >= 15 ? 'rgba(60,207,122,0.38)' : bv >= 5 ? 'rgba(255,190,60,0.38)' : 'rgba(230,70,70,0.38)';
+      } else if (lensMode === 'jobs') {
+        if (it.kind === 'house') color = 'rgba(90,160,255,0.40)';
+        else if (it.jobs) color = 'rgba(60,207,122,0.40)';
+        else if (it.kind === 'commerce' || it.kind === 'shop' || it.kind === 'service') color = 'rgba(255,190,60,0.38)';
+      } else if (lensMode === 'stock') {
+        if (it.kind === 'producer' || it.kind === 'processor' || it.kind === 'industry') color = 'rgba(60,207,122,0.40)';
+        else if (it.kind === 'commerce' || it.kind === 'shop') color = 'rgba(255,190,60,0.38)';
+        else if (it.kind === 'service') color = 'rgba(143,183,217,0.35)';
+      }
+      if (color) tileDiamond(k, color, null);
+    }
+  }
   function high() { return quality() !== 'baixa'; }
 
   function resize() {
@@ -40,6 +120,7 @@ var Render = (function () {
     canvas.style.width = cw + 'px'; canvas.style.height = ch + 'px';
     Sprites.setScale(Math.min(2.5, Math.max(1.25, dpr * 1.25)));
     if (typeof Light !== 'undefined') Light.resize(cw, ch, dpr);
+    if (typeof World3D !== 'undefined') World3D.resize(cw, ch);
     clampCam();
   }
 
@@ -49,6 +130,7 @@ var Render = (function () {
   function worldToScreen(x, y) { return { x: (x - cam.x) * cam.z + cw / 2, y: (y - cam.y) * cam.z + ch / 2 }; }
   function worldToTileF(x, y) { var a = x / (TW / 2), b = y / (TH / 2); return { i: (a + b) / 2, j: (b - a) / 2 }; }
   function screenToTile(sx, sy) {
+    if (typeof World3D !== 'undefined' && World3D.enabled()) return World3D.screenToTile(sx, sy);
     var p = screenToWorld(sx, sy), t = worldToTileF(p.x, p.y);
     var i = Math.round(t.i), j = Math.round(t.j);
     if (!World.inside(i, j)) return -1;
@@ -61,8 +143,25 @@ var Render = (function () {
     cam.z = U.clamp(cam.z, ZMIN, ZMAX);
   }
   function centerOn(i, j, z) { var p = tileCenter(i, j); cam.x = p.x; cam.y = p.y; if (z) cam.z = z; clampCam(); }
-  function pan(dx, dy) { cam.x -= dx / cam.z; cam.y -= dy / cam.z; clampCam(); }
+  function pan(dx, dy) { fly = null; cam.x -= dx / cam.z; cam.y -= dy / cam.z; clampCam(); }
+  // v1.2: transição suave de câmera (≈ 350 ms), instantânea com "reduzir movimento"
+  var fly = null;
+  function flyTo(i, j, z) {
+    var p = tileCenter(i, j), zz = z ? U.clamp(z, ZMIN, ZMAX) : cam.z;
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) { cam.x = p.x; cam.y = p.y; cam.z = zz; clampCam(); fly = null; return; }
+    fly = { x0: cam.x, y0: cam.y, z0: cam.z, x1: p.x, y1: p.y, z1: zz, t: 0 };
+  }
+  function stepFly(dt) {
+    if (!fly) return;
+    fly.t = Math.min(1, fly.t + dt / 0.35);
+    var e = 1 - Math.pow(1 - fly.t, 3);
+    cam.x = fly.x0 + (fly.x1 - fly.x0) * e; cam.y = fly.y0 + (fly.y1 - fly.y0) * e; cam.z = fly.z0 + (fly.z1 - fly.z0) * e;
+    clampCam();
+    if (fly.t >= 1) fly = null;
+  }
   function zoomAt(f, sx, sy) {
+    fly = null;
     var before = screenToWorld(sx, sy);
     cam.z = U.clamp(cam.z * f, ZMIN, ZMAX);
     var after = screenToWorld(sx, sy);
@@ -113,7 +212,7 @@ var Render = (function () {
     if (!oceanGrad) {
       // gradiente elíptico (achatado 2:1 como o mapa): azul-turquesa perto da ilha, azul profundo longe
       oceanGrad = ctx.createRadialGradient(0, cy * 2, mw * 0.3, 0, cy * 2, mw * 1.25);
-      oceanGrad.addColorStop(0, '#2fa6b8'); oceanGrad.addColorStop(0.35, '#1f86a8'); oceanGrad.addColorStop(1, '#0d4166');
+      oceanGrad.addColorStop(0, '#2b93c6'); oceanGrad.addColorStop(0.35, '#1f78ad'); oceanGrad.addColorStop(1, '#0c3a63');
     }
     // só fora da ilha (o miolo é coberto pelo terreno): recorte par-ímpar entre a vista e o losango do mapa
     ctx.save();
@@ -124,7 +223,6 @@ var Render = (function () {
     ctx.save(); ctx.scale(1, 0.5);
     ctx.fillStyle = oceanGrad; ctx.fillRect(v.x0, v.y0 * 2, v.x1 - v.x0, (v.y1 - v.y0) * 2);
     ctx.restore();
-    paintedWater(v, 0.55);
     if (window.DOMMatrix && water.a.setTransform) {
       var t = time;
       water.blobs.setTransform(new DOMMatrix([1.6, 0, 0, 1.6, (t * 1.5) % 410, (t * 0.8) % 205]));
@@ -210,9 +308,8 @@ var Render = (function () {
     ctx.save();
     mapDiamond(ctx, 0);
     ctx.clip();
-    ctx.fillStyle = '#2f9fb8';   // azul-turquesa (lagos e rios)
+    ctx.fillStyle = '#2b8ccc';
     ctx.fillRect(v.x0, v.y0, v.x1 - v.x0, v.y1 - v.y0);
-    paintedWater(v);
     if (window.DOMMatrix && water.a.setTransform) {
       var t = time;
       water.blobs.setTransform(new DOMMatrix([1, 0, 0, 1, (t * 2.5) % 256, (t * 1.2) % 128]));
@@ -227,16 +324,6 @@ var Render = (function () {
       }
     }
     ctx.restore();
-  }
-
-  // água pintada (img/terreno/agua.jpg, js/gfx/tex-pintadas.js): reflexos do sol e ondulações por cima da cor
-  function paintedWater(v, alpha) {
-    if (typeof TexPintadas === 'undefined' || !high()) return;
-    var p = TexPintadas.aguaPadrao(ctx, time);
-    if (!p) return;
-    ctx.globalAlpha = alpha || 0.7;
-    ctx.fillStyle = p; ctx.fillRect(v.x0, v.y0, v.x1 - v.x0, v.y1 - v.y0);
-    ctx.globalAlpha = 1;
   }
 
   function drawSparkles(v) {
@@ -383,10 +470,28 @@ var Render = (function () {
     }
   }
 
-  function addFloat(k, text, color) {
+  function addFloat(k, text, color, dy) {
     if (floats.length > 40) return;
     var p = tileCenter(World.iOf(k), World.jOf(k));
-    floats.push({ x: p.x, y: p.y - 30, text: text, color: color || '#fff', t: 0 });
+    floats.push({ x: p.x, y: p.y - 30 - (dy || 0), text: text, color: color || '#fff', t: 0 });
+  }
+
+  // v1.1: enquadra as construções do jogador (botão ⌖ e tecla C)
+  function frameSettlement() {
+    var ww = World.w, i0 = 1e9, j0 = 1e9, i1 = -1e9, j1 = -1e9, any = false;
+    for (var k = 0; k < ww.obj.length; k++) {
+      var o = ww.obj[k];
+      if (!o || World.isNatural(o)) continue;
+      var i = k % ww.W, j = (k / ww.W) | 0;
+      if (i < i0) i0 = i; if (i > i1) i1 = i; if (j < j0) j0 = j; if (j > j1) j1 = j;
+      any = true;
+    }
+    if (!any) return false;
+    i0 -= 3; j0 -= 3; i1 += 3; j1 += 3;
+    var span = (i1 - i0) + (j1 - j0), wpx = span * 32 + 64, hpx = span * 16 + 140;
+    var z = Math.min(cw * 0.6 / wpx, ch * 0.6 / hpx);
+    flyTo((i0 + i1) / 2, (j0 + j1) / 2, U.clamp(z, 0.55, 1.8));
+    return true;
   }
   function dayFloats(report) {
     var vis = visibleRange(40);
@@ -405,6 +510,11 @@ var Render = (function () {
     if (w.hq >= 0 && report) {
       var pr = report.profit;
       addFloat(w.hq, (pr >= 0 ? '+' : '') + U.shortMoney(pr), pr >= 0 ? '#7dffa1' : '#ff8a8a');
+      if (report.lost > 0.5) addFloat(w.hq, '−' + Math.round(report.lost) + ' 📦 estragaram', '#ffb05c', 22);
+      else if (report.c.store && Game.s) {
+        var pct = Math.round(Sim.stockTotal(Game.s.stock) / report.c.store * 100);
+        if (pct >= 80) addFloat(w.hq, '📦 Estoque ' + pct + '%', '#ffd27a', 22);
+      }
     }
     if (typeof Fx !== 'undefined') Fx.dayEnd(report, vis);
   }
@@ -421,12 +531,14 @@ var Render = (function () {
   /* ---------------- Desenho principal ---------------- */
   function draw(dt) {
     time += dt;
+    stepFly(dt);
     var s = Game.s, ui = Game.ui;
     updateRoads();
     var simDt = dt * (s ? (s.speed > 0 ? Math.min(2, s.speed) : 0) : 1);
     if (typeof People !== 'undefined') People.update(simDt, s, roadTiles, time);
     else updateWalkers(simDt, s);
     if (typeof Fx !== 'undefined') Fx.update(dt, s, time);
+    var view3d = typeof World3D !== 'undefined' && World3D.enabled();
 
     worldTransform();
     ctx.imageSmoothingEnabled = true;
@@ -436,15 +548,19 @@ var Render = (function () {
     Terrain.draw(ctx, v, cam.z * dpr, high() ? 7 : 5, high() ? 7 : 4, high() ? 12e6 : 6e6);
     drawSparkles(v);
     if (ui && s) drawGroundOverlays(v, ui);
+    if (lensMode) drawLens(v);
 
     // objetos e pessoas em ordem de profundidade
     var vo = visibleRange(130);
     var dmin = vo.imin + vo.jmin, dmax = vo.imax + vo.jmax;
-    var buckets = {};
-    var movers = typeof People !== 'undefined' ? People.list() : walkers;
-    for (var n = 0; n < movers.length; n++) {
-      var a = movers[n], dk = Math.round(a.i) + Math.round(a.j);
-      (buckets[dk] || (buckets[dk] = [])).push(a);
+    var buckets = null;
+    if (!view3d) {
+      buckets = {};
+      var movers = typeof People !== 'undefined' ? People.list() : walkers;
+      for (var n = 0; n < movers.length; n++) {
+        var a = movers[n], dk = Math.round(a.i) + Math.round(a.j);
+        (buckets[dk] || (buckets[dk] = [])).push(a);
+      }
     }
     var dark = s && Game.settings.daynight ? darkness(s.t) : 0;
     var lights = [];
@@ -460,22 +576,29 @@ var Render = (function () {
         var wx = (i - j) * 32, wy = (i + j) * 16;
         if (wx < vo.x0 || wx > vo.x1 || wy < vo.y0 || wy > vo.y1) continue;
         var spr = o.id === 'ponte' ? Sprites.road('ponte', bridgeMask(i, j)) : Sprites.object(o.id, o.lv, Sprites.varFor(k, o.id), time, k);
-        if (ui && ui.moving === k) ctx.globalAlpha = 0.35;
-        if (!(fx && fx.drawGrow(ctx, k, spr, wx, wy))) ctx.drawImage(spr.c, wx - spr.ox, wy - spr.oy, spr.w, spr.h);
-        ctx.globalAlpha = 1;
-        if (emOn) emAdd(spr, wx, wy);
-        if (spr.anim && Sprites.drawAnim) Sprites.drawAnim(ctx, spr, wx, wy, time, k);
+        var it = I[o.id];
+        if (!view3d) {
+          if (ui && ui.moving === k) ctx.globalAlpha = 0.35;
+          if (!(fx && fx.drawGrow(ctx, k, spr, wx, wy))) ctx.drawImage(spr.c, wx - spr.ox, wy - spr.oy, spr.w, spr.h);
+          ctx.globalAlpha = 1;
+          // LOD 1.5.0: marcador de categoria em zoom afastado (legibilidade sem mancha)
+          if (cam.z <= 0.65 && it && o.id !== 'ponte') {
+            var cc = catColor(it);
+            if (cc) { ctx.fillStyle = cc; ctx.beginPath(); ctx.moveTo(wx, wy - 18); ctx.lineTo(wx + 20, wy - 8); ctx.lineTo(wx, wy + 2); ctx.lineTo(wx - 20, wy - 8); ctx.closePath(); ctx.fill(); }
+          }
+          if (emOn) emAdd(spr, wx, wy);
+          if (spr.anim && Sprites.drawAnim) Sprites.drawAnim(ctx, spr, wx, wy, time, k);
+        }
         if (fx && spr.emit && spr.emit.length && s) fx.smoke(k, spr, wx, wy);
         if (dark > 0.02) {
           if (spr.lights) for (var q = 0; q < spr.lights.length; q++) { var L = spr.lights[q]; lights.push([wx + L[0], wy + L[1], L[2], spr, wx, wy, L[3] || null]); }
           else {
-            var it = I[o.id];
-            if (it.light) lights.push([wx + 6, wy - 24, 1.3]);
-            else if (it.kind === 'house' || it.kind === 'hq' || it.kind === 'service' || it.kind === 'shop' || it.kind === 'processor') lights.push([wx, wy - 10, 0.8]);
+            if (it && it.light) lights.push([wx + 6, wy - 24, 1.3]);
+            else if (it && (it.kind === 'house' || it.kind === 'hq' || it.kind === 'service' || it.kind === 'shop' || it.kind === 'processor')) lights.push([wx, wy - 10, 0.8]);
           }
         }
       }
-      var bk = buckets[d];
+      var bk = buckets && buckets[d];
       if (bk) for (n = 0; n < bk.length; n++) {
         if (typeof People !== 'undefined') People.draw(ctx, bk[n], time);
         else drawPerson(bk[n]);
@@ -495,13 +618,13 @@ var Render = (function () {
     }
 
     if (ui && s) drawTopOverlays(vo, ui);
-    if (typeof People !== 'undefined') People.drawSpeech(ctx);
-    drawFloats(dt);
+    if (!view3d && typeof People !== 'undefined') People.drawSpeech(ctx);
+    if (!view3d) drawFloats(dt);
 
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     if (fx) fx.drawScreen(ctx, cw, ch, dpr, time);
-    if (typeof Cinema !== 'undefined') Cinema.update(time);
     drawMini();
+    if (view3d) World3D.draw(dt);
   }
 
   var emCv = null, emG = null, emBox = null;
@@ -556,19 +679,33 @@ var Render = (function () {
     ctx.globalCompositeOperation = 'source-over';
   }
 
-  function drawFloats(dt) {
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.font = 'bold 12px sans-serif, MREmoji';
+  function drawFloats(dt, target) {
+    var g = target || ctx;
+    var drawn = 0;
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = 'bold 12px sans-serif, MREmoji';
     for (var n = floats.length - 1; n >= 0; n--) {
       var f = floats[n];
       f.t += dt;
       if (f.t > 1.8) { floats.splice(n, 1); continue; }
-      ctx.globalAlpha = f.t < 1.2 ? 1 : 1 - (f.t - 1.2) / 0.6;
-      ctx.shadowColor = 'rgba(0,0,0,0.85)'; ctx.shadowBlur = 4; ctx.shadowOffsetY = 1;
-      ctx.fillStyle = f.color; ctx.fillText(f.text, f.x, f.y - f.t * 18);
+      g.globalAlpha = f.t < 1.2 ? 1 : 1 - (f.t - 1.2) / 0.6;
+      g.shadowColor = 'rgba(0,0,0,0.85)'; g.shadowBlur = 4; g.shadowOffsetY = 1;
+      g.fillStyle = f.color; g.fillText(f.text, f.x, f.y - f.t * 18);
+      drawn++;
     }
-    ctx.shadowColor = 'transparent'; ctx.shadowBlur = 0; ctx.shadowOffsetY = 0;
-    ctx.globalAlpha = 1;
+    g.shadowColor = 'transparent'; g.shadowBlur = 0; g.shadowOffsetY = 0;
+    g.globalAlpha = 1;
+    return drawn;
+  }
+
+  function drawWorldFloats(target, dt) {
+    if (!target) return;
+    target.save();
+    target.setTransform(dpr * cam.z, 0, 0, dpr * cam.z,
+      (cw / 2 - cam.x * cam.z) * dpr, (ch / 2 - cam.y * cam.z) * dpr);
+    var drawn = drawFloats(dt, target);
+    target.restore();
+    return drawn;
   }
 
   function tileDiamond(k, fill, stroke, lw) {
@@ -587,8 +724,39 @@ var Render = (function () {
     ctx.strokeStyle = 'rgba(255,255,255,0.6)'; ctx.lineWidth = 1.5; ctx.setLineDash([6, 4]); ctx.stroke(); ctx.setLineDash([]);
   }
 
+  // v1.2: lotes livres encostados numa estrada ligada ao Centro, num raio de 6 em volta do cursor (ou do Centro)
+  var lotCache = { key: '', list: [] };
+  function validLots(ui) {
+    var tool = ui.tool, it = I[tool];
+    if (!it || it.brush || ui.moving >= 0 || it.kind === 'road' || it.kind === 'terrain' || it.kind === 'clear' || it.kind === 'decor' || it.kind === 'hq') return null;
+    var c = ui.hover >= 0 ? ui.hover : w.hq;
+    if (c < 0) return null;
+    var key = tool + ':' + c + ':' + w.mapVersion;
+    if (key !== lotCache.key) {
+      var list = [], bad = [], ci = World.iOf(c), cj = World.jOf(c), R = 6;
+      for (var bj = cj - 8; bj <= cj + 8; bj++) for (var bi = ci - 8; bi <= ci + 8; bi++) {
+        if (!World.inside(bi, bj)) continue;
+        var bk = World.idx(bi, bj);
+        if (bk !== ui.hover && !(w.obj[bk] && !World.isNatural(w.obj[bk])) && !World.evaluate(tool, bk).ok) bad.push(bk);
+      }
+      for (var j = cj - R; j <= cj + R; j++) for (var i = ci - R; i <= ci + R; i++) {
+        if (!World.inside(i, j)) continue;
+        var k = World.idx(i, j);
+        if (k === ui.hover || w.obj[k] && !World.isNatural(w.obj[k])) continue;
+        var road = (World.inside(i + 1, j) && w.roadConn[World.idx(i + 1, j)]) || (World.inside(i - 1, j) && w.roadConn[World.idx(i - 1, j)]) ||
+          (World.inside(i, j + 1) && w.roadConn[World.idx(i, j + 1)]) || (World.inside(i, j - 1) && w.roadConn[World.idx(i, j - 1)]);
+        if (road && World.evaluate(tool, k).ok) list.push(k);
+      }
+      lotCache = { key: key, list: list, bad: bad };
+    }
+    return lotCache.list;
+  }
+
   function drawGroundOverlays(v, ui) {
     var tool = ui.tool;
+    var lots = tool && tool !== 'info' && cam.z >= 0.5 ? validLots(ui) : null;
+    if (lots && lotCache.bad) for (var nb = 0; nb < lotCache.bad.length; nb++) tileDiamond(lotCache.bad[nb], 'rgba(0,0,0,0.15)', null);
+    if (lots) for (var n = 0; n < lots.length; n++) tileDiamond(lots[n], 'rgba(80,255,140,0.12)', 'rgba(80,255,140,0.40)', 1);
     if (tool && tool !== 'info' && Game.settings.grid) {
       ctx.strokeStyle = 'rgba(255,255,255,0.13)'; ctx.lineWidth = 1 / cam.z;
       ctx.beginPath();
@@ -616,9 +784,64 @@ var Render = (function () {
     }
   }
 
+  // v1.3: antes de fundar, três lugares bons para o Centro (terra livre em volta, água por perto, perto do meio da tela)
+  var hqCache = { key: '', list: [] };
+  function hqSuggestions() {
+    if (w.hq >= 0) return [];
+    var c = screenToTile(cw / 2, ch / 2);
+    if (c < 0) c = World.idx(w.W >> 1, w.W >> 1);
+    var ci = World.iOf(c), cj = World.jOf(c);
+    var key = w.mapVersion + ':' + Math.round(ci / 6) + ':' + Math.round(cj / 6);
+    if (key === hqCache.key) return hqCache.list;
+    var cand = [];
+    for (var j = cj - 16; j <= cj + 16; j += 2) for (var i = ci - 16; i <= ci + 16; i += 2) {
+      if (!World.inside(i, j)) continue;
+      var k = World.idx(i, j);
+      if (!World.evaluate('hq', k).ok) continue;
+      var free = 0, water = 0;
+      for (var dj = -3; dj <= 3; dj++) for (var di = -3; di <= 3; di++) {
+        if (!World.inside(i + di, j + dj)) continue;
+        var kk = World.idx(i + di, j + dj), o = w.obj[kk];
+        if (w.ter[kk] === DATA.T.AGUA) continue;
+        if (!o || World.isNatural(o)) free++;
+      }
+      for (var dj2 = -7; dj2 <= 7 && !water; dj2 += 2) for (var di2 = -7; di2 <= 7; di2 += 2) {
+        if (World.inside(i + di2, j + dj2) && w.ter[World.idx(i + di2, j + dj2)] === DATA.T.AGUA) { water = 1; break; }
+      }
+      var dist = Math.abs(i - ci) + Math.abs(j - cj);
+      cand.push({ k: k, i: i, j: j, score: free + water * 8 - dist * 0.35 });
+    }
+    cand.sort(function (a, b) { return b.score - a.score; });
+    var pick = [];
+    for (var n = 0; n < cand.length && pick.length < 3; n++) {
+      var ok = true;
+      for (var m = 0; m < pick.length; m++) if (Math.abs(pick[m].i - cand[n].i) + Math.abs(pick[m].j - cand[n].j) < 9) ok = false;
+      if (ok) pick.push(cand[n]);
+    }
+    hqCache = { key: key, list: pick.map(function (p) { return p.k; }) };
+    return hqCache.list;
+  }
+
   function drawTopOverlays(v, ui) {
     var tool = ui.tool;
-    if (ui.hover >= 0 && tool && (ui.moving >= 0 || (I[tool] && I[tool].draw))) {
+    if (tool === 'hq' && w.hq < 0 && cam.z >= 0.45) {
+      var sug = hqSuggestions(), pz = 0.55 + Math.sin(time * 4) * 0.35;
+      for (var sn = 0; sn < sug.length; sn++) {
+        tileDiamond(sug[sn], 'rgba(255,211,77,' + (0.22 * pz).toFixed(2) + ')', 'rgba(255,211,77,0.95)', 2);
+        var sp = tileCenter(World.iOf(sug[sn]), World.jOf(sug[sn]));
+        ctx.font = '18px sans-serif, MREmoji'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('⭐', sp.x, sp.y - 26 - pz * 4);
+      }
+    }
+    // v1.2: à noite, os contornos de construção e seleção são redesenhados acima da luz (não escurecem)
+    if (Game.s && Game.settings.daynight && darkness(Game.s.t) > 0.3) {
+      var lotsN = tool && tool !== 'info' && cam.z >= 0.5 ? validLots(ui) : null;
+      if (lotsN) for (var n = 0; n < lotsN.length; n++) tileDiamond(lotsN[n], null, 'rgba(120,255,170,0.55)', 1);
+      if (ui.linePath && ui.linePath.length) ui.linePath.forEach(function (e) { tileDiamond(e.k, null, e.ok ? 'rgba(120,255,170,0.95)' : 'rgba(255,110,110,0.95)', 1.2); });
+      if (ui.selected >= 0 && ui.selected !== undefined) tileDiamond(ui.selected, null, 'rgba(255,225,110,0.95)', 2);
+      if (ui.hover >= 0 && tool && tool !== 'info') tileDiamond(ui.hover, null, ui.hoverOk ? 'rgba(120,255,170,1)' : 'rgba(255,110,110,1)', 1.8);
+    }
+    var view3d = typeof World3D !== 'undefined' && World3D.enabled();
+    if (!view3d && ui.hover >= 0 && tool && (ui.moving >= 0 || (I[tool] && I[tool].draw))) {
       var id = ui.moving >= 0 ? (w.obj[ui.moving] && w.obj[ui.moving].id) : tool;
       var lv = ui.moving >= 0 && w.obj[ui.moving] ? w.obj[ui.moving].lv : 1;
       if (id) {
@@ -629,48 +852,87 @@ var Render = (function () {
         ctx.globalAlpha = 1;
       }
     }
-    if (Sprites.drawBadges) Sprites.drawBadges(ctx, v, cam.z, time);
+    if (!view3d) drawMapIndicators(ctx, v);
+  }
+
+  function drawMapIndicators(target, v) {
+    var drawn = { badges: Sprites.drawBadges ? Sprites.drawBadges(target, v, cam.z, time) : 0, alerts: 0 };
     if (Game.settings.alerts && cam.z > 0.6) {
       var blink = Math.sin(time * 4) > -0.3;
+      // v1.1: o Centro mostra o gargalo geral: 📦 estoque cheio/perdendo ou 👷 falta gente
+      var rep = Sim.report(), hqIcon = null;
+      if (rep && w.hq >= 0 && Game.s && Game.s.mode !== 'criativo') {
+        var tot = Sim.stockTotal(Game.s.stock), capS = rep.c.store || 0;
+        if (rep.lost > 0.5 || (capS && tot >= capS * 0.8)) hqIcon = '📦';
+        else if (rep.c.jobs > 0 && rep.staff < 0.5) hqIcon = '👷';
+      }
       if (blink) for (var j = v.jmin; j <= v.jmax; j++) for (var i = v.imin; i <= v.imax; i++) {
         var k = j * w.W + i, o = w.obj[k];
         if (!o || !World.isBuilding(o)) continue;
         var st = Sim.status(k);
-        if (!st || (st.alert !== 'road' && st.alert !== 'input')) continue;
+        var al = st && (st.alert === 'road' || st.alert === 'input') ? st.alert : (k === w.hq && hqIcon ? 'hq' : null);
+        if (!al) continue;
         var c = tileCenter(i, j);
         if (c.x < v.x0 || c.x > v.x1 || c.y < v.y0 || c.y > v.y1) continue;
         var spr2 = Sprites.object(o.id, o.lv, Sprites.varFor(k, o.id), time, k);
-        var icon = st.alert === 'road' ? '🛣️' : '📦';
-        // spr.top é negativo (para cima); se as placas estão visíveis, o alerta fica acima delas
+        var icon = al === 'road' ? '🛣️' : al === 'input' ? '⛔' : hqIcon;
         var badgeH = Sprites.hasBadge(o.id) && Game.settings.badges !== false && cam.z >= 0.5 ? 34 * U.clamp(1 / cam.z, 0.55, 1.6) * 0.8 : 0;
         var y = c.y + (spr2.top || -50) - 14 - badgeH;
-        ctx.fillStyle = st.alert === 'road' ? 'rgba(220,60,60,0.92)' : 'rgba(240,160,30,0.92)';
-        roundRect(c.x - 10, y - 9, 20, 18, 6); ctx.fill();
-        ctx.beginPath(); ctx.moveTo(c.x - 4, y + 8); ctx.lineTo(c.x + 4, y + 8); ctx.lineTo(c.x, y + 13); ctx.fill();
-        ctx.font = '11px sans-serif, MREmoji'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-        ctx.fillStyle = '#fff'; ctx.fillText(icon, c.x, y + 1);
+        target.fillStyle = al === 'road' ? 'rgba(220,60,60,0.95)' : 'rgba(240,150,20,0.95)';
+        roundRect(c.x - 13, y - 12, 26, 24, 8, target); target.fill();
+        target.beginPath(); target.moveTo(c.x - 5, y + 11); target.lineTo(c.x + 5, y + 11); target.lineTo(c.x, y + 17); target.fill();
+        target.font = '15px sans-serif, MREmoji'; target.textAlign = 'center'; target.textBaseline = 'middle';
+        target.fillStyle = '#fff'; target.fillText(icon, c.x, y + 1);
+        drawn.alerts++;
       }
+    } else if (Game.settings.alerts && cam.z > 0.25 && Game.s) {
+      // v1.4: com zoom afastado, um marcador por quarteirão (8×8) com o número de construções que precisam de atenção
+      if (!groupCache || groupCache.t + 0.5 < time || groupCache.v !== w.mapVersion) {
+        var groups = {};
+        for (var gj = v.jmin; gj <= v.jmax; gj++) for (var gi = v.imin; gi <= v.imax; gi++) {
+          var gk = gj * w.W + gi, go = w.obj[gk];
+          if (!go || !World.isBuilding(go)) continue;
+          var gs = Sim.status(gk);
+          if (!gs || (gs.alert !== 'road' && gs.alert !== 'input')) continue;
+          var bkey = (gi >> 3) + ':' + (gj >> 3), gg = groups[bkey] || (groups[bkey] = { n: 0, si: 0, sj: 0, road: 0 });
+          gg.n++; gg.si += gi; gg.sj += gj; if (gs.alert === 'road') gg.road++;
+        }
+        groupCache = { t: time, v: w.mapVersion, list: Object.keys(groups).map(function (kk) { return groups[kk]; }) };
+      }
+      var sc = 1 / cam.z;
+      groupCache.list.forEach(function (gg) {
+        var gc = tileCenter(gg.si / gg.n, gg.sj / gg.n), wd = 34 * sc, ht = 22 * sc, gy = gc.y - 30 * sc;
+        target.fillStyle = gg.road ? 'rgba(220,60,60,0.95)' : 'rgba(240,150,20,0.95)';
+        roundRect(gc.x - wd / 2, gy - ht / 2, wd, ht, 8 * sc, target); target.fill();
+        target.font = (13 * sc).toFixed(1) + 'px sans-serif, MREmoji'; target.textAlign = 'center'; target.textBaseline = 'middle';
+        target.fillStyle = '#fff'; target.fillText('⚠️' + gg.n, gc.x, gy + 1 * sc);
+        drawn.alerts++;
+      });
     }
+    return drawn;
+  }
+  var groupCache = null;
+
+  function roundRect(x, y, wd, ht, r, target) {
+    var g = target || ctx;
+    g.beginPath();
+    g.moveTo(x + r, y); g.lineTo(x + wd - r, y); g.quadraticCurveTo(x + wd, y, x + wd, y + r);
+    g.lineTo(x + wd, y + ht - r); g.quadraticCurveTo(x + wd, y + ht, x + wd - r, y + ht);
+    g.lineTo(x + r, y + ht); g.quadraticCurveTo(x, y + ht, x, y + ht - r);
+    g.lineTo(x, y + r); g.quadraticCurveTo(x, y, x + r, y); g.closePath();
   }
 
-  function roundRect(x, y, wd, ht, r) {
-    ctx.beginPath();
-    ctx.moveTo(x + r, y); ctx.lineTo(x + wd - r, y); ctx.quadraticCurveTo(x + wd, y, x + wd, y + r);
-    ctx.lineTo(x + wd, y + ht - r); ctx.quadraticCurveTo(x + wd, y + ht, x + wd - r, y + ht);
-    ctx.lineTo(x + r, y + ht); ctx.quadraticCurveTo(x, y + ht, x, y + ht - r);
-    ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
-  }
-
-  function speech(x, y, text) {
-    ctx.font = 'bold 7px sans-serif, MREmoji';
-    var tw = ctx.measureText(text).width + 9, bx = x - tw / 2, by = y - 30;
-    ctx.fillStyle = 'rgba(0,0,0,0.22)';
-    roundRect(bx + 0.8, by + 1.2, tw, 13, 6.5); ctx.fill();
-    ctx.fillStyle = '#fffdf6';
-    roundRect(bx, by, tw, 13, 6.5); ctx.fill();
-    ctx.beginPath(); ctx.moveTo(x - 3, by + 12.5); ctx.lineTo(x + 2, by + 12.5); ctx.lineTo(x - 1, by + 17); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = '#1d2b25'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(text, x, by + 6.8);
+  function speech(x, y, text, target) {
+    var g = target || ctx;
+    g.font = 'bold 7px sans-serif, MREmoji';
+    var tw = g.measureText(text).width + 9, bx = x - tw / 2, by = y - 30;
+    g.fillStyle = 'rgba(0,0,0,0.22)';
+    roundRect(bx + 0.8, by + 1.2, tw, 13, 6.5, g); g.fill();
+    g.fillStyle = '#fffdf6';
+    roundRect(bx, by, tw, 13, 6.5, g); g.fill();
+    g.beginPath(); g.moveTo(x - 3, by + 12.5); g.lineTo(x + 2, by + 12.5); g.lineTo(x - 1, by + 17); g.closePath(); g.fill();
+    g.fillStyle = '#1d2b25'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(text, x, by + 6.8);
   }
 
   function drawPerson(a) {
@@ -749,6 +1011,7 @@ var Render = (function () {
   function setHero(h) { hero = h; }
 
   function downscale() {
+    if (typeof World3D !== 'undefined' && World3D.enabled()) return World3D.downscale();
     var cur = Math.min(window.devicePixelRatio || 1, scaleCap);
     if (!high() || cur <= 1) return false;
     scaleCap = Math.max(1, cur - 0.25);
@@ -759,11 +1022,16 @@ var Render = (function () {
   return {
     init: init, resize: resize, draw: draw, cam: cam, screenToTile: screenToTile, screenToWorld: screenToWorld,
     worldToScreen: worldToScreen, worldToTileF: worldToTileF, tileCenter: tileCenter, centerOn: centerOn, pan: pan,
-    zoomAt: zoomAt, clampCam: clampCam, addFloat: addFloat, dayFloats: dayFloats, setMini: setMini, miniToWorld: miniToWorld,
+    zoomAt: zoomAt, clampCam: clampCam, addFloat: addFloat, frameSettlement: frameSettlement, flyTo: flyTo, validLots: validLots, hqSuggestions: hqSuggestions, dayFloats: dayFloats, setMini: setMini, miniToWorld: miniToWorld,
     walkers: function () { return typeof People !== 'undefined' ? People.list() : walkers; }, setHero: setHero, darkness: darkness,
-    downscale: downscale, resetScale: function () { scaleCap = 2; resize(); }, speech: speech, roundRect: roundRect,
+    downscale: downscale, resetScale: function () { scaleCap = 2; resize(); World3D.resetScale(); },
+    speech: speech, roundRect: roundRect, drawMapIndicators: drawMapIndicators, drawWorldFloats: drawWorldFloats,
+    floatsList: function () { return floats; }, set3D: function (on) { return World3D.setEnabled(on); },
+    rotate3D: function (direction) { World3D.rotate(direction); },
     size: function () { return { w: cw, h: ch }; }, high: high, time: function () { return time; },
     visibleRange: visibleRange, oceanAmount: function () { return Math.min(1, oceanFrac * 1.6); },
+    setLens: setLens, cycleLens: cycleLens, lens: function () { return lensMode; },
+    bridgeMask: bridgeMask,
     resetWalkers: function () { walkers = []; floats = []; roadVersion = -1; miniVersion = -1; if (typeof People !== 'undefined') People.reset(); if (typeof Fx !== 'undefined') Fx.reset(); }
   };
 })();
