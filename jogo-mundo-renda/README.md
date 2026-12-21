@@ -18,7 +18,7 @@ Jogo para **Android** em que você cria **o seu projeto de geração de trabalho
 
 ## Gráficos
 
-Toda a arte é desenhada por código (sem arquivos de imagem): terreno contínuo com texturas e bordas orgânicas, água animada com profundidade, a ilha cercada de mar com falésia e espuma, construções detalhadas com sombras projetadas, árvores brasileiras (ipês, araucárias, coqueiros), moradores animados e veículos nas ruas, ciclo de dia e noite com janelas e postes acesos, fumaça, poeira, pássaros, nuvens, chuva e confete. Em celulares mais simples, desligue **Gráficos em alta qualidade** no menu; a resolução também se ajusta sozinha.
+As construções, árvores e decorações usam sprites em PNG gerados com IA (`www/img/sprites-v2/`, ligados por `www/js/sprites-png.js`); o restante da arte é desenhado por código: terreno contínuo com texturas e bordas orgânicas, água animada com profundidade, a ilha cercada de mar com falésia e espuma, construções detalhadas com sombras projetadas, árvores brasileiras (ipês, araucárias, coqueiros), moradores animados e veículos nas ruas, ciclo de dia e noite com janelas e postes acesos, fumaça, poeira, pássaros, nuvens, chuva e confete. Em celulares mais simples, desligue **Gráficos em alta qualidade** no menu; a resolução também se ajusta sozinha.
 
 ## Som
 
