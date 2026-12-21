@@ -1,7 +1,9 @@
 name: Mundo Renda - Release
 
-# Cria uma versão para baixar (APK + instalador .exe) quando uma tag mundo-renda-v* é enviada.
-# Ex.: git tag mundo-renda-v1.1.0 && git push origin mundo-renda-v1.1.0
+# Cria uma versão para baixar (APK + instalador .exe).
+# Jeito mais fácil: aba Actions > "Mundo Renda - Release" > Run workflow.
+# A versão (tag mundo-renda-v<versão>) vem de jogo-mundo-renda/windows/package.json.
+# Também roda quando uma tag mundo-renda-v* é enviada.
 on:
   push:
     tags:
@@ -44,10 +46,20 @@ jobs:
   release:
     needs: [apk, windows]
     runs-on: ubuntu-24.04
-    if: startsWith(github.ref, 'refs/tags/')
     permissions:
       contents: write
     steps:
+      - uses: actions/checkout@v4
+      - name: Descobrir a versão
+        id: versao
+        shell: bash
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then
+            echo "tag=$GITHUB_REF_NAME" >> "$GITHUB_OUTPUT"
+          else
+            v=$(node -p "require('./jogo-mundo-renda/windows/package.json').version")
+            echo "tag=mundo-renda-v$v" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/download-artifact@v4
         with:
           path: arquivos
@@ -55,7 +67,9 @@ jobs:
       - name: Publicar versão de teste
         uses: softprops/action-gh-release@v2
         with:
-          name: Mundo Renda ${{ github.ref_name }}
+          name: Mundo Renda ${{ steps.versao.outputs.tag }}
+          tag_name: ${{ steps.versao.outputs.tag }}
+          target_commitish: ${{ github.sha }}
           prerelease: true
           body: |
             Versão de teste do Mundo Renda.

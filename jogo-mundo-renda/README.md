@@ -53,7 +53,7 @@ Dicas: tudo precisa estar ao lado de uma estrada ligada ao Centro; beneficiar pr
 
 ## Publicar uma nova versão para baixar
 
-Envie uma tag `mundo-renda-v<versão>` (ex.: `git tag mundo-renda-v1.1.1 && git push origin mundo-renda-v1.1.1`). O workflow *Mundo Renda - Release* gera o APK e o `.exe` e cria a versão de teste na página de Releases.
+Na aba **Actions** do GitHub, abra *Mundo Renda - Release* e clique em **Run workflow**. Ele gera o APK e o `.exe` e cria a versão de teste na página de Releases, com a versão de `windows/package.json` (atualize também `VERSION_CODE`/`VERSION_NAME` em `build-apk.sh`). Enviar uma tag `mundo-renda-v<versão>` faz o mesmo.
 
 ## Recompilar o APK
 
