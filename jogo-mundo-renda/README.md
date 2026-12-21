@@ -2,8 +2,8 @@
 
 Jogo para **Android** em que você cria **o seu projeto de geração de trabalho e renda** e o constrói, do seu jeito, num **mundo aberto** isométrico. Funciona 100% offline.
 
-- 📱 **APK pronto (versão 1.1.0):** [`dist/MundoRenda.apk`](dist/MundoRenda.apk), com trilha sonora e emojis embutidos
-- 💻 **Windows:** instalador `.exe` na página de [Releases](../../releases) do repositório (gerado pelo workflow *Mundo Renda - Windows*)
+- ⬇️ **Baixar a versão mais recente (APK para Android e instalador `.exe` para Windows):** página de [Releases](../../releases) do repositório
+- 📱 `dist/MundoRenda.apk` é a versão 1.0.0 antiga; a 1.1.0 (com os sprites novos) está nas Releases
 - 🧠 **Prompt mestre** (especificação completa para recriar ou expandir com IA): [`PROMPT_MESTRE.md`](PROMPT_MESTRE.md)
 
 ## O que dá para fazer
@@ -27,7 +27,7 @@ Trilha sonora original composta e sintetizada por código (sem samples de tercei
 
 ## Instalar no celular
 
-1. Baixe o arquivo `dist/MundoRenda.apk` no celular (pelo GitHub: abra o arquivo e toque em *Download raw file* / *Baixar*).
+1. No celular, abra a página de **Releases** do repositório e baixe `MundoRenda.apk` da versão mais recente.
 2. Toque no arquivo baixado. Se o Android pedir, permita **"Instalar apps desconhecidos"** para o navegador ou o gerenciador de arquivos.
 3. Abra **Mundo Renda**.
 
@@ -50,6 +50,10 @@ O instalador é gerado a partir da mesma pasta `android/assets/www` do APK, empa
 5. Acompanhe o painel do projeto (toque no nome do projeto no topo) e siga as **missões**.
 
 Dicas: tudo precisa estar ao lado de uma estrada ligada ao Centro; beneficiar produtos (marmitas, doces, fardos) rende mais; decoração perto das casas aumenta o bem-estar; ↩️ desfaz e devolve o dinheiro.
+
+## Publicar uma nova versão para baixar
+
+Envie uma tag `mundo-renda-v<versão>` (ex.: `git tag mundo-renda-v1.1.1 && git push origin mundo-renda-v1.1.1`). O workflow *Mundo Renda - Release* gera o APK e o `.exe` e cria a versão de teste na página de Releases.
 
 ## Recompilar o APK
 
