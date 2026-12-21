@@ -23,13 +23,13 @@ var DATA = (function () {
   };
 
   var TERRAIN = [
-    { id: 'grama', name: 'Grama', color: '#7cc65a' },
-    { id: 'campo', name: 'Campo', color: '#62b04c' },
+    { id: 'grama', name: 'Grama', color: '#6fa84b' },
+    { id: 'campo', name: 'Campo', color: '#65a044' },
     { id: 'seca', name: 'Grama seca', color: '#b9c463' },
     { id: 'areia', name: 'Areia', color: '#ead79a' },
     { id: 'terra', name: 'Terra', color: '#b98a5b' },
     { id: 'pedra', name: 'Pedregulho', color: '#9ea4a6' },
-    { id: 'agua', name: 'Água', color: '#3f9fd8' }
+    { id: 'agua', name: 'Água', color: '#3aa8bd' }
   ];
   var T = { GRAMA: 0, CAMPO: 1, SECA: 2, AREIA: 3, TERRA: 4, PEDRA: 5, AGUA: 6 };
 
