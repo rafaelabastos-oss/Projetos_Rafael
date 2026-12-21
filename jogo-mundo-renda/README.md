@@ -2,7 +2,8 @@
 
 Jogo para **Android** em que você cria **o seu projeto de geração de trabalho e renda** e o constrói, do seu jeito, num **mundo aberto** isométrico. Funciona 100% offline.
 
-- 📱 **APK pronto:** [`dist/MundoRenda.apk`](dist/MundoRenda.apk) (~26 MB, com trilha sonora e emojis embutidos)
+- ⬇️ **Baixar a versão mais recente (APK para Android e instalador `.exe` para Windows):** página de [Releases](../../releases) do repositório
+- 📱 `dist/MundoRenda.apk` é a versão 1.0.0 antiga; a 1.1.0 (com os sprites novos) está nas Releases
 - 🧠 **Prompt mestre** (especificação completa para recriar ou expandir com IA): [`PROMPT_MESTRE.md`](PROMPT_MESTRE.md)
 
 ## O que dá para fazer
@@ -18,7 +19,7 @@ Jogo para **Android** em que você cria **o seu projeto de geração de trabalho
 
 ## Gráficos
 
-Toda a arte é desenhada por código (sem arquivos de imagem): terreno contínuo com texturas e bordas orgânicas, água animada com profundidade, a ilha cercada de mar com falésia e espuma, construções detalhadas com sombras projetadas, árvores brasileiras (ipês, araucárias, coqueiros), moradores animados e veículos nas ruas, ciclo de dia e noite com janelas e postes acesos, fumaça, poeira, pássaros, nuvens, chuva e confete. Em celulares mais simples, desligue **Gráficos em alta qualidade** no menu; a resolução também se ajusta sozinha.
+As construções, árvores e decorações usam sprites em PNG gerados com IA (`www/img/sprites-v2/`, ligados por `www/js/sprites-png.js`); o restante da arte é desenhado por código: terreno contínuo com texturas e bordas orgânicas, água animada com profundidade, a ilha cercada de mar com falésia e espuma, construções detalhadas com sombras projetadas, árvores brasileiras (ipês, araucárias, coqueiros), moradores animados e veículos nas ruas, ciclo de dia e noite com janelas e postes acesos, fumaça, poeira, pássaros, nuvens, chuva e confete. Em celulares mais simples, desligue **Gráficos em alta qualidade** no menu; a resolução também se ajusta sozinha.
 
 ## Som
 
@@ -26,11 +27,19 @@ Trilha sonora original composta e sintetizada por código (sem samples de tercei
 
 ## Instalar no celular
 
-1. Baixe o arquivo `dist/MundoRenda.apk` no celular (pelo GitHub: abra o arquivo e toque em *Download raw file* / *Baixar*).
+1. No celular, abra a página de **Releases** do repositório e baixe `MundoRenda.apk` da versão mais recente.
 2. Toque no arquivo baixado. Se o Android pedir, permita **"Instalar apps desconhecidos"** para o navegador ou o gerenciador de arquivos.
 3. Abra **Mundo Renda**.
 
 > Requer Android 5.0 ou mais novo (os emojis vêm embutidos no app, então aparecem iguais em qualquer versão). O APK é assinado com uma **chave de testes** (`keystore/mundorenda-debug.jks`, senha `android`): ótima para instalar e atualizar o jogo, mas **não use essa chave para publicar na Play Store** — gere a sua própria (veja abaixo).
+
+## Instalar no PC (Windows)
+
+1. Na página de **Releases** do repositório, baixe `MundoRenda-Setup-<versão>.exe`.
+2. Abra o arquivo. Como o instalador não tem assinatura digital paga, o Windows pode mostrar "O Windows protegeu o computador": clique em **Mais informações** e depois em **Executar assim mesmo**.
+3. O jogo fica em `%LOCALAPPDATA%\Programs\Mundo Renda`, com atalho na Área de Trabalho e no Menu Iniciar. **F11** alterna a tela cheia.
+
+O instalador é gerado a partir da mesma pasta `android/assets/www` do APK, empacotada com Electron (pasta `windows/`). Para gerar à mão num PC com Node.js 20: `cd windows && npm install && npm run dist` (o `.exe` sai em `windows/dist/`).
 
 ## Como jogar (resumo)
 
@@ -41,6 +50,10 @@ Trilha sonora original composta e sintetizada por código (sem samples de tercei
 5. Acompanhe o painel do projeto (toque no nome do projeto no topo) e siga as **missões**.
 
 Dicas: tudo precisa estar ao lado de uma estrada ligada ao Centro; beneficiar produtos (marmitas, doces, fardos) rende mais; decoração perto das casas aumenta o bem-estar; ↩️ desfaz e devolve o dinheiro.
+
+## Publicar uma nova versão para baixar
+
+Envie uma tag `mundo-renda-v<versão>` (ex.: `git tag mundo-renda-v1.1.1 && git push origin mundo-renda-v1.1.1`). O workflow *Mundo Renda - Release* gera o APK e o `.exe` e cria a versão de teste na página de Releases.
 
 ## Recompilar o APK
 
@@ -74,6 +87,7 @@ tools/gen_icons.py        gera os ícones do app
 tools/audio/              síntese da trilha sonora (synth.py + um script por faixa)
 keystore/                 chave de testes
 dist/MundoRenda.apk       APK pronto
+windows/                  versão para Windows (Electron + instalador NSIS)
 android/
   AndroidManifest.xml
   java/…/MainActivity.java   WebView em tela cheia + ponte nativa (salvar, vibrar, compartilhar, sair)
@@ -83,6 +97,7 @@ android/
     js/world.js              mundo aberto, geração procedural e regras de construção
     js/sim.js                economia e simulação social
     js/sprites.js            construções e natureza procedurais (volumes, sombras, luzes, miniaturas)
+    js/sprites-png.js        troca construções, árvores e decoração pelos sprites PNG de img/sprites-v2
     js/gfx/                  texturas, terreno em blocos, luz, efeitos, moradores e veículos
     js/render.js             câmera, mar e ilha, ordem de desenho e camadas
     js/input.js, ui.js       controles e interface

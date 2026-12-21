@@ -1,0 +1,67 @@
+name: Mundo Renda - Release
+
+# Cria uma versão para baixar (APK + instalador .exe) quando uma tag mundo-renda-v* é enviada.
+# Ex.: git tag mundo-renda-v1.1.0 && git push origin mundo-renda-v1.1.0
+on:
+  push:
+    tags:
+      - 'mundo-renda-v*'
+  workflow_dispatch:
+
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar ferramentas Android (pacotes do Ubuntu)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y aapt apksigner zipalign dalvik-exchange android-sdk-platform-23 zip
+      - name: Gerar APK
+        run: ./jogo-mundo-renda/build-apk.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: jogo-mundo-renda/dist/MundoRenda.apk
+
+  windows:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: jogo-mundo-renda/windows
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-audit --no-fund
+      - run: npm run dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: exe
+          path: jogo-mundo-renda/windows/dist/MundoRenda-Setup-*.exe
+
+  release:
+    needs: [apk, windows]
+    runs-on: ubuntu-24.04
+    if: startsWith(github.ref, 'refs/tags/')
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: arquivos
+          merge-multiple: true
+      - name: Publicar versão de teste
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Mundo Renda ${{ github.ref_name }}
+          prerelease: true
+          body: |
+            Versão de teste do Mundo Renda.
+
+            - **Android:** baixe `MundoRenda.apk` no celular e toque nele para instalar (permita "instalar apps desconhecidos" se o Android pedir).
+            - **Windows:** baixe `MundoRenda-Setup-….exe` e abra. Se aparecer "O Windows protegeu o computador", clique em "Mais informações" e "Executar assim mesmo".
+
+            Esta versão não é a da Google Play: o APK é assinado com a chave de testes do repositório.
+          files: arquivos/*

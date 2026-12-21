@@ -1,0 +1,33 @@
+name: Mundo Renda - Windows
+
+on:
+  push:
+    paths:
+      - 'jogo-mundo-renda/**'
+      - '.github/workflows/mundo-renda-windows.yml'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: jogo-mundo-renda/windows
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Instalar Electron e electron-builder
+        run: npm install --no-audit --no-fund
+
+      - name: Gerar o instalador .exe
+        run: npm run dist
+
+      - name: Publicar instalador como artefato
+        uses: actions/upload-artifact@v4
+        with:
+          name: MundoRenda-windows
+          path: jogo-mundo-renda/windows/dist/MundoRenda-Setup-*.exe
