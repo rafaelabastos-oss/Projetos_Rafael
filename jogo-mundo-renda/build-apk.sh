@@ -8,8 +8,8 @@ cd "$(dirname "$0")"
 
 SDK="${ANDROID_SDK:-/usr/lib/android-sdk}"
 PLATFORM="${ANDROID_JAR:-$SDK/platforms/android-23/android.jar}"
-VERSION_CODE="${VERSION_CODE:-1}"
-VERSION_NAME="${VERSION_NAME:-1.0.0}"
+VERSION_CODE="${VERSION_CODE:-3}"
+VERSION_NAME="${VERSION_NAME:-1.1.0}"
 MIN_SDK=21
 TARGET_SDK=34
 APP=android
