@@ -106,12 +106,13 @@ var Tex = (function () {
   }
 
   function buildGround() {
-    ground('grama', '#76c255', { seed: 11, mottle: 34, light: '#9adb72', dark: '#5ea944', blades: 2600, bladeLen: 2.2,
-      bladeColors: ['rgba(70,140,50,0.8)', 'rgba(95,170,65,0.8)', 'rgba(150,220,110,0.75)', 'rgba(185,236,140,0.6)', 'rgba(60,125,45,0.7)'],
-      dots: 260, dotColors: ['rgba(60,120,40,0.5)', 'rgba(200,240,150,0.5)'], clover: 26, cloverColors: ['rgba(255,255,255,0.75)', 'rgba(255,230,90,0.8)'] });
-    ground('campo', '#5aa645', { seed: 12, mottle: 34, light: '#79c25b', dark: '#447f33', blades: 3200, bladeLen: 2.8,
-      bladeColors: ['rgba(50,110,40,0.85)', 'rgba(70,140,52,0.8)', 'rgba(120,190,90,0.7)', 'rgba(40,95,35,0.8)'],
-      dots: 200, dotColors: ['rgba(40,90,30,0.5)'], clover: 50, cloverColors: ['rgba(120,190,90,0.9)', 'rgba(255,255,255,0.6)', 'rgba(210,160,255,0.7)'] });
+    // grama com tons naturais (oliva a verde-folha), como no vídeo de referência: menos saturada e com mais florzinhas
+    ground('grama', '#6aa244', { seed: 11, mottle: 40, light: '#93c25e', dark: '#4d8030', blades: 3000, bladeLen: 2.4,
+      bladeColors: ['rgba(62,112,38,0.85)', 'rgba(88,140,52,0.8)', 'rgba(140,186,86,0.75)', 'rgba(176,206,112,0.6)', 'rgba(50,96,32,0.75)'],
+      dots: 300, dotColors: ['rgba(52,96,32,0.5)', 'rgba(196,222,140,0.5)'], clover: 60, cloverColors: ['rgba(255,255,255,0.85)', 'rgba(255,228,110,0.85)', 'rgba(255,255,255,0.7)'] });
+    ground('campo', '#62993f', { seed: 12, mottle: 40, light: '#86b656', dark: '#4a7a2d', blades: 3400, bladeLen: 2.9,
+      bladeColors: ['rgba(52,100,34,0.85)', 'rgba(74,126,44,0.8)', 'rgba(126,176,80,0.7)', 'rgba(44,86,30,0.8)'],
+      dots: 220, dotColors: ['rgba(40,82,28,0.5)'], clover: 64, cloverColors: ['rgba(255,255,255,0.8)', 'rgba(250,224,110,0.8)', 'rgba(205,170,250,0.75)'] });
     ground('seca', '#b9bf62', { seed: 13, mottle: 30, light: '#d6d27a', dark: '#9aa04c', blades: 1500, bladeLen: 2.6,
       bladeColors: ['rgba(150,140,60,0.8)', 'rgba(205,190,100,0.8)', 'rgba(120,130,55,0.7)', 'rgba(228,214,140,0.6)'],
       dots: 500, dotColors: ['rgba(160,130,80,0.6)', 'rgba(120,100,60,0.5)'] });
@@ -296,5 +297,11 @@ var Tex = (function () {
     return scratch.getContext('2d').createPattern(tex[name], 'repeat');
   }
 
-  return { init: init, pattern: pattern, freshPattern: freshPattern, tex: tex, details: details, TR: TR };
+  // troca uma textura já montada (ex.: as texturas pintadas de js/gfx/tex-pintadas.js) e limpa os padrões em cache
+  function replace(name, canvas) {
+    tex[name] = canvas;
+    for (var k in pats) if (k.indexOf(name + '_') === 0) delete pats[k];
+  }
+
+  return { init: init, pattern: pattern, freshPattern: freshPattern, replace: replace, tex: tex, details: details, TR: TR };
 })();

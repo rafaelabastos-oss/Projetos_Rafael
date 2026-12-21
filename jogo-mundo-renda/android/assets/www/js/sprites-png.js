@@ -69,6 +69,7 @@
     n_palmeira:  { f: 'palmeira',           w: 42, a: 'centro' },
     n_ipe:       { f: 'ipe',                w: 50, a: 'centro' },
     n_arbusto:   { f: 'arbusto',            w: 30, a: 'centro' },
+    n_salgueiro: { f: 'salgueiro_chorao',   w: 56, a: 'centro' },  // variação das árvores nativas (não é item do jogo)
     n_pedra:     { f: 'pedras',             w: 36, a: 'centro' },
     n_flores:    { f: 'flores_campo',       w: 40, a: 'centro' }
   };
@@ -112,13 +113,16 @@
 
   var original = Sprites.object;
   Sprites.object = function (id, lv, variant, time, k) {
-    var m = MAPA[id];
+    var v = variant || 0;
+    var m = (id === 'n_arvore' && v % 5 === 4 && prontos[MAPA.n_salgueiro.f]) ? MAPA.n_salgueiro : MAPA[id]; // alguns salgueiros na mata
     if (!m || !prontos[m.f] || !ancoras || !ancoras[m.f]) return original.apply(this, arguments);
-    var v = variant || 0, key = id + '_' + (lv || 0) + '_' + v;
+    var key = id + '_' + (lv || 0) + '_' + v;
     if (cache[key]) return cache[key];
     var im = imgs[m.f], a = ancoras[m.f];
     var nat = m.a === 'centro' && /^n_|^arvore|^pinheiro|^palmeira|^ipe/.test(id);
-    var largura = m.w * ESCALA * (nat ? 1 + ((v % 3) - 1) * 0.08 : 1); // árvores variam um pouco de tamanho
+    // árvores maiores e copadas, como no vídeo: as nativas bem mais altas que as casas, as plantadas um pouco menos
+    var grande = !nat ? 1 : /^n_/.test(id) ? (id === 'n_arbusto' ? 1.25 : 1.6) : 1.3;
+    var largura = m.w * ESCALA * grande * (nat ? 1 + ((v % 3) - 1) * 0.08 : 1); // árvores variam um pouco de tamanho
     var s = largura / a.largura;
     var w = a.largura * s, h = a.altura * s;
     var ox = a.ancora_px[0] * s, oy = a.ancora_px[1] * s - (m.a === 'frente' ? TH / 2 : 0);

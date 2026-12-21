@@ -121,12 +121,13 @@ var World = (function () {
         else if (rr < 0.025) id = 'n_arbusto';
         else if (rr < 0.035) id = 'n_pedra';
       } else {
-        if (forest > 0.6) {
-          if (rr < 0.55) { var hz = U.hash2(i, j, seed); id = hz < 0.035 ? 'n_ipe' : hz < 0.4 ? 'n_pinheiro' : 'n_arvore'; }
-          else if (rr < 0.62) id = 'n_arbusto';
-        } else if (forest > 0.52) {
-          if (rr < 0.15) id = 'n_arvore'; else if (rr < 0.2) id = 'n_arbusto';
-        } else if (rr < 0.012) id = rr < 0.0025 ? 'n_ipe' : 'n_arvore';
+        // matas mais fechadas e mais árvores soltas no campo (visual do vídeo de referência)
+        if (forest > 0.58) {
+          if (rr < 0.62) { var hz = U.hash2(i, j, seed); id = hz < 0.035 ? 'n_ipe' : hz < 0.32 ? 'n_pinheiro' : 'n_arvore'; }
+          else if (rr < 0.7) id = 'n_arbusto';
+        } else if (forest > 0.5) {
+          if (rr < 0.2) id = 'n_arvore'; else if (rr < 0.27) id = 'n_arbusto';
+        } else if (rr < 0.02) id = rr < 0.003 ? 'n_ipe' : 'n_arvore';
         else if (rr < 0.03) id = 'n_flores';
         else if (rr < 0.036) id = 'n_pedra';
       }

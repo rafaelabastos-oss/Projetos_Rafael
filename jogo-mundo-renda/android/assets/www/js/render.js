@@ -113,7 +113,7 @@ var Render = (function () {
     if (!oceanGrad) {
       // gradiente elíptico (achatado 2:1 como o mapa): azul-turquesa perto da ilha, azul profundo longe
       oceanGrad = ctx.createRadialGradient(0, cy * 2, mw * 0.3, 0, cy * 2, mw * 1.25);
-      oceanGrad.addColorStop(0, '#2b93c6'); oceanGrad.addColorStop(0.35, '#1f78ad'); oceanGrad.addColorStop(1, '#0c3a63');
+      oceanGrad.addColorStop(0, '#2fa6b8'); oceanGrad.addColorStop(0.35, '#1f86a8'); oceanGrad.addColorStop(1, '#0d4166');
     }
     // só fora da ilha (o miolo é coberto pelo terreno): recorte par-ímpar entre a vista e o losango do mapa
     ctx.save();
@@ -124,6 +124,7 @@ var Render = (function () {
     ctx.save(); ctx.scale(1, 0.5);
     ctx.fillStyle = oceanGrad; ctx.fillRect(v.x0, v.y0 * 2, v.x1 - v.x0, (v.y1 - v.y0) * 2);
     ctx.restore();
+    paintedWater(v, 0.55);
     if (window.DOMMatrix && water.a.setTransform) {
       var t = time;
       water.blobs.setTransform(new DOMMatrix([1.6, 0, 0, 1.6, (t * 1.5) % 410, (t * 0.8) % 205]));
@@ -209,8 +210,9 @@ var Render = (function () {
     ctx.save();
     mapDiamond(ctx, 0);
     ctx.clip();
-    ctx.fillStyle = '#2b8ccc';
+    ctx.fillStyle = '#2f9fb8';   // azul-turquesa (lagos e rios)
     ctx.fillRect(v.x0, v.y0, v.x1 - v.x0, v.y1 - v.y0);
+    paintedWater(v);
     if (window.DOMMatrix && water.a.setTransform) {
       var t = time;
       water.blobs.setTransform(new DOMMatrix([1, 0, 0, 1, (t * 2.5) % 256, (t * 1.2) % 128]));
@@ -225,6 +227,16 @@ var Render = (function () {
       }
     }
     ctx.restore();
+  }
+
+  // água pintada (img/terreno/agua.jpg, js/gfx/tex-pintadas.js): reflexos do sol e ondulações por cima da cor
+  function paintedWater(v, alpha) {
+    if (typeof TexPintadas === 'undefined' || !high()) return;
+    var p = TexPintadas.aguaPadrao(ctx, time);
+    if (!p) return;
+    ctx.globalAlpha = alpha || 0.7;
+    ctx.fillStyle = p; ctx.fillRect(v.x0, v.y0, v.x1 - v.x0, v.y1 - v.y0);
+    ctx.globalAlpha = 1;
   }
 
   function drawSparkles(v) {
@@ -488,6 +500,7 @@ var Render = (function () {
 
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     if (fx) fx.drawScreen(ctx, cw, ch, dpr, time);
+    if (typeof Cinema !== 'undefined') Cinema.update(time);
     drawMini();
   }
 
