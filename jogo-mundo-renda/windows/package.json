@@ -1,0 +1,35 @@
+{
+  "name": "mundo-renda",
+  "productName": "Mundo Renda",
+  "version": "1.1.0",
+  "description": "Mundo Renda - jogo de trabalho e renda em comunidade (versão para Windows)",
+  "author": "Rafael Alves Bastos",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "copiar-jogo": "node copiar-jogo.js",
+    "start": "npm run copiar-jogo && electron .",
+    "dist": "npm run copiar-jogo && electron-builder --win nsis --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "33.2.1",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "br.org.mundorenda",
+    "productName": "Mundo Renda",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["main.js", "www/**/*", "package.json"],
+    "win": { "target": "nsis", "icon": "build/icon.png" },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Mundo Renda",
+      "artifactName": "MundoRenda-Setup-${version}.exe"
+    }
+  }
+}

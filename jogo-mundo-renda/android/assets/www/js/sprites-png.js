@@ -86,19 +86,25 @@
     avisoT = setTimeout(function () { try { if (typeof UI !== 'undefined' && UI.refreshPalette) UI.refreshPalette(); } catch (e) {} }, 300);
   }
 
+  function carregarImagens() {
+    Object.keys(MAPA).forEach(function (id) {
+      var nome = MAPA[id].f;
+      if (imgs[nome]) return;
+      var im = new Image();
+      im.onload = function () { prontos[nome] = true; cache = {}; if (Sprites.clearCache) Sprites.clearCache(); avisar(); };
+      im.src = PASTA + nome + '.png';
+      imgs[nome] = im;
+    });
+  }
+
   function carregar() {
+    // No APK o jogo roda em file:// e o WebView não deixa ler JSON por XHR: as âncoras vêm de js/sprites-v2-ancoras.js
+    if (window.MR_ANCORAS) { ancoras = window.MR_ANCORAS; carregarImagens(); return; }
     var xhr = new XMLHttpRequest();
     xhr.open('GET', PASTA + 'ancoras.json', true);
     xhr.onload = function () {
       try { ancoras = JSON.parse(xhr.responseText); } catch (e) { ancoras = {}; }
-      Object.keys(MAPA).forEach(function (id) {
-        var nome = MAPA[id].f;
-        if (imgs[nome]) return;
-        var im = new Image();
-        im.onload = function () { prontos[nome] = true; cache = {}; if (Sprites.clearCache) Sprites.clearCache(); avisar(); };
-        im.src = PASTA + nome + '.png';
-        imgs[nome] = im;
-      });
+      carregarImagens();
     };
     xhr.onerror = function () { ancoras = null; };
     xhr.send();

@@ -2,7 +2,8 @@
 
 Jogo para **Android** em que você cria **o seu projeto de geração de trabalho e renda** e o constrói, do seu jeito, num **mundo aberto** isométrico. Funciona 100% offline.
 
-- 📱 **APK pronto:** [`dist/MundoRenda.apk`](dist/MundoRenda.apk) (~26 MB, com trilha sonora e emojis embutidos)
+- 📱 **APK pronto (versão 1.1.0):** [`dist/MundoRenda.apk`](dist/MundoRenda.apk), com trilha sonora e emojis embutidos
+- 💻 **Windows:** instalador `.exe` na página de [Releases](../../releases) do repositório (gerado pelo workflow *Mundo Renda - Windows*)
 - 🧠 **Prompt mestre** (especificação completa para recriar ou expandir com IA): [`PROMPT_MESTRE.md`](PROMPT_MESTRE.md)
 
 ## O que dá para fazer
@@ -31,6 +32,14 @@ Trilha sonora original composta e sintetizada por código (sem samples de tercei
 3. Abra **Mundo Renda**.
 
 > Requer Android 5.0 ou mais novo (os emojis vêm embutidos no app, então aparecem iguais em qualquer versão). O APK é assinado com uma **chave de testes** (`keystore/mundorenda-debug.jks`, senha `android`): ótima para instalar e atualizar o jogo, mas **não use essa chave para publicar na Play Store** — gere a sua própria (veja abaixo).
+
+## Instalar no PC (Windows)
+
+1. Na página de **Releases** do repositório, baixe `MundoRenda-Setup-<versão>.exe`.
+2. Abra o arquivo. Como o instalador não tem assinatura digital paga, o Windows pode mostrar "O Windows protegeu o computador": clique em **Mais informações** e depois em **Executar assim mesmo**.
+3. O jogo fica em `%LOCALAPPDATA%\Programs\Mundo Renda`, com atalho na Área de Trabalho e no Menu Iniciar. **F11** alterna a tela cheia.
+
+O instalador é gerado a partir da mesma pasta `android/assets/www` do APK, empacotada com Electron (pasta `windows/`). Para gerar à mão num PC com Node.js 20: `cd windows && npm install && npm run dist` (o `.exe` sai em `windows/dist/`).
 
 ## Como jogar (resumo)
 
@@ -74,6 +83,7 @@ tools/gen_icons.py        gera os ícones do app
 tools/audio/              síntese da trilha sonora (synth.py + um script por faixa)
 keystore/                 chave de testes
 dist/MundoRenda.apk       APK pronto
+windows/                  versão para Windows (Electron + instalador NSIS)
 android/
   AndroidManifest.xml
   java/…/MainActivity.java   WebView em tela cheia + ponte nativa (salvar, vibrar, compartilhar, sair)
@@ -83,6 +93,7 @@ android/
     js/world.js              mundo aberto, geração procedural e regras de construção
     js/sim.js                economia e simulação social
     js/sprites.js            construções e natureza procedurais (volumes, sombras, luzes, miniaturas)
+    js/sprites-png.js        troca construções, árvores e decoração pelos sprites PNG de img/sprites-v2
     js/gfx/                  texturas, terreno em blocos, luz, efeitos, moradores e veículos
     js/render.js             câmera, mar e ilha, ordem de desenho e camadas
     js/input.js, ui.js       controles e interface
